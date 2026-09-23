@@ -1,0 +1,37 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { AboutTimeline } from "@/components/about/AboutTimeline";
+import { Reveal } from "@/lib/motion";
+
+export const metadata: Metadata = {
+  title: "About me — Videographer West Yorkshire",
+  description:
+    "Josiah Murray — videographer and Director of Photography based in West Yorkshire. From freelance beginnings and Version3 to Dean Clough studio.",
+};
+
+export default function AboutPage() {
+  return (
+    <section className="about-page">
+      <Reveal as="header" className="about-hero">
+        <h1>about me</h1>
+        <p className="about-hero-lede">
+          a short path from first freelance days to a studio at dean clough —
+          click through the timeline.
+        </p>
+      </Reveal>
+
+      <Reveal as="div" className="about-panel">
+        <AboutTimeline />
+      </Reveal>
+
+      <div className="about-cta">
+        <Link className="btn" href="/book">
+          book an introduction
+        </Link>
+        <Link className="btn-ghost" href="/contact">
+          ask a question
+        </Link>
+      </div>
+    </section>
+  );
+}

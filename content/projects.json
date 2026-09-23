@@ -1,0 +1,447 @@
+[
+  {
+    "name": "Noa's Place",
+    "slug": "noas-place",
+    "client": "Noa's Place",
+    "location": "Calderdale, West Yorkshire",
+    "year": "2024",
+    "role": "Director of Photography",
+    "description": "A documentary film for Noa's Place — still in production, built with patience, trust and a camera that stays with people across Calderdale.",
+    "featured": true,
+    "featuredOrder": 1,
+    "thumbnail": "/images/thumbnails/noas-place/01.png",
+    "gallery": [
+      "/images/thumbnails/noas-place/01.png",
+      "/images/thumbnails/noas-place/02.png",
+      "/images/thumbnails/noas-place/03.png",
+      "/images/thumbnails/noas-place/04.png",
+      "/images/thumbnails/noas-place/05.png",
+      "/images/thumbnails/noas-place/06.png",
+      "/images/thumbnails/noas-place/07.png",
+      "/images/thumbnails/noas-place/08.png",
+      "/images/thumbnails/noas-place/09.png",
+      "/images/thumbnails/noas-place/10.png",
+      "/images/thumbnails/noas-place/11.png"
+    ],
+    "milestones": [
+      {
+        "title": "Access",
+        "detail": "Building trust on site with the Noa's Place team."
+      },
+      {
+        "title": "Production",
+        "detail": "Long-form documentary coverage still rolling."
+      },
+      {
+        "title": "Edit",
+        "detail": "Picture and sound landing in the cut next."
+      }
+    ],
+    "body": "Documentary coverage for Noa's Place across Calderdale.",
+    "seoTitle": "Noa's Place — Videographer Calderdale & Halifax",
+    "seoDescription": "Documentary film for Noa's Place in Calderdale. Videography and DoP work by Josiah Murray, West Yorkshire.",
+    "youtubeUrls": [
+      "https://www.youtube.com/watch?v=8hlXxMlXsyo",
+      "https://www.youtube.com/watch?v=DsptbGFtrv4"
+    ]
+  },
+  {
+    "name": "Unmasked Mental Health",
+    "slug": "unmasked-mental-health",
+    "client": "Unmasked Mental Health",
+    "location": "West Yorkshire",
+    "year": "2024",
+    "role": "Director of Photography",
+    "description": "A documentary currently in production for Unmasked Mental Health — long-form storytelling that needs space to breathe.",
+    "featured": true,
+    "featuredOrder": 2,
+    "thumbnail": "/images/thumbnails/unmasked-mental-health/01.png",
+    "gallery": [
+      "/images/thumbnails/unmasked-mental-health/01.png",
+      "/images/thumbnails/unmasked-mental-health/02.png",
+      "/images/thumbnails/unmasked-mental-health/03.png",
+      "/images/thumbnails/unmasked-mental-health/04.png",
+      "/images/thumbnails/unmasked-mental-health/05.png",
+      "/images/thumbnails/unmasked-mental-health/06.png",
+      "/images/thumbnails/unmasked-mental-health/07.png",
+      "/images/thumbnails/unmasked-mental-health/08.png"
+    ],
+    "milestones": [
+      {
+        "title": "Treatment",
+        "detail": "Shaping the film around lived experience."
+      },
+      {
+        "title": "Shoot days",
+        "detail": "Quiet coverage that stays with people."
+      },
+      {
+        "title": "In production",
+        "detail": "Edit and picture lock still ahead."
+      }
+    ],
+    "body": "Documentary work for Unmasked Mental Health.",
+    "seoTitle": "Unmasked Mental Health — Videographer West Yorkshire",
+    "seoDescription": "Documentary videography for Unmasked Mental Health by Josiah Murray, DoP based in West Yorkshire.",
+    "youtubeUrls": [
+      "https://youtu.be/rLeI0i3Y61U",
+      "https://youtu.be/oxc-n6cI7E8"
+    ]
+  },
+  {
+    "name": "BPM SFX",
+    "slug": "bpm-sfx",
+    "client": "BPM-SFX",
+    "location": "Burnley / North",
+    "year": "2024",
+    "role": "Videographer",
+    "description": "Product and brand film for BPM-SFX — practical effects, clean coverage and a grade that holds up on shop floors and screens.",
+    "featured": true,
+    "featuredOrder": 3,
+    "thumbnail": "/images/thumbnails/bpm-sfx/01.png",
+    "gallery": [
+      "/images/thumbnails/bpm-sfx/01.png",
+      "/images/thumbnails/bpm-sfx/02.png",
+      "/images/thumbnails/bpm-sfx/03.png",
+      "/images/thumbnails/bpm-sfx/04.png",
+      "/images/thumbnails/bpm-sfx/05.png"
+    ],
+    "milestones": [
+      {
+        "title": "Product setup",
+        "detail": "Lighting and framing for practical effects kit."
+      },
+      {
+        "title": "Shoot",
+        "detail": "Coverage for brand and product use."
+      },
+      {
+        "title": "Delivery",
+        "detail": "Graded package ready for screens and social."
+      }
+    ],
+    "body": "Product shoot and brand film for BPM-SFX.",
+    "seoTitle": "BPM SFX — Product Videographer North of England",
+    "seoDescription": "Product and brand videography for BPM-SFX by Josiah Murray, videographer based in West Yorkshire.",
+    "youtubeUrls": [
+      "https://youtu.be/PqKx59Xwe0s"
+    ]
+  },
+  {
+    "name": "Brand Partners",
+    "slug": "brand-partners",
+    "client": "Brand partners",
+    "location": "West Yorkshire & Manchester",
+    "year": "2025",
+    "role": "Videographer",
+    "description": "A run of brand films for partners across West Yorkshire and Manchester — commercials, social cuts and work that still feels like film.",
+    "featured": true,
+    "featuredOrder": 4,
+    "thumbnail": "/images/thumbnails/brand-partners/03.png",
+    "gallery": [
+      "/images/thumbnails/brand-partners/01.png",
+      "/images/thumbnails/brand-partners/02.png",
+      "/images/thumbnails/brand-partners/03.png",
+      "/images/thumbnails/brand-partners/04.png",
+      "/images/thumbnails/brand-partners/05.png",
+      "/images/thumbnails/brand-partners/06.png",
+      "/images/thumbnails/brand-partners/07.png",
+      "/images/thumbnails/brand-partners/08.png"
+    ],
+    "milestones": [
+      {
+        "title": "Briefs",
+        "detail": "Multiple partner brands, one clear look."
+      },
+      {
+        "title": "Production",
+        "detail": "Commercial and social formats on the day."
+      },
+      {
+        "title": "Cutdowns",
+        "detail": "Master cuts plus shorter platform versions."
+      }
+    ],
+    "body": "Brand partner films across the North.",
+    "seoTitle": "Brand Partners — Videographer West Yorkshire",
+    "seoDescription": "Brand film and commercial videography by Josiah Murray across West Yorkshire and Manchester.",
+    "youtubeUrls": [
+      "https://youtu.be/__0oscVs9dg"
+    ]
+  },
+  {
+    "name": "Agency Commissions",
+    "slug": "agency-commissions",
+    "client": "Manchester agencies",
+    "location": "Manchester / West Yorkshire",
+    "year": "2025",
+    "role": "Videographer / Producer",
+    "description": "Commissioned through large Manchester agencies — university, public sector and retail work delivered with a tight crew and a clear brief.",
+    "featured": true,
+    "featuredOrder": 5,
+    "thumbnail": "/images/thumbnails/agency-commissions/01.png",
+    "gallery": [
+      "/images/thumbnails/agency-commissions/01.png",
+      "/images/thumbnails/agency-commissions/02.png",
+      "/images/thumbnails/agency-commissions/03.png"
+    ],
+    "milestones": [
+      {
+        "title": "Commission",
+        "detail": "Briefs via McCann, Carucell and ThunderHawk."
+      },
+      {
+        "title": "Produce",
+        "detail": "Crew, kit and schedule locked for the day."
+      },
+      {
+        "title": "Deliver",
+        "detail": "Agency-ready masters and stills."
+      }
+    ],
+    "body": "Agency-commissioned films across Manchester and West Yorkshire.",
+    "seoTitle": "Agency Commissions — Videographer Manchester & West Yorkshire",
+    "seoDescription": "Agency-commissioned videography by Josiah Murray for Manchester agencies across the North.",
+    "youtubeUrls": [
+      "https://youtu.be/TNcVWe6c0z0"
+    ]
+  },
+  {
+    "name": "Cinematic Commercial Montages",
+    "slug": "cinematic-commercial-montages",
+    "client": "Commercial clients",
+    "location": "West Yorkshire & North",
+    "year": "2025",
+    "role": "Videographer / Editor",
+    "description": "Cinematic commercial montages — paced edits, product texture and motion that hold attention from the first frame.",
+    "featured": false,
+    "featuredOrder": 6,
+    "thumbnail": "/images/thumbnails/cinematic-commercial-montages/01.png",
+    "gallery": [
+      "/images/thumbnails/cinematic-commercial-montages/01.png",
+      "/images/thumbnails/cinematic-commercial-montages/02.png",
+      "/images/thumbnails/cinematic-commercial-montages/03.png",
+      "/images/thumbnails/cinematic-commercial-montages/04.png",
+      "/images/thumbnails/cinematic-commercial-montages/05.png",
+      "/images/thumbnails/cinematic-commercial-montages/06.png",
+      "/images/thumbnails/cinematic-commercial-montages/07.png",
+      "/images/thumbnails/cinematic-commercial-montages/08.png",
+      "/images/thumbnails/cinematic-commercial-montages/09.png",
+      "/images/thumbnails/cinematic-commercial-montages/10.png",
+      "/images/thumbnails/cinematic-commercial-montages/11.png"
+    ],
+    "milestones": [
+      {
+        "title": "Selects",
+        "detail": "Pulling the strongest commercial frames."
+      },
+      {
+        "title": "Edit rhythm",
+        "detail": "Pacing for attention and product clarity."
+      },
+      {
+        "title": "Grade",
+        "detail": "A cinematic finish for brand delivery."
+      }
+    ],
+    "body": "Commercial montage work for brand and product clients.",
+    "seoTitle": "Cinematic Commercial Montages — Videographer West Yorkshire",
+    "seoDescription": "Cinematic commercial montage videography by Josiah Murray, based in West Yorkshire.",
+    "youtubeUrls": []
+  },
+  {
+    "name": "NatWest",
+    "slug": "natwest",
+    "client": "NatWest",
+    "location": "Leeds / Manchester",
+    "year": "2024",
+    "role": "Videographer",
+    "description": "Internal and brand media for NatWest Accelerator — talking heads, hub coverage and cuts built for presentations and the wider group.",
+    "featured": false,
+    "featuredOrder": 7,
+    "thumbnail": "/images/thumbnails/natwest/01.png",
+    "gallery": [
+      "/images/thumbnails/natwest/01.png",
+      "/images/thumbnails/natwest/02.png",
+      "/images/thumbnails/natwest/03.png",
+      "/images/thumbnails/natwest/04.png",
+      "/images/thumbnails/natwest/05.png",
+      "/images/thumbnails/natwest/06.png",
+      "/images/thumbnails/natwest/07.png",
+      "/images/thumbnails/natwest/08.png",
+      "/images/thumbnails/natwest/09.png"
+    ],
+    "milestones": [
+      {
+        "title": "Hub shoot",
+        "detail": "Coverage at NatWest Accelerator spaces."
+      },
+      {
+        "title": "Interviews",
+        "detail": "Clean talking-head setups under mixed light."
+      },
+      {
+        "title": "Package",
+        "detail": "Deliverables for leadership and internal media."
+      }
+    ],
+    "body": "NatWest Accelerator media production.",
+    "seoTitle": "NatWest — Videographer Leeds & West Yorkshire",
+    "seoDescription": "Commercial and internal videography for NatWest by Josiah Murray, West Yorkshire.",
+    "youtubeUrls": [
+      "https://youtu.be/jzWvmv4USMg"
+    ]
+  },
+  {
+    "name": "Salford Business School",
+    "slug": "salford-business-school",
+    "client": "University of Salford",
+    "location": "Salford / Manchester",
+    "year": "2024",
+    "role": "Videographer",
+    "description": "Campus and programme films for Salford Business School — clear pacing, strong talking heads and rooms that read well on screen.",
+    "featured": false,
+    "featuredOrder": 8,
+    "thumbnail": "/images/thumbnails/salford-business-school/01.png",
+    "gallery": [
+      "/images/thumbnails/salford-business-school/01.png",
+      "/images/thumbnails/salford-business-school/02.png",
+      "/images/thumbnails/salford-business-school/03.png",
+      "/images/thumbnails/salford-business-school/04.png"
+    ],
+    "milestones": [
+      {
+        "title": "Brief",
+        "detail": "University messaging locked with the school."
+      },
+      {
+        "title": "Campus day",
+        "detail": "Speaker and location coverage on site."
+      },
+      {
+        "title": "Delivery",
+        "detail": "Programme-ready masters for platforms."
+      }
+    ],
+    "body": "Videography for Salford Business School.",
+    "seoTitle": "Salford Business School — Videographer Manchester",
+    "seoDescription": "University of Salford Business School videography by Josiah Murray.",
+    "youtubeUrls": [
+      "https://youtu.be/XnP96OQTJWk"
+    ]
+  },
+  {
+    "name": "Remember Me",
+    "slug": "remember-me",
+    "client": "Short film",
+    "location": "West Yorkshire",
+    "year": "2024",
+    "role": "Director of Photography",
+    "description": "Remember Me — a short film built on performance, light and a small kit footprint. Narrative work that still feels grounded in the North.",
+    "featured": false,
+    "featuredOrder": 9,
+    "thumbnail": "/images/thumbnails/remember-me/01.png",
+    "gallery": [
+      "/images/thumbnails/remember-me/01.png",
+      "/images/thumbnails/remember-me/02.png",
+      "/images/thumbnails/remember-me/03.png"
+    ],
+    "milestones": [
+      {
+        "title": "Prep",
+        "detail": "Look development and shot list with the director."
+      },
+      {
+        "title": "Principal",
+        "detail": "Operating for performance and atmosphere."
+      },
+      {
+        "title": "Finish",
+        "detail": "Grade and deliverables for festival / online."
+      }
+    ],
+    "body": "Short film Remember Me.",
+    "seoTitle": "Remember Me — Short Film DoP West Yorkshire",
+    "seoDescription": "Short film Remember Me — cinematography by Josiah Murray, West Yorkshire.",
+    "youtubeUrls": []
+  },
+  {
+    "name": "The Mayfield Trust",
+    "slug": "the-mayfield-trust",
+    "client": "The Mayfield Trust",
+    "location": "West Yorkshire",
+    "year": "2025",
+    "role": "Videographer",
+    "description": "Film work for The Mayfield Trust — charity storytelling with care, clarity and a camera that respects the room.",
+    "featured": false,
+    "featuredOrder": 10,
+    "thumbnail": "/images/thumbnails/the-mayfield-trust/01.png",
+    "gallery": [
+      "/images/thumbnails/the-mayfield-trust/01.png",
+      "/images/thumbnails/the-mayfield-trust/02.png",
+      "/images/thumbnails/the-mayfield-trust/03.png",
+      "/images/thumbnails/the-mayfield-trust/04.png",
+      "/images/thumbnails/the-mayfield-trust/05.png"
+    ],
+    "milestones": [
+      {
+        "title": "Discovery",
+        "detail": "Understanding the trust's story and people."
+      },
+      {
+        "title": "Filming",
+        "detail": "Sensitive coverage on location."
+      },
+      {
+        "title": "Edit",
+        "detail": "A film ready for outreach and partners."
+      }
+    ],
+    "body": "Charity film for The Mayfield Trust.",
+    "seoTitle": "The Mayfield Trust — Videographer West Yorkshire",
+    "seoDescription": "Charity videography for The Mayfield Trust by Josiah Murray, West Yorkshire.",
+    "youtubeUrls": [
+      "https://youtu.be/DxoxriHZBM8"
+    ]
+  },
+  {
+    "name": "Dr Tamer's Patient Ball",
+    "slug": "dr-tamers-patient-ball",
+    "client": "Dr Tamer",
+    "location": "West Yorkshire",
+    "year": "2025",
+    "role": "Videographer",
+    "description": "Coverage of Dr Tamer's Patient Ball — event film with atmosphere, guests and moments that land for the room and the edit.",
+    "featured": false,
+    "featuredOrder": 11,
+    "thumbnail": "/images/thumbnails/dr-tamers-patient-ball/01.png",
+    "gallery": [
+      "/images/thumbnails/dr-tamers-patient-ball/01.png",
+      "/images/thumbnails/dr-tamers-patient-ball/02.png",
+      "/images/thumbnails/dr-tamers-patient-ball/03.png",
+      "/images/thumbnails/dr-tamers-patient-ball/04.png",
+      "/images/thumbnails/dr-tamers-patient-ball/05.png"
+    ],
+    "milestones": [
+      {
+        "title": "Brief",
+        "detail": "Event pace and key moments locked with the client."
+      },
+      {
+        "title": "Coverage",
+        "detail": "Guests, speeches and atmosphere on the night."
+      },
+      {
+        "title": "Delivery",
+        "detail": "Highlight cut and stills for the practice."
+      }
+    ],
+    "body": "Event film for Dr Tamer's Patient Ball.",
+    "seoTitle": "Dr Tamer's Patient Ball — Videographer West Yorkshire",
+    "seoDescription": "Event videography for Dr Tamer's Patient Ball by Josiah Murray, West Yorkshire.",
+    "youtubeUrls": [
+      "https://youtu.be/HQZJNCdJvOI"
+    ]
+  }
+]
+
