@@ -166,7 +166,6 @@ export function TypeIn({
   }, [full, visible, minDuration, maxDuration]);
 
   return (
-    // @ts-expect-error polymorphic ref — ElementType varies
     <Tag
       ref={ref}
       className={`type-in${className ? ` ${className}` : ""}`}
