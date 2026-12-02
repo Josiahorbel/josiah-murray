@@ -6,10 +6,19 @@ export const BOOKING = {
   weekdaysOnly: true,
 } as const;
 
+export const INTEREST_OPTIONS = [
+  "Videographer",
+  "Documentary",
+  "Editor",
+] as const;
+
+export type InterestOption = (typeof INTEREST_OPTIONS)[number];
+
 export type BookingPayload = {
   name: string;
   email: string;
-  company?: string;
+  company: string;
+  interest: InterestOption;
   message?: string;
   date: string;
   time: string;
@@ -19,6 +28,11 @@ export type ContactPayload = {
   name: string;
   email: string;
   message: string;
+};
+
+export type BusyInterval = {
+  start: string;
+  end: string;
 };
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -56,13 +70,133 @@ export function isWeekend(iso: string) {
   return day === 0 || day === 6;
 }
 
-export function isDateBookable(iso: string, now = new Date()) {
+export function isFriday(iso: string) {
+  return weekdayIndex(iso) === 5;
+}
+
+function pad2(value: number) {
+  return String(value).padStart(2, "0");
+}
+
+/** Second Monday of a calendar month (UTC date parts). */
+export function secondMondayOfMonth(year: number, month: number) {
+  let day = 1;
+  while (day <= 7) {
+    const iso = `${year}-${pad2(month)}-${pad2(day)}`;
+    if (weekdayIndex(iso) === 1) {
+      return `${year}-${pad2(month)}-${pad2(day + 7)}`;
+    }
+    day += 1;
+  }
+  return `${year}-${pad2(month)}-01`;
+}
+
+export function isSecondMonday(iso: string) {
+  const { year, month } = parseISODate(iso);
+  return iso === secondMondayOfMonth(year, month);
+}
+
+export function isRuleBlocked(iso: string) {
+  if (BOOKING.weekdaysOnly && isWeekend(iso)) return true;
+  if (isFriday(iso)) return true;
+  if (isSecondMonday(iso)) return true;
+  return false;
+}
+
+export function isDateBookable(
+  iso: string,
+  now = new Date(),
+  busyDates?: ReadonlySet<string>,
+) {
   if (iso < londonDateString(now)) return false;
-  if (BOOKING.weekdaysOnly && isWeekend(iso)) return false;
+  if (isRuleBlocked(iso)) return false;
+  if (busyDates?.has(iso)) return false;
   return true;
 }
 
-export function getSlots(iso: string, now = new Date()) {
+function slotRangeUtc(iso: string, time: string) {
+  const [hour, minute] = time.split(":").map(Number);
+  const startLocal = `${iso}T${pad2(hour)}:${pad2(minute)}:00`;
+  // Interpret as Europe/London wall time via formatting offset at that instant.
+  // Use a provisional UTC date then adjust with London offset.
+  const provisional = new Date(`${startLocal}Z`);
+  const formatter = new Intl.DateTimeFormat("en-GB", {
+    timeZone: BOOKING.timeZone,
+    timeZoneName: "shortOffset",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  });
+  const tzPart =
+    formatter
+      .formatToParts(provisional)
+      .find((part) => part.type === "timeZoneName")?.value ?? "GMT";
+  const match = tzPart.match(/GMT([+-])(\d{1,2})(?::?(\d{2}))?/);
+  let offsetMinutes = 0;
+  if (match) {
+    const sign = match[1] === "-" ? -1 : 1;
+    offsetMinutes =
+      sign *
+      (Number(match[2]) * 60 + Number(match[3] ?? 0));
+  }
+  const startMs =
+    Date.UTC(
+      Number(iso.slice(0, 4)),
+      Number(iso.slice(5, 7)) - 1,
+      Number(iso.slice(8, 10)),
+      hour,
+      minute,
+      0,
+    ) - offsetMinutes * 60_000;
+  const endMs = startMs + BOOKING.slotMinutes * 60_000;
+  return { startMs, endMs };
+}
+
+export function intervalOverlapsSlot(
+  iso: string,
+  time: string,
+  busy: BusyInterval[],
+) {
+  const { startMs, endMs } = slotRangeUtc(iso, time);
+  return busy.some((item) => {
+    const busyStart = Date.parse(item.start);
+    const busyEnd = Date.parse(item.end);
+    if (Number.isNaN(busyStart) || Number.isNaN(busyEnd)) return false;
+    return busyStart < endMs && busyEnd > startMs;
+  });
+}
+
+export function datesFullyBusy(
+  fromIso: string,
+  toIso: string,
+  busy: BusyInterval[],
+  now = new Date(),
+) {
+  const blocked = new Set<string>();
+  const from = parseISODate(fromIso);
+  const to = parseISODate(toIso);
+  const cursor = new Date(Date.UTC(from.year, from.month - 1, from.day));
+  const end = new Date(Date.UTC(to.year, to.month - 1, to.day));
+
+  while (cursor <= end) {
+    const iso = cursor.toISOString().slice(0, 10);
+    if (!isRuleBlocked(iso) && iso >= londonDateString(now)) {
+      const slots = getSlots(iso, now, busy);
+      if (slots.length > 0 && slots.every((slot) => !slot.available)) {
+        blocked.add(iso);
+      }
+    }
+    cursor.setUTCDate(cursor.getUTCDate() + 1);
+  }
+
+  return blocked;
+}
+
+export function getSlots(
+  iso: string,
+  now = new Date(),
+  busy: BusyInterval[] = [],
+) {
   const slots: { time: string; available: boolean }[] = [];
   const today = londonDateString(now);
   const currentMinutes = londonMinutesNow(now);
@@ -74,10 +208,12 @@ export function getSlots(iso: string, now = new Date()) {
   ) {
     const hour = Math.floor(minutes / 60);
     const minute = minutes % 60;
-    const time = `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
+    const time = `${pad2(hour)}:${pad2(minute)}`;
+    const inFuture = iso !== today || minutes > currentMinutes;
     const available =
       isDateBookable(iso, now) &&
-      (iso !== today || minutes > currentMinutes);
+      inFuture &&
+      !intervalOverlapsSlot(iso, time, busy);
     slots.push({ time, available });
   }
 
@@ -92,7 +228,7 @@ export function monthGrid(year: number, month: number) {
 
   for (let i = 0; i < startWeekday; i += 1) cells.push(null);
   for (let day = 1; day <= daysInMonth; day += 1) {
-    const iso = `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+    const iso = `${year}-${pad2(month)}-${pad2(day)}`;
     cells.push(iso);
   }
   while (cells.length % 7 !== 0) cells.push(null);
@@ -105,6 +241,10 @@ export function shiftMonth(year: number, month: number, delta: number) {
   return { year: date.getUTCFullYear(), month: date.getUTCMonth() + 1 };
 }
 
+export function isInterestOption(value: string): value is InterestOption {
+  return (INTEREST_OPTIONS as readonly string[]).includes(value);
+}
+
 export function validateBooking(input: unknown) {
   if (!input || typeof input !== "object") {
     return { ok: false as const, error: "Please complete the form." };
@@ -113,8 +253,9 @@ export function validateBooking(input: unknown) {
   const data = input as Record<string, unknown>;
   const name = typeof data.name === "string" ? data.name.trim() : "";
   const email = typeof data.email === "string" ? data.email.trim() : "";
-  const company =
-    typeof data.company === "string" ? data.company.trim() : undefined;
+  const company = typeof data.company === "string" ? data.company.trim() : "";
+  const interestRaw =
+    typeof data.interest === "string" ? data.interest.trim() : "";
   const message =
     typeof data.message === "string" ? data.message.trim() : undefined;
   const date = typeof data.date === "string" ? data.date.trim() : "";
@@ -123,6 +264,12 @@ export function validateBooking(input: unknown) {
   if (!name) return { ok: false as const, error: "Name is required." };
   if (!emailPattern.test(email)) {
     return { ok: false as const, error: "A valid email is required." };
+  }
+  if (!company) {
+    return { ok: false as const, error: "Business name is required." };
+  }
+  if (!isInterestOption(interestRaw)) {
+    return { ok: false as const, error: "Please select an interest." };
   }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !isDateBookable(date)) {
     return { ok: false as const, error: "Please pick an available date." };
@@ -134,7 +281,15 @@ export function validateBooking(input: unknown) {
 
   return {
     ok: true as const,
-    value: { name, email, company, message, date, time } satisfies BookingPayload,
+    value: {
+      name,
+      email,
+      company,
+      interest: interestRaw,
+      message,
+      date,
+      time,
+    } satisfies BookingPayload,
   };
 }
 

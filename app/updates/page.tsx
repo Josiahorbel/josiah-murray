@@ -7,7 +7,7 @@ import { Reveal } from "@/lib/motion";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Updates — Videographer West Yorkshire",
+  title: "Updates | Videographer West Yorkshire",
   description:
     "Shoot notes and news from Josiah Murray, videographer working in Halifax, Bradford, Leeds and Calderdale.",
 };
@@ -28,7 +28,7 @@ export default async function UpdatesPage() {
     <Reveal as="section" className="page-shell">
       <h1>&gt; updates</h1>
       <p className="lede">
-        notes from set — halifax mornings, bradford streets, leeds offices.
+        notes from set: halifax mornings, bradford streets, leeds offices.
       </p>
       <div className="update-list">
         {posts.map((post) => (

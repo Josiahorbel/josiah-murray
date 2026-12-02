@@ -1,6 +1,6 @@
 # Josiah Murray
 
-Portfolio site for Josiah Murray — videographer and Director of Photography based in West Yorkshire.
+Portfolio site for Josiah Murray, videographer and Director of Photography based in West Yorkshire.
 
 ## Run locally
 
@@ -24,7 +24,7 @@ Leave `thumbnail` / `cover` as `null` to keep the labelled placeholder boxes. Wh
 
 ## Webflow CMS
 
-Set `CMS_PROVIDER=webflow` and the collection IDs. Pages already call `getProjects()` / `getPosts()` — they do not read JSON directly.
+Set `CMS_PROVIDER=webflow` and the collection IDs. Pages already call `getProjects()` / `getPosts()` | they do not read JSON directly.
 
 ### Env
 
@@ -35,8 +35,8 @@ Copy `.env.example` to `.env.local`:
 - `WEBFLOW_SITE_ID` (kept for reference; items are fetched by collection ID)
 - `WEBFLOW_PROJECTS_COLLECTION_ID`
 - `WEBFLOW_POSTS_COLLECTION_ID`
-- `REVALIDATE_SECRET` — shared secret for `POST /api/revalidate`
-- `SITE_URL` — production URL for sitemap / JSON-LD
+- `REVALIDATE_SECRET` | shared secret for `POST /api/revalidate`
+- `SITE_URL` | production URL for sitemap / JSON-LD
 
 ### Collection fields (match these slugs)
 
@@ -48,8 +48,8 @@ After publishing in Webflow, POST to `/api/revalidate?secret=YOUR_SECRET` (or se
 
 ## Booking + contact
 
-- `/book` — custom calendar, weekdays 10:00–16:00 Europe/London (`lib/booking.ts`)
-- `/contact` — name, email, message
+- `/book` | custom calendar, weekdays 10:00–16:00 Europe/London (`lib/booking.ts`)
+- `/contact` | name, email, message
 
 Both POST to API routes. Optional:
 
@@ -64,8 +64,8 @@ Google Calendar: add event creation in `app/api/book/route.ts` where the comment
 
 ## Fonts + colour
 
-- Roboto Mono — headings, nav, captions
-- Inter Light (300) — body
-- Inter Semibold (600) — buttons and bold names
+- Roboto Mono: headings, nav, captions
+- Inter Light (300): body
+- Inter Semibold (600): buttons and bold names
 
 Tokens in `app/globals.css`: White `#f6f6f6`, Summer `#fbfdac`, Winter `#c1d0e6`, Spring `#d4f0c8`, Midnight `#040a12`.

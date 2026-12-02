@@ -3,13 +3,13 @@ export const services = [
     slug: "full-service-videography",
     title: "Full service videography",
     summary:
-      "From brief to delivery — filming, directing and a finished film your clients can actually use.",
+      "From brief to delivery: filming, directing and a finished film your clients can actually use.",
   },
   {
     slug: "video-editing",
     title: "Video editing",
     summary:
-      "Cut, grade and deliver from your rushes — social cuts, long-form and everything in between.",
+      "Cut, grade and deliver from your rushes: social cuts, long-form and everything in between.",
   },
   {
     slug: "short-films-documentaries",

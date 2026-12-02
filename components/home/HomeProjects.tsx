@@ -6,17 +6,17 @@ const HOME_META: Record<string, { year: string; blurb: string }> = {
   "noas-place": {
     year: "2025",
     blurb:
-      "A documentary for Noa's Place — patient, trusted filmmaking across Calderdale.",
+      "A documentary for Noa's Place: patient, trusted filmmaking across Calderdale.",
   },
   "unmasked-mental-health": {
     year: "2026",
     blurb:
-      "Long-form documentary work with Unmasked Mental Health — stories that need space to breathe.",
+      "Long-form documentary work with Unmasked Mental Health: stories that need space to breathe.",
   },
   "salford-business-school": {
     year: "2025",
     blurb:
-      "University of Salford Business School films — campus, community and clear storytelling.",
+      "University of Salford Business School films: campus, community and clear storytelling.",
   },
 };
 

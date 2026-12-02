@@ -99,6 +99,13 @@ export function Header() {
               </Link>
             );
           })}
+          <Link
+            href="/book"
+            className={`nav-link nav-book-now${pathname.startsWith("/book") ? " is-active" : ""}`}
+            aria-current={pathname.startsWith("/book") ? "page" : undefined}
+          >
+            book now
+          </Link>
         </nav>
       </div>
     </header>

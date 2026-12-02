@@ -1,5 +1,9 @@
 import { NextResponse } from "next/server";
-import { postWebhook, validateBooking } from "@/lib/booking";
+import { getSlots, postWebhook, validateBooking } from "@/lib/booking";
+import {
+  createGoogleIntroEvent,
+  getGoogleBusyIntervals,
+} from "@/lib/google-calendar";
 
 export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
@@ -9,7 +13,19 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: result.error }, { status: 400 });
   }
 
-  // Later: create a Google Calendar event here, then keep the webhook as a backup.
+  const busy = await getGoogleBusyIntervals(result.value.date, result.value.date);
+  const slot = getSlots(result.value.date, new Date(), busy).find(
+    (item) => item.time === result.value.time,
+  );
+  if (!slot?.available) {
+    return NextResponse.json(
+      { error: "That time is no longer available. Please pick another slot." },
+      { status: 409 },
+    );
+  }
+
+  await createGoogleIntroEvent(result.value);
+
   await postWebhook(process.env.BOOKING_WEBHOOK_URL, {
     type: "booking",
     ...result.value,

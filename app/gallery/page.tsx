@@ -6,7 +6,7 @@ import { Reveal } from "@/lib/motion";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Gallery — Videographer West Yorkshire",
+  title: "Gallery | Videographer West Yorkshire",
   description:
     "Selected films by Josiah Murray, videographer and DoP working across Halifax, Bradford, Leeds and Calderdale.",
 };
@@ -18,7 +18,7 @@ export default async function GalleryPage() {
     <Reveal as="section" className="page-shell">
       <h1>&gt; gallery</h1>
       <p className="lede">
-        films made in west yorkshire and nearby — stills are placeholders until
+        films made in west yorkshire and nearby. stills are placeholders until
         the rushes land.
       </p>
       <div className="gallery-grid">

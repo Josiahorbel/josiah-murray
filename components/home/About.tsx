@@ -16,7 +16,7 @@ export function About() {
           projects with clients such as <strong>NatWest</strong>,{" "}
           <strong>The Electoral Commission</strong>, <strong>BPM-SFX</strong>,{" "}
           <strong>Salford University</strong> and many more non-profits and
-          businesses around Yorkshire — Halifax, Bradford, Leeds and
+          businesses around Yorkshire: Halifax, Bradford, Leeds and
           Calderdale.
         </p>
         <Link className="btn" href="/about">

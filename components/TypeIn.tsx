@@ -16,11 +16,11 @@ export type TypeInSegment = {
 
 type TypeInProps = {
   text?: string;
-  /** Optional styled chunks — typed in order as one string. */
+  /** Optional styled chunks, typed in order as one string. */
   segments?: TypeInSegment[];
   as?: ElementType;
   className?: string;
-  /** Seconds — random base duration is picked inside this range. Default 0.9–2.4 */
+  /** Seconds. Random base duration is picked inside this range. Default 0.9-2.4 */
   minDuration?: number;
   maxDuration?: number;
   /** Wait until in view before typing. Default true. */

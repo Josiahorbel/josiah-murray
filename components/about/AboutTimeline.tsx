@@ -82,7 +82,7 @@ export function AboutTimeline() {
                   <TypeIn
                     as="p"
                     className="about-timeline-hint"
-                    text="click a milestone — left is the start, right is now."
+                    text="click a milestone: left is the start, right is now."
                     onceVisible={false}
                   />
                 ) : null}
@@ -94,13 +94,19 @@ export function AboutTimeline() {
                 {section.image ? (
                   <Image
                     src={section.image}
-                    alt={`${section.title} — Josiah Murray`}
+                    alt={`${section.title} | Josiah Murray`}
                     fill
                     sizes="(max-width: 860px) 92vw, 48vw"
                     priority={active === 0 && sectionIndex === 0}
                     style={{
                       objectFit: "cover",
                       objectPosition: section.imagePosition ?? "center",
+                      ...(section.imageShiftY
+                        ? {
+                            transform: `translateY(${section.imageShiftY}) scale(1.12)`,
+                            transformOrigin: "center top",
+                          }
+                        : {}),
                     }}
                   />
                 ) : (

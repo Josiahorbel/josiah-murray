@@ -3,8 +3,24 @@ import Link from "next/link";
 import { Showreel } from "@/components/home/Showreel";
 import { TypeIn } from "@/components/TypeIn";
 import { Reveal } from "@/lib/motion";
+import { site } from "@/lib/site";
 
-export function Hero() {
+type HeroProps = {
+  /** Replaces the default “hello, i'm josiah.” headline */
+  title?: string;
+  /** Empty 16:9 frame for a future BTS / autoplay clip */
+  blankMedia?: boolean;
+  /** Custom autoplay reel (homepage showreel used when omitted) */
+  videoSrc?: string;
+  primaryCtaLabel?: string;
+};
+
+export function Hero({
+  title,
+  blankMedia = false,
+  videoSrc,
+  primaryCtaLabel = "book an introduction",
+}: HeroProps) {
   return (
     <Reveal as="section" className="hero">
       <div className="hero-stage">
@@ -15,44 +31,89 @@ export function Hero() {
             text="videographer, west yorkshire"
             onceVisible={false}
           />
-          <TypeIn
-            as="h1"
-            onceVisible={false}
-            minDuration={1.55}
-            maxDuration={2.4}
-            segments={[
-              { text: "hello, i'm " },
-              { text: "josiah.", className: "hero-mark" },
-            ]}
-          />
-          <Link href="/about" className="hero-pronounce">
-            <span className="hero-pronounce-photo">
+          {title ? (
+            <TypeIn
+              as="h1"
+              onceVisible={false}
+              minDuration={1.55}
+              maxDuration={2.4}
+              text={title}
+            />
+          ) : (
+            <TypeIn
+              as="h1"
+              onceVisible={false}
+              minDuration={1.55}
+              maxDuration={2.4}
+              segments={[
+                { text: "hello, i'm " },
+                { text: "josiah.", className: "hero-mark" },
+              ]}
+            />
+          )}
+          <div className="hero-pronounce">
+            <Link href="/about" className="hero-pronounce-photo" aria-label="About Josiah">
               <Image
                 src="/images/about/holding-up-video-camera.jpg"
                 alt=""
                 width={44}
                 height={44}
               />
-            </span>
+            </Link>
             <span className="hero-pronounce-copy">
               <span className="hero-pronounce-primary">
-                it&apos;s pronounced &lsquo;joe-siah&rsquo;
+                slots open,{" "}
+                <Link href="/book" className="hero-pronounce-book">
+                  book now
+                </Link>
               </span>
-              <span className="hero-pronounce-secondary">
+              <Link href="/about" className="hero-pronounce-secondary">
                 learn more about me
-              </span>
+              </Link>
             </span>
+          </div>
+        </div>
+        {blankMedia && !videoSrc ? (
+          <div className="hero-reel hero-reel-blank" aria-hidden="true" />
+        ) : (
+          <Showreel
+            src={videoSrc}
+            label={videoSrc ? "Service video" : "Showreel"}
+          />
+        )}
+        {!title ? (
+          <TypeIn
+            as="p"
+            className="hero-role"
+            onceVisible={false}
+            minDuration={1.2}
+            maxDuration={1.9}
+            text="Videographer & Documentary filmmaker"
+          />
+        ) : null}
+      </div>
+      <div className="hero-bar">
+        <div className="hero-actions">
+          <Link className="btn" href="/book">
+            {primaryCtaLabel}
+          </Link>
+          <Link className="btn-ghost" href="/contact">
+            ask a question
           </Link>
         </div>
-        <Showreel />
-      </div>
-      <div className="hero-actions">
-        <Link className="btn" href="/book">
-          book an introduction
-        </Link>
-        <Link className="btn-ghost" href="/contact">
-          ask a question
-        </Link>
+        <p className="hero-locations" aria-label="Areas served">
+          {Array.from(
+            { length: Math.ceil(site.locations.length / 3) },
+            (_, row) => {
+              const chunk = site.locations.slice(row * 3, row * 3 + 3);
+              return (
+                <span key={chunk.join("-")} className="hero-locations-row">
+                  {chunk.map((place) => place.toLowerCase()).join("  /  ")}
+                </span>
+              );
+            },
+          )}
+        </p>
       </div>
     </Reveal>
   );

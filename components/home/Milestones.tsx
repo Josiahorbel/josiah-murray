@@ -21,7 +21,7 @@ const milestones = [
     era: "2024",
     title: "brand & community",
     tone: "winter" as const,
-    body: "NatWest, Noa's Place and community documentary days — briefs that needed pace, trust and a small kit footprint.",
+    body: "NatWest, Noa's Place and community documentary days: briefs that needed pace, trust and a small kit footprint.",
   },
   {
     era: "2025 – now",

@@ -4,7 +4,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { Reveal } from "@/lib/motion";
 
 export const metadata: Metadata = {
-  title: "Ask a question — Videographer West Yorkshire",
+  title: "Ask a question | Videographer West Yorkshire",
   description:
     "Send a quick question to Josiah Murray, videographer covering Halifax, Bradford, Leeds and Calderdale.",
 };

@@ -2,16 +2,27 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const SHOWREEL_SRC = "/videos/showreel.mp4";
-const POSTER = "/images/showreel-poster.png";
+const DEFAULT_SRC = "/videos/showreel.mp4";
+const DEFAULT_POSTER = "/images/showreel-poster.png";
 
-export function Showreel() {
+type ShowreelProps = {
+  src?: string;
+  poster?: string;
+  label?: string;
+};
+
+export function Showreel({
+  src = DEFAULT_SRC,
+  poster = DEFAULT_POSTER,
+  label = "Showreel",
+}: ShowreelProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [hasVideo, setHasVideo] = useState(false);
 
   useEffect(() => {
     let active = true;
-    fetch(SHOWREEL_SRC, { method: "HEAD" })
+    setHasVideo(false);
+    fetch(src, { method: "HEAD" })
       .then((res) => {
         if (active) setHasVideo(res.ok);
       })
@@ -21,7 +32,7 @@ export function Showreel() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [src]);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -32,7 +43,7 @@ export function Showreel() {
       return;
     }
     video.play().catch(() => undefined);
-  }, [hasVideo]);
+  }, [hasVideo, src]);
 
   return (
     <div className="hero-reel">
@@ -45,19 +56,15 @@ export function Showreel() {
           loop
           playsInline
           preload="metadata"
-          poster={POSTER}
-          aria-label="Showreel"
+          poster={poster}
+          aria-label={label}
           onError={() => setHasVideo(false)}
         >
-          <source src={SHOWREEL_SRC} type="video/mp4" />
+          <source src={src} type="video/mp4" />
         </video>
       ) : (
         // eslint-disable-next-line @next/next/no-img-element
-        <img
-          className="hero-reel-media"
-          src={POSTER}
-          alt=""
-        />
+        <img className="hero-reel-media" src={poster} alt="" />
       )}
       <div className="hero-veil" aria-hidden="true" />
     </div>

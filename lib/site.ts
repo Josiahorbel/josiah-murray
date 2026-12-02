@@ -1,6 +1,6 @@
 export const site = {
   name: "Josiah Murray",
-  title: "Josiah Murray — Videographer West Yorkshire",
+  title: "Josiah Murray | Videographer West Yorkshire",
   description:
     "Videographer and Director of Photography based in West Yorkshire. Available across Halifax, Bradford, Leeds and Calderdale.",
   url: process.env.SITE_URL ?? "http://localhost:3000",
@@ -35,7 +35,7 @@ export const personJsonLd = {
     {
       "@type": "LocalBusiness",
       "@id": `${site.url}/#business`,
-      name: `${site.name} — Videographer`,
+      name: `${site.name} | Videographer`,
       image: `${site.url}/images/portrait.png`,
       url: site.url,
       email: site.email,

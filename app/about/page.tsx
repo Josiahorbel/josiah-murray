@@ -4,9 +4,9 @@ import { AboutTimeline } from "@/components/about/AboutTimeline";
 import { Reveal } from "@/lib/motion";
 
 export const metadata: Metadata = {
-  title: "About me — Videographer West Yorkshire",
+  title: "About me | Videographer West Yorkshire",
   description:
-    "Josiah Murray — videographer and Director of Photography based in West Yorkshire. From freelance beginnings and Version3 to Dean Clough studio.",
+    "Josiah Murray, videographer and Director of Photography based in West Yorkshire. From freelance beginnings and Version3 to Dean Clough studio.",
 };
 
 export default function AboutPage() {
@@ -15,7 +15,7 @@ export default function AboutPage() {
       <Reveal as="header" className="about-hero">
         <h1>about me</h1>
         <p className="about-hero-lede">
-          a short path from first freelance days to a studio at dean clough —
+          a short path from first freelance days to a studio at dean clough.
           click through the timeline.
         </p>
       </Reveal>

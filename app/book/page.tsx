@@ -1,25 +1,39 @@
 import type { Metadata } from "next";
 import { BookingForm } from "@/components/BookingForm";
+import { QuickQuestionForm } from "@/components/QuickQuestionForm";
 import { Reveal } from "@/lib/motion";
 
 export const metadata: Metadata = {
-  title: "Book a meeting — Videographer West Yorkshire",
+  title: "Book an introduction | Videographer West Yorkshire",
   description:
-    "Book a meeting with Josiah Murray, videographer and DoP based in West Yorkshire — Halifax, Bradford, Leeds and Calderdale.",
+    "Book a 30-minute introduction call with Josiah Murray, videographer and DoP based in West Yorkshire.",
 };
 
 export default function BookPage() {
   return (
-    <Reveal as="section" className="form-page">
-      <div>
-        <h1>&gt; book a meeting</h1>
-        <p className="lede">
-          weekdays, 10:00–16:00, europe/london. pick a date, then a slot.
-          google calendar gets wired in later — for now the form holds the
-          request.
-        </p>
-      </div>
-      <BookingForm />
-    </Reveal>
+    <div className="intro-book-page">
+      <Reveal as="section" className="intro-book-section tone-paper">
+        <div className="intro-book-layout">
+          <div className="intro-book-hero">
+            <p className="intro-book-kicker">Book a call</p>
+            <h1>Introduction call</h1>
+            <p className="lede">
+              30 minutes · pick an available day, then select a time.
+            </p>
+          </div>
+          <BookingForm />
+        </div>
+      </Reveal>
+
+      <Reveal as="section" className="intro-book-section tone-gray">
+        <div className="intro-quick">
+          <h2>ask a quick question</h2>
+          <p className="intro-quick-lede">
+            Prefer to write first? Drop your email and question below.
+          </p>
+          <QuickQuestionForm />
+        </div>
+      </Reveal>
+    </div>
   );
 }
