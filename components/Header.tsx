@@ -11,6 +11,7 @@ const links = [
   { href: "/about", label: "about" },
   { href: "/gallery", label: "gallery" },
   { href: "/updates", label: "updates" },
+  { href: "/blog", label: "blog" },
 ];
 
 function MobileActiveIcon() {

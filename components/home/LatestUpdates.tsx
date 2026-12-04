@@ -77,6 +77,9 @@ export function LatestUpdates({ posts }: { posts: Post[] }) {
 
         <aside className="latest-updates-rail" aria-label="Previous updates">
           <div className="latest-updates-rail-head">
+            <Link href="/blog" className="latest-updates-see-all">
+              blog
+            </Link>
             <Link href="/updates" className="latest-updates-see-all">
               see all <span aria-hidden="true">→</span>
             </Link>
