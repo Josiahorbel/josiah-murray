@@ -5,40 +5,32 @@ import { Reveal } from "@/lib/motion";
 
 const testimonials = [
   {
-    name: "Alex Reed",
+    name: "Luke Harlow",
+    role: "Marketing Executive, BPM SFX",
     rating: 5,
     quote:
-      "Placeholder review. Clear briefs, calm on set, and an edit that finally looked like the brand we actually are.",
+      "Josiah Murray has been a reliable, high-end external source in assisting BPM SFX with a variety of in house videography and photography based projects. He has had a vital impact helping us in the long term.",
   },
   {
-    name: "Priya Shah",
+    name: "Matthew Larkin",
+    role: "MD, The Mayfield Trust",
     rating: 5,
     quote:
-      "Placeholder review. He listened first, then made the film feel human without dressing it up as something it wasn't.",
+      "Josiah is professional, easy to work with and will stick to the time expectations agreed. Josiah again gave us a fantastic product that was well received. Alongside this, Josiah created several additional assets that we can use across multiple projects. The videos speak for themselves. We are delighted!",
   },
   {
-    name: "Tom Hale",
+    name: "Josh Barnes",
+    role: "CEO, Noa's Place",
     rating: 5,
     quote:
-      "Placeholder review. Fast turnaround when we needed it, and the grade held up on every screen we threw it at.",
+      "Josiah joined us to film a documentary about our journey with our autistic little boy and the charity we're building. Meeting new people can often be difficult for our son, but Josiah's calm and friendly approach put him at ease within minutes. His clear guidance and support made the whole process smooth and stress-free. We couldn't have asked for a better experience.",
   },
   {
-    name: "Maya Collins",
+    name: "Teo Lister",
+    role: "Documentary Director",
     rating: 5,
     quote:
-      "Placeholder review. Charity work needs care. The crew stayed light, the interviews stayed honest, and the cut landed.",
-  },
-  {
-    name: "James Okoro",
-    rating: 5,
-    quote:
-      "Placeholder review. From first call to delivery it felt like one continuous thought. We'll be booking again.",
-  },
-  {
-    name: "Elena Wright",
-    rating: 5,
-    quote:
-      "Placeholder review. Strong framing, clean sound, and a DoP who actually cares how the story feels in the room.",
+      "Josiah worked with me to film an interview for my new documentary 'The View From Here'. His attention to detail, especially with lighting & cinematography is excellent. Extremely happy with the result.",
   },
 ] as const;
 
@@ -201,6 +193,9 @@ export function ServiceTestimonials({
             <article key={item.name} className="service-quote-card">
               <Stars rating={item.rating} />
               <p className="service-quote-name">{item.name}</p>
+              {item.role ? (
+                <p className="service-quote-role">{item.role}</p>
+              ) : null}
               <p className="service-quote-body">{item.quote}</p>
             </article>
           ))}

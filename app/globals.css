@@ -2203,6 +2203,14 @@ strong,
   font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: 0;
+  margin-bottom: 0.2rem;
+}
+
+.service-quote-role {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  opacity: 0.62;
   margin-bottom: 0.7rem;
 }
 
