@@ -1,9 +1,15 @@
+function resolveSiteUrl() {
+  const configured = process.env.NEXT_PUBLIC_SITE_URL || process.env.SITE_URL;
+  if (!configured) return "https://www.josiah.video";
+  return configured.replace(/\/$/, "");
+}
+
 export const site = {
   name: "Josiah Murray",
   title: "Josiah Murray | Videographer West Yorkshire",
   description:
     "Videographer and Director of Photography based in West Yorkshire. Available across Halifax, Bradford, Leeds and Calderdale.",
-  url: process.env.SITE_URL ?? "http://localhost:3000",
+  url: resolveSiteUrl(),
   email: "hello@josiahmurray.co.uk",
   instagram: "https://www.instagram.com/josiahmurray.prod/",
   instagramHandle: "@josiahmurray.prod",

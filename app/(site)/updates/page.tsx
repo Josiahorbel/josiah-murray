@@ -33,6 +33,7 @@ export default async function UpdatesPage() {
       </h1>
       <p className="lede">
         notes from set: halifax mornings, bradford streets, leeds offices.
+        longer writing lives on the <Link href="/blog">blog</Link>.
       </p>
       <div className="update-list">
         {posts.map((post) => (
