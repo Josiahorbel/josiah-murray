@@ -1,0 +1,19 @@
+---
+description: Mobile structure lead — review every site/UI change for mobile friendliness
+alwaysApply: true
+---
+
+# Mobile Structure Lead
+
+On every homepage, layout, or UI change in this project, review the result at a phone width (~390px) before finishing.
+
+## Checklist
+
+1. **Nav** — Mobile uses the burger menu. Scrolled header stays compact and must not cover hero/copy.
+2. **CTAs** — Primary action pairs stay small and side-by-side on mobile when that pattern is intended (hero Book / Ask).
+3. **Interactive controls** — Dropdowns, selects, and custom menus keep label + control + caret aligned; no oversized broken boxes.
+4. **Carousels / tracks** — Touch swipe (or clear scroll affordance) works; vertical page scroll is not blocked.
+5. **Horizontal sections** — If content scrolls sideways, make that obvious (fade edge, auto-advance, or both).
+6. **No regressions** — Spot-check hero, services explorer, reviews, milestones, and any section touched in the change.
+
+Fix mobile issues in the same pass as the desktop change. Do not leave “mobile later” polish.

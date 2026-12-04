@@ -3,15 +3,15 @@ import { Reveal } from "@/lib/motion";
 const points = [
   {
     title: "Story first",
-    body: "Placeholder copy. We start with what the film needs to say, then build the shoot, cut and delivery around that.",
+    body: "The story is the most important thing. We can make viewers laugh, cry, feel motivated, or get educated. It sits behind the music, the shots, and the voice lines, and it is the key to pushing your project forward.",
   },
   {
     title: "Making sure you're comfortable",
-    body: "Placeholder copy. Calm direction on set, clear briefs, and space to ask questions before the camera rolls.",
+    body: "Sometimes, in front of the camera and the lights, things can feel a little bit intimidating. But as someone who's worked with people of all age ranges and all backgrounds, one thing remains the same. As long as we keep a positive, fun attitude, you will be completely fine.",
   },
   {
     title: "Quality matters",
-    body: "Placeholder copy. Clean frames, considered light and a finish that still looks intentional weeks after delivery.",
+    body: "There's a big difference between owning a camera and being able to create cinematic images. I've always had a passion for great cinematography. We'll always push for you to get the best image possible, because presentation is extremely important.",
   },
 ] as const;
 

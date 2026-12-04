@@ -7,17 +7,22 @@ export function About() {
   return (
     <Reveal as="section" className="about">
       <div className="about-copy">
-        <TypeIn as="h2" text="> who am I?" />
+        <TypeIn as="h2" text="> 4+ years industry experience and counting." />
         <p>
-          I&apos;m a Videographer &amp; Director based in the North.
+          <strong>
+            I&apos;m a videographer and documentary filmmaker based in the
+            North.
+          </strong>
         </p>
         <p>
-          I&apos;m 23 with 4+ years in the film industry. I&apos;ve worked on
-          projects with clients such as <strong>NatWest</strong>,{" "}
-          <strong>The Electoral Commission</strong>, <strong>BPM-SFX</strong>,{" "}
-          <strong>Salford University</strong> and many more non-profits and
-          businesses around Yorkshire: Halifax, Bradford, Leeds and
-          Calderdale.
+          I&apos;ve worked in the industry as an owner-operator, production
+          company owner, freelance videographer, photographer and
+          documentary filmmaker. I&apos;ve worked with clients such as{" "}
+          <strong>NatWest</strong>, <strong>the Electoral Commission</strong>,{" "}
+          <strong>Salford University</strong>,{" "}
+          <strong>countless local charities</strong>, <strong>UKREiiF</strong>{" "}
+          and many more. I work across Yorkshire and Manchester, covering
+          Halifax, Bradford, Leeds and Calderdale.
         </p>
         <Link className="btn" href="/about">
           learn more

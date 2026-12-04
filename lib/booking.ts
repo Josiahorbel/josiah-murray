@@ -4,6 +4,8 @@ export const BOOKING = {
   startHour: 10,
   endHour: 16,
   weekdaysOnly: true,
+  /** Lunch and late-afternoon times that should never be offered. */
+  excludedTimes: ["12:00", "12:30", "15:00"] as readonly string[],
 } as const;
 
 export const INTEREST_OPTIONS = [
@@ -209,6 +211,7 @@ export function getSlots(
     const hour = Math.floor(minutes / 60);
     const minute = minutes % 60;
     const time = `${pad2(hour)}:${pad2(minute)}`;
+    if (BOOKING.excludedTimes.includes(time)) continue;
     const inFuture = iso !== today || minutes > currentMinutes;
     const available =
       isDateBookable(iso, now) &&

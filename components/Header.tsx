@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { TypeIn } from "@/components/TypeIn";
 import { services } from "@/lib/services";
@@ -14,8 +14,11 @@ const links = [
 
 export function Header() {
   const pathname = usePathname();
+  const menuId = useId();
   const [scrolled, setScrolled] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -27,7 +30,18 @@ export function Header() {
 
   useEffect(() => {
     setServicesOpen(false);
+    setMobileOpen(false);
+    setMobileServicesOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [mobileOpen]);
 
   useEffect(() => {
     if (!servicesOpen) return;
@@ -47,15 +61,27 @@ export function Header() {
     };
   }, [servicesOpen]);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [mobileOpen]);
+
   const servicesActive = pathname.startsWith("/services");
 
   return (
-    <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
+    <header
+      className={`site-header${scrolled ? " is-scrolled" : ""}${mobileOpen ? " is-menu-open" : ""}`}
+    >
       <div className="site-header-inner">
         <Link href="/" className="wordmark">
           <TypeIn text="josiah murray" as="span" onceVisible={false} />
         </Link>
-        <nav className="nav" aria-label="primary">
+
+        <nav className="nav nav-desktop" aria-label="primary">
           <div className="nav-services" ref={menuRef}>
             <button
               type="button"
@@ -103,6 +129,79 @@ export function Header() {
             href="/book"
             className={`nav-link nav-book-now${pathname.startsWith("/book") ? " is-active" : ""}`}
             aria-current={pathname.startsWith("/book") ? "page" : undefined}
+          >
+            book now
+          </Link>
+        </nav>
+
+        <button
+          type="button"
+          className={`nav-burger${mobileOpen ? " is-open" : ""}`}
+          aria-expanded={mobileOpen}
+          aria-controls={menuId}
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          onClick={() => setMobileOpen((open) => !open)}
+        >
+          <span className="nav-burger-line" aria-hidden="true" />
+          <span className="nav-burger-line" aria-hidden="true" />
+          <span className="nav-burger-line" aria-hidden="true" />
+        </button>
+      </div>
+
+      <div
+        id={menuId}
+        className={`nav-mobile-panel${mobileOpen ? " is-open" : ""}`}
+        aria-hidden={!mobileOpen}
+        inert={!mobileOpen ? true : undefined}
+      >
+        <nav className="nav-mobile" aria-label="mobile primary">
+          <div className="nav-mobile-group">
+            <button
+              type="button"
+              className={`nav-mobile-link nav-mobile-services${servicesActive ? " is-active" : ""}`}
+              aria-expanded={mobileServicesOpen}
+              onClick={() => setMobileServicesOpen((open) => !open)}
+            >
+              services
+              <span className="nav-caret" aria-hidden="true">
+                {mobileServicesOpen ? "−" : "+"}
+              </span>
+            </button>
+            {mobileServicesOpen ? (
+              <div className="nav-mobile-submenu">
+                {services.map((service) => (
+                  <Link
+                    key={service.slug}
+                    href={`/services/${service.slug}`}
+                    className="nav-mobile-sublink"
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    {service.title}
+                  </Link>
+                ))}
+              </div>
+            ) : null}
+          </div>
+          {links.map((link) => {
+            const current =
+              pathname === link.href || pathname.startsWith(`${link.href}/`);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`nav-mobile-link${current ? " is-active" : ""}`}
+                aria-current={current ? "page" : undefined}
+                onClick={() => setMobileOpen(false)}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+          <Link
+            href="/book"
+            className={`nav-mobile-link nav-mobile-book${pathname.startsWith("/book") ? " is-active" : ""}`}
+            aria-current={pathname.startsWith("/book") ? "page" : undefined}
+            onClick={() => setMobileOpen(false)}
           >
             book now
           </Link>

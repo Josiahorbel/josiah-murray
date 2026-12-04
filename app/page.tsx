@@ -1,11 +1,14 @@
 import { About } from "@/components/home/About";
+import { ExploreServices } from "@/components/home/ExploreServices";
 import { Faq } from "@/components/home/Faq";
 import { FeaturedWork } from "@/components/home/FeaturedWork";
 import { Hero } from "@/components/home/Hero";
+import { HomeBooking } from "@/components/home/HomeBooking";
 import { HomeProjects } from "@/components/home/HomeProjects";
 import { LatestUpdates } from "@/components/home/LatestUpdates";
 import { Milestones } from "@/components/home/Milestones";
 import { WhoAmIFor } from "@/components/home/WhoAmIFor";
+import { ServiceTestimonials } from "@/components/services/ServiceTestimonials";
 import { getPosts, getProject } from "@/lib/cms";
 
 export const revalidate = 60;
@@ -34,6 +37,8 @@ export default async function HomePage() {
   return (
     <>
       <Hero />
+      <ExploreServices />
+      <ServiceTestimonials showTitle={false} />
       <HomeProjects
         projects={homeProjects.filter(
           (project): project is NonNullable<typeof project> => Boolean(project),
@@ -46,6 +51,7 @@ export default async function HomePage() {
           (project): project is NonNullable<typeof project> => Boolean(project),
         )}
       />
+      <HomeBooking />
       <Milestones />
       <LatestUpdates posts={posts} />
       <WhoAmIFor />

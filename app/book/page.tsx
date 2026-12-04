@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { BookingForm } from "@/components/BookingForm";
+import { BookingResponseNote } from "@/components/BookingResponseNote";
 import { QuickQuestionForm } from "@/components/QuickQuestionForm";
 import { Reveal } from "@/lib/motion";
 
@@ -20,6 +21,7 @@ export default function BookPage() {
             <p className="lede">
               30 minutes · pick an available day, then select a time.
             </p>
+            <BookingResponseNote />
           </div>
           <BookingForm />
         </div>

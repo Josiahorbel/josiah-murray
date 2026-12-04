@@ -16,7 +16,7 @@ export default function AboutPage() {
         <h1>about me</h1>
         <p className="about-hero-lede">
           a short path from first freelance days to a studio at dean clough.
-          click through the timeline.
+          tap a milestone to move through it.
         </p>
       </Reveal>
 
@@ -28,8 +28,8 @@ export default function AboutPage() {
         <Link className="btn" href="/book">
           book an introduction
         </Link>
-        <Link className="btn-ghost" href="/contact">
-          ask a question
+        <Link className="btn-ghost" href="/gallery">
+          explore gallery
         </Link>
       </div>
     </section>

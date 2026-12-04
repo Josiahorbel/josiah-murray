@@ -45,6 +45,7 @@ const testimonials = [
 const VISIBLE_DESKTOP = 3;
 const INTERVAL_MS = 4500;
 const GAP_PX = 16;
+const SWIPE_THRESHOLD = 48;
 
 function Stars({ rating }: { rating: number }) {
   return (
@@ -58,12 +59,24 @@ function Stars({ rating }: { rating: number }) {
   );
 }
 
-export function ServiceTestimonials() {
+type ServiceTestimonialsProps = {
+  showTitle?: boolean;
+};
+
+export function ServiceTestimonials({
+  showTitle = true,
+}: ServiceTestimonialsProps) {
   const viewportRef = useRef<HTMLDivElement>(null);
+  const pointerStartX = useRef<number | null>(null);
+  const pointerStartY = useRef<number | null>(null);
+  const pointerDeltaX = useRef(0);
+  const swipeAxis = useRef<"pending" | "x" | "y">("pending");
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [visible, setVisible] = useState(VISIBLE_DESKTOP);
   const [step, setStep] = useState(0);
+  const [dragOffset, setDragOffset] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
   const maxIndex = Math.max(0, testimonials.length - visible);
 
   useEffect(() => {
@@ -89,7 +102,7 @@ export function ServiceTestimonials() {
   }, []);
 
   useEffect(() => {
-    if (paused || maxIndex === 0) return;
+    if (paused || maxIndex === 0 || isDragging) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (reduce.matches) return;
 
@@ -98,14 +111,36 @@ export function ServiceTestimonials() {
     }, INTERVAL_MS);
 
     return () => window.clearInterval(id);
-  }, [paused, maxIndex]);
+  }, [paused, maxIndex, isDragging]);
+
+  function resetSwipe() {
+    pointerStartX.current = null;
+    pointerStartY.current = null;
+    pointerDeltaX.current = 0;
+    swipeAxis.current = "pending";
+    setIsDragging(false);
+    setDragOffset(0);
+  }
+
+  function finishSwipe() {
+    const delta = pointerDeltaX.current;
+    const axis = swipeAxis.current;
+    resetSwipe();
+
+    if (axis !== "x" || Math.abs(delta) < SWIPE_THRESHOLD) return;
+
+    setIndex((current) => {
+      if (delta < 0) return Math.min(current + 1, maxIndex);
+      return Math.max(current - 1, 0);
+    });
+  }
 
   return (
     <Reveal as="section" className="service-quotes">
-      <h2>quality work, quality results</h2>
+      {showTitle ? <h2>quality work, quality results</h2> : null}
       <div
         ref={viewportRef}
-        className="service-quotes-viewport"
+        className={`service-quotes-viewport${isDragging ? " is-dragging" : ""}`}
         style={{ ["--quote-visible" as string]: String(visible) }}
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
@@ -115,11 +150,51 @@ export function ServiceTestimonials() {
             setPaused(false);
           }
         }}
+        onPointerDown={(event) => {
+          if (event.pointerType === "mouse" && event.button !== 0) return;
+          pointerStartX.current = event.clientX;
+          pointerStartY.current = event.clientY;
+          pointerDeltaX.current = 0;
+          swipeAxis.current = "pending";
+          setPaused(true);
+        }}
+        onPointerMove={(event) => {
+          if (pointerStartX.current === null || pointerStartY.current === null) {
+            return;
+          }
+
+          const deltaX = event.clientX - pointerStartX.current;
+          const deltaY = event.clientY - pointerStartY.current;
+
+          if (swipeAxis.current === "pending") {
+            if (Math.abs(deltaX) < 8 && Math.abs(deltaY) < 8) return;
+            swipeAxis.current =
+              Math.abs(deltaX) > Math.abs(deltaY) ? "x" : "y";
+            if (swipeAxis.current === "x") {
+              setIsDragging(true);
+              event.currentTarget.setPointerCapture(event.pointerId);
+            }
+          }
+
+          if (swipeAxis.current !== "x") return;
+          pointerDeltaX.current = deltaX;
+          setDragOffset(deltaX);
+        }}
+        onPointerUp={() => {
+          finishSwipe();
+          setPaused(false);
+        }}
+        onPointerCancel={() => {
+          resetSwipe();
+          setPaused(false);
+        }}
       >
         <div
           className="service-quotes-track"
           style={{
-            transform: step ? `translateX(-${index * step}px)` : undefined,
+            transform: step
+              ? `translateX(calc(-${index * step}px + ${dragOffset}px))`
+              : undefined,
           }}
         >
           {testimonials.map((item) => (

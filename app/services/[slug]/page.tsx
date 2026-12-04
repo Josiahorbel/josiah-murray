@@ -43,7 +43,7 @@ export default async function ServicePage({ params }: Props) {
         primaryCtaLabel="book a new project"
       />
       <ServiceTestimonials />
-      <ServiceGetting />
+      <ServiceGetting slug={slug} />
       <ServiceWorkingWithMe />
       <ServiceBookCta />
     </>

@@ -35,6 +35,7 @@ export function BookingForm() {
   const [days, setDays] = useState<DayInfo[]>([]);
   const [slots, setSlots] = useState<SlotInfo[]>([]);
   const [loadingMonth, setLoadingMonth] = useState(false);
+  const [loadingSlots, setLoadingSlots] = useState(false);
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "error">(
     "idle",
   );
@@ -63,14 +64,12 @@ export function BookingForm() {
       year: String(year),
       month: String(month),
     });
-    if (date) params.set("date", date);
 
     fetch(`/api/book/availability?${params}`)
       .then((res) => res.json())
-      .then((data: { days?: DayInfo[]; slots?: SlotInfo[] }) => {
+      .then((data: { days?: DayInfo[] }) => {
         if (!active) return;
         setDays(data.days ?? []);
-        setSlots(data.slots ?? []);
       })
       .catch(() => {
         if (!active) return;
@@ -79,7 +78,6 @@ export function BookingForm() {
             .filter((iso): iso is string => Boolean(iso))
             .map((iso) => ({ date: iso, available: isDateBookable(iso) })),
         );
-        setSlots([]);
       })
       .finally(() => {
         if (active) setLoadingMonth(false);
@@ -88,7 +86,43 @@ export function BookingForm() {
     return () => {
       active = false;
     };
-  }, [step, year, month, date, cells]);
+  }, [step, year, month, cells]);
+
+  useEffect(() => {
+    if (step !== 3 || !date) {
+      setSlots([]);
+      setLoadingSlots(false);
+      return;
+    }
+
+    let active = true;
+    setLoadingSlots(true);
+    setSlots([]);
+
+    const params = new URLSearchParams({
+      year: String(year),
+      month: String(month),
+      date,
+    });
+
+    fetch(`/api/book/availability?${params}`)
+      .then((res) => res.json())
+      .then((data: { slots?: SlotInfo[] }) => {
+        if (!active) return;
+        setSlots(data.slots ?? []);
+      })
+      .catch(() => {
+        if (!active) return;
+        setSlots([]);
+      })
+      .finally(() => {
+        if (active) setLoadingSlots(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [step, year, month, date]);
 
   function move(delta: number) {
     const next = shiftMonth(year, month, delta);
@@ -200,25 +234,27 @@ export function BookingForm() {
               Start with your name and email so I can confirm the introduction
               call.
             </p>
-            <label className="intro-book-field">
-              Full name
-              <input
-                value={name}
-                onChange={(event) => setName(event.target.value)}
-                autoComplete="name"
-                required
-              />
-            </label>
-            <label className="intro-book-field">
-              Email
-              <input
-                type="email"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-                autoComplete="email"
-                required
-              />
-            </label>
+            <div className="intro-book-fields-row">
+              <label className="intro-book-field">
+                Full name
+                <input
+                  value={name}
+                  onChange={(event) => setName(event.target.value)}
+                  autoComplete="name"
+                  required
+                />
+              </label>
+              <label className="intro-book-field">
+                Email
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  autoComplete="email"
+                  required
+                />
+              </label>
+            </div>
           </>
         ) : null}
 
@@ -319,17 +355,21 @@ export function BookingForm() {
 
             {date ? (
               <div className="intro-book-slots" role="list">
-                {slots.map((slot) => (
-                  <button
-                    key={slot.time}
-                    type="button"
-                    disabled={!slot.available}
-                    data-selected={time === slot.time}
-                    onClick={() => setTime(slot.time)}
-                  >
-                    {slot.time}
-                  </button>
-                ))}
+                {loadingSlots ? (
+                  <p className="intro-book-hint">Loading times…</p>
+                ) : (
+                  slots.map((slot) => (
+                    <button
+                      key={slot.time}
+                      type="button"
+                      disabled={!slot.available}
+                      data-selected={time === slot.time}
+                      onClick={() => setTime(slot.time)}
+                    >
+                      {slot.time}
+                    </button>
+                  ))
+                )}
               </div>
             ) : (
               <p className="intro-book-hint">Tap an available day to see times.</p>

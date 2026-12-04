@@ -54,6 +54,8 @@ export function Faq() {
                 type="button"
                 className="faq-trigger"
                 aria-expanded={isOpen}
+                aria-controls={`faq-panel-${index}`}
+                id={`faq-trigger-${index}`}
                 onClick={() => setOpen(isOpen ? null : index)}
               >
                 <span>{item.question}</span>
@@ -61,11 +63,17 @@ export function Faq() {
                   {isOpen ? "−" : "+"}
                 </span>
               </button>
-              {isOpen ? (
-                <div className="faq-answer">
+              <div
+                className="faq-answer"
+                id={`faq-panel-${index}`}
+                role="region"
+                aria-labelledby={`faq-trigger-${index}`}
+                aria-hidden={!isOpen}
+              >
+                <div className="faq-answer-inner">
                   <p>{item.answer}</p>
                 </div>
-              ) : null}
+              </div>
             </div>
           );
         })}
