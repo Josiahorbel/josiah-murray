@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { HandDrawnPlus } from "@/components/HandDrawnPlus";
 import { TypeIn } from "@/components/TypeIn";
 import { services } from "@/lib/services";
 
@@ -14,12 +15,19 @@ const links = [
 
 function MobileActiveIcon() {
   return (
-    <img
-      src="/images/icons/video-camera.svg"
-      alt=""
-      className="nav-mobile-active-icon"
-      aria-hidden="true"
-    />
+    <picture>
+      <source srcSet="/images/icons/camera-icon.webp" type="image/webp" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/images/icons/camera-icon.png"
+        alt=""
+        className="nav-mobile-active-icon"
+        width={20}
+        height={20}
+        decoding="async"
+        aria-hidden="true"
+      />
+    </picture>
   );
 }
 
@@ -103,7 +111,11 @@ export function Header() {
             >
               services
               <span className="nav-caret" aria-hidden="true">
-                {servicesOpen ? "−" : "+"}
+                {servicesOpen ? (
+                  "−"
+                ) : (
+                  <HandDrawnPlus className="hand-drawn-plus" />
+                )}
               </span>
             </button>
             {servicesOpen ? (
@@ -184,7 +196,11 @@ export function Header() {
             >
               services
               <span className="nav-caret" aria-hidden="true">
-                {mobileServicesOpen ? "−" : "+"}
+                {mobileServicesOpen ? (
+                  "−"
+                ) : (
+                  <HandDrawnPlus className="hand-drawn-plus" />
+                )}
               </span>
             </button>
             {mobileServicesOpen ? (

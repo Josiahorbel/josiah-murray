@@ -23,7 +23,19 @@ const HOME_META: Record<string, { year: string; blurb: string }> = {
 export function HomeProjects({ projects }: { projects: Project[] }) {
   return (
     <Reveal as="section" className="home-projects">
-      <h2>featured projects</h2>
+      <h2 className="heading-with-v home-projects-title">
+        <span>featured projects</span>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className="hand-drawn-star"
+          src="/images/icons/featured-star.webp"
+          alt=""
+          width={22}
+          height={22}
+          decoding="async"
+          aria-hidden="true"
+        />
+      </h2>
       <div className="home-projects-grid">
         {projects.map((project, index) => {
           const meta = HOME_META[project.slug];

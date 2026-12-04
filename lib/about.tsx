@@ -16,6 +16,8 @@ export type AboutSection = {
 export type AboutChapter = {
   id: string;
   label: string;
+  /** Small timeline node icon under /public */
+  icon: string;
   era: string;
   title: string;
   tone: "paper" | "summer" | "winter" | "spring" | "mist" | "midnight";
@@ -27,6 +29,7 @@ export const aboutChapters: AboutChapter[] = [
   {
     id: "starting-out",
     label: "01",
+    icon: "/images/icons/study-icon.webp",
     era: "2022",
     title: "Working and Studying",
     tone: "paper",
@@ -42,6 +45,7 @@ export const aboutChapters: AboutChapter[] = [
   {
     id: "version3",
     label: "02",
+    icon: "/images/icons/version-3-icon.webp",
     era: "2023",
     title: "version3",
     tone: "summer",
@@ -62,6 +66,7 @@ export const aboutChapters: AboutChapter[] = [
   {
     id: "documentaries",
     label: "03",
+    icon: "/images/icons/camera-icon.webp",
     era: "2024",
     title: "documentaries",
     tone: "winter",
@@ -83,6 +88,7 @@ export const aboutChapters: AboutChapter[] = [
   {
     id: "trusted-by-agencies",
     label: "04",
+    icon: "/images/icons/trusted-agencies-icon.webp",
     era: "2024–2025",
     title: "trusted by agencies",
     tone: "spring",
@@ -112,6 +118,7 @@ export const aboutChapters: AboutChapter[] = [
   {
     id: "across-the-north",
     label: "05",
+    icon: "/images/icons/north-icon.webp",
     era: "2025",
     title: "across the north",
     tone: "mist",
@@ -133,6 +140,7 @@ export const aboutChapters: AboutChapter[] = [
   {
     id: "dean-clough-studio",
     label: "06",
+    icon: "/images/icons/studio-icon.webp",
     era: "now",
     title: "finally, a studio",
     tone: "midnight",

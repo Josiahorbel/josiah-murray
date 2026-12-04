@@ -1,16 +1,19 @@
 import Link from "next/link";
 import { AboutPhotoCycle } from "@/components/home/AboutPhotoCycle";
+import { HandDrawnV } from "@/components/HandDrawnV";
 import { TypeIn } from "@/components/TypeIn";
 import { Parallax, Reveal } from "@/lib/motion";
 
 export function About() {
   return (
     <Reveal as="section" className="about">
-      <TypeIn
-        as="h2"
-        className="about-heading"
-        text="> 4+ years industry experience and counting."
-      />
+      <h2 className="about-heading heading-with-v">
+        <HandDrawnV direction="right" />
+        <TypeIn
+          as="span"
+          text="4+ years industry experience and counting."
+        />
+      </h2>
       <Parallax speed={0.18} className="about-photo">
         <AboutPhotoCycle />
       </Parallax>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { HandDrawnPlus } from "@/components/HandDrawnPlus";
 import { Reveal } from "@/lib/motion";
 
 const faqs = [
@@ -47,7 +48,7 @@ export function Faq({ showTitle = false, className }: FaqProps) {
   return (
     <Reveal as="section" className={`faq${className ? ` ${className}` : ""}`}>
       <h2 className={showTitle ? "faq-title" : "sr-only"}>
-        {showTitle ? "FAQ" : "> faq"}
+        {showTitle ? "FAQ" : "faq"}
       </h2>
       <div className="faq-grid">
         {faqs.map((item, index) => {
@@ -67,7 +68,11 @@ export function Faq({ showTitle = false, className }: FaqProps) {
               >
                 <span>{item.question}</span>
                 <span className="faq-icon" aria-hidden="true">
-                  {isOpen ? "−" : "+"}
+                  {isOpen ? (
+                    "−"
+                  ) : (
+                    <HandDrawnPlus className="hand-drawn-plus" />
+                  )}
                 </span>
               </button>
               <div

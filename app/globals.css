@@ -422,6 +422,60 @@ strong,
   font-family: var(--font-mono);
   font-weight: 400;
   font-size: 0.85em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0.9em;
+  min-height: 0.9em;
+}
+
+.hand-drawn-plus {
+  width: 0.95em;
+  height: 0.95em;
+  object-fit: contain;
+  display: block;
+  filter: brightness(0);
+}
+
+.hand-drawn-v {
+  width: 0.78em;
+  height: 0.78em;
+  object-fit: contain;
+  display: inline-block;
+  vertical-align: -0.05em;
+  flex-shrink: 0;
+  filter: brightness(0);
+  transition: transform 0.25s var(--motion-ease);
+}
+
+.hand-drawn-v.is-up {
+  transform: rotate(180deg);
+}
+
+.hand-drawn-v.is-down {
+  transform: rotate(0deg);
+}
+
+.hand-drawn-v.is-right {
+  transform: rotate(270deg);
+}
+
+.heading-with-v {
+  display: inline-flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.35em;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.heading-with-v .hand-drawn-v {
+  margin-top: 0.18em;
+}
+
+.heading-with-v > span {
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 .nav-dropdown {
@@ -749,6 +803,22 @@ strong,
   margin-bottom: 1.75rem;
 }
 
+.hand-drawn-star {
+  width: 0.85em;
+  height: 0.85em;
+  object-fit: contain;
+  display: inline-block;
+  flex-shrink: 0;
+  margin-top: 0.12em;
+  filter: brightness(0);
+  transform: rotate(30deg);
+}
+
+.home-projects-title .hand-drawn-star {
+  width: 0.78em;
+  height: 0.78em;
+}
+
 .home-projects-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -862,6 +932,16 @@ strong,
   font-size: 1.1rem;
   line-height: 1;
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.1rem;
+  min-height: 1.1rem;
+}
+
+.faq-icon .hand-drawn-plus {
+  width: 1.05rem;
+  height: 1.05rem;
 }
 
 .faq-answer {
@@ -1025,6 +1105,21 @@ strong,
 .milestones h2 {
   font-size: clamp(2rem, 4.6vw, 3.4rem);
   margin-bottom: 5vh;
+}
+
+.hand-drawn-sword {
+  width: 0.95em;
+  height: 0.95em;
+  object-fit: contain;
+  display: inline-block;
+  flex-shrink: 0;
+  margin-top: 0.08em;
+  filter: brightness(0);
+}
+
+.milestones-title .hand-drawn-sword {
+  width: 0.9em;
+  height: 0.9em;
 }
 
 .milestones-track-wrap {
@@ -1606,6 +1701,30 @@ strong,
   display: block;
 }
 
+.project-card.is-coming-soon {
+  cursor: default;
+  pointer-events: none;
+  user-select: none;
+}
+
+.project-card.is-coming-soon .project-card-media img {
+  filter: grayscale(1) brightness(0.78) contrast(0.92);
+  transform: none;
+}
+
+.project-card.is-coming-soon .project-card-media::after {
+  background: color-mix(in srgb, var(--midnight) 28%, transparent);
+  opacity: 1;
+}
+
+.project-card.is-coming-soon .project-card-title {
+  opacity: 0.92;
+}
+
+.project-card.is-coming-soon .project-card-meta {
+  opacity: 0.55;
+}
+
 .project-card-media {
   position: relative;
   aspect-ratio: 4 / 3;
@@ -1806,17 +1925,17 @@ strong,
 
 .explore-services-caret {
   flex: 0 0 auto;
-  width: 0.45rem;
-  height: 0.45rem;
-  border-right: 1.5px solid var(--midnight);
-  border-bottom: 1.5px solid var(--midnight);
-  transform: translateY(-15%) rotate(45deg);
-  opacity: 0.7;
-  transition: transform 0.25s var(--motion-ease);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.95rem;
+  height: 0.95rem;
+  opacity: 0.85;
 }
 
-.explore-services-select.is-open .explore-services-caret {
-  transform: translateY(15%) rotate(225deg);
+.explore-services-caret .hand-drawn-v {
+  width: 0.85rem;
+  height: 0.85rem;
 }
 
 .explore-services-select:hover,
@@ -2546,11 +2665,19 @@ strong,
 }
 
 .about-timeline-node-inner {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.04em;
-  font-weight: 600;
-  opacity: 0.55;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  opacity: 0.7;
+}
+
+.about-timeline-node-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  object-fit: contain;
+  display: block;
+  filter: brightness(0);
 }
 
 .about-timeline-tab-title {
@@ -2587,7 +2714,10 @@ strong,
 
 .about-timeline-tab.is-done .about-timeline-node-inner {
   opacity: 1;
-  color: var(--paper);
+}
+
+.about-timeline-tab.is-done .about-timeline-node-icon {
+  filter: brightness(0) invert(1);
 }
 
 .about-timeline-tab.is-active .about-timeline-node {
@@ -2631,8 +2761,8 @@ strong,
   opacity: 1;
 }
 
-.about-timeline-tab.is-active.tone-midnight .about-timeline-node-inner {
-  color: var(--paper);
+.about-timeline-tab.is-active.tone-midnight .about-timeline-node-icon {
+  filter: brightness(0) invert(1);
 }
 
 .about-timeline-tab:focus-visible .about-timeline-node {
@@ -4242,6 +4372,12 @@ h3.type-in {
     transform: translate(-50%, -50%);
   }
 
+  .about-path .about-path-tab.is-done .about-timeline-node,
+  .about-path .about-path-tab.is-active.tone-midnight .about-timeline-node {
+    background: var(--midnight);
+    border-color: var(--midnight);
+  }
+
   /* Glow only — no scale, so active state never covers the labels */
   .about-path .about-path-tab.is-active .about-timeline-node {
     transform: translate(-50%, -50%);
@@ -4366,9 +4502,14 @@ h3.type-in {
   }
 
   .explore-services-caret {
-    width: 0.5rem;
-    height: 0.5rem;
+    width: 0.85rem;
+    height: 0.85rem;
     opacity: 0.85;
+  }
+
+  .explore-services-caret .hand-drawn-v {
+    width: 0.75rem;
+    height: 0.75rem;
   }
 
   .explore-services-menu {

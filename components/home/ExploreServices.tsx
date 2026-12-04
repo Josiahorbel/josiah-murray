@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { HandDrawnV } from "@/components/HandDrawnV";
 import { Reveal } from "@/lib/motion";
 import { services, type Service } from "@/lib/services";
 
@@ -60,7 +61,9 @@ export function ExploreServices() {
             onClick={() => setOpen((current) => !current)}
           >
             <span className="explore-services-value">{selected.title}</span>
-            <span className="explore-services-caret" aria-hidden="true" />
+            <span className="explore-services-caret" aria-hidden="true">
+              <HandDrawnV direction={open ? "up" : "down"} />
+            </span>
           </button>
           {open ? (
             <ul

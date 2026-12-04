@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { HandDrawnV } from "@/components/HandDrawnV";
 import { TypeIn } from "@/components/TypeIn";
 import { Reveal } from "@/lib/motion";
 
@@ -117,7 +118,20 @@ export function Milestones() {
           <TypeIn as="p" className="milestones-kicker" text="the path so far" />
           <span className="milestones-rule" aria-hidden="true" />
         </div>
-        <h2>&gt; milestones &amp; impact</h2>
+        <h2 className="heading-with-v milestones-title">
+          <HandDrawnV direction="right" />
+          <span>milestones &amp; impact</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className="hand-drawn-sword"
+            src="/images/icons/sword.webp"
+            alt=""
+            width={22}
+            height={22}
+            decoding="async"
+            aria-hidden="true"
+          />
+        </h2>
 
         <div className="milestones-track-wrap">
           <div className="milestones-line" aria-hidden="true" />

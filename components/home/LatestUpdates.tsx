@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { HandDrawnV } from "@/components/HandDrawnV";
 import type { Post } from "@/lib/cms";
 import { Reveal } from "@/lib/motion";
 
@@ -27,7 +28,10 @@ export function LatestUpdates({ posts }: { posts: Post[] }) {
 
   return (
     <Reveal as="section" className="latest-updates">
-      <h2>&gt; latest updates</h2>
+      <h2 className="heading-with-v">
+        <HandDrawnV direction="right" />
+        <span>latest updates</span>
+      </h2>
 
       <div className="latest-updates-layout">
         <article className="latest-updates-feature">

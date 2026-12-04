@@ -132,7 +132,16 @@ function TimelineTab({
   const node = (
     <span className="about-timeline-node" aria-hidden="true">
       <span className="about-timeline-node-inner">
-        {index < active ? "✓" : item.label}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className="about-timeline-node-icon"
+          src={item.icon}
+          alt=""
+          width={20}
+          height={20}
+          decoding="async"
+          loading="lazy"
+        />
       </span>
     </span>
   );

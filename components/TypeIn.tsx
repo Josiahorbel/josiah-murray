@@ -26,6 +26,8 @@ type TypeInProps = {
   /** Wait until in view before typing. Default true. */
   onceVisible?: boolean;
   style?: CSSProperties;
+  /** Fires once when the full string has finished typing. */
+  onComplete?: () => void;
 };
 
 function pickDuration(min: number, max: number) {
@@ -91,6 +93,7 @@ export function TypeIn({
   maxDuration = 2.4,
   onceVisible = true,
   style,
+  onComplete,
 }: TypeInProps) {
   const parts: TypeInSegment[] =
     segments ?? (text != null ? [{ text }] : [{ text: "" }]);
@@ -100,6 +103,9 @@ export function TypeIn({
   const [visible, setVisible] = useState(!onceVisible);
   const [count, setCount] = useState(0);
   const reduceMotion = useRef(false);
+  const completedRef = useRef(false);
+  const onCompleteRef = useRef(onComplete);
+  onCompleteRef.current = onComplete;
 
   useEffect(() => {
     reduceMotion.current = window.matchMedia(
@@ -130,6 +136,7 @@ export function TypeIn({
   }, [onceVisible, full]);
 
   useEffect(() => {
+    completedRef.current = false;
     if (reduceMotion.current) {
       setCount(full.length);
       return;
@@ -164,6 +171,13 @@ export function TypeIn({
       window.clearTimeout(timer);
     };
   }, [full, visible, minDuration, maxDuration]);
+
+  useEffect(() => {
+    if (completedRef.current) return;
+    if (!visible || full.length === 0 || count < full.length) return;
+    completedRef.current = true;
+    onCompleteRef.current?.();
+  }, [count, full.length, visible]);
 
   return (
     <Tag

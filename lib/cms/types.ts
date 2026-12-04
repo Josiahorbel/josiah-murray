@@ -13,6 +13,8 @@ export type Project = {
   description: string;
   featured: boolean;
   featuredOrder: number;
+  /** Shown in lists but not clickable; case study page still exists. */
+  comingSoon?: boolean;
   thumbnail: string | null;
   gallery: string[];
   milestones: ProjectMilestone[];

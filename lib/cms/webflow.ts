@@ -45,6 +45,7 @@ function mapProject(fieldData: Record<string, unknown>): Project {
     description: str(fieldData.description),
     featured: bool(fieldData.featured),
     featuredOrder: num(fieldData.featuredorder ?? fieldData.featuredOrder),
+    comingSoon: bool(fieldData.comingsoon ?? fieldData.comingSoon),
     thumbnail: imageUrl(fieldData.thumbnail),
     gallery: Array.isArray(fieldData.gallery)
       ? fieldData.gallery

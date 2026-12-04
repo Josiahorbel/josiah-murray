@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { HandDrawnV } from "@/components/HandDrawnV";
 import { ProjectCard } from "@/components/ProjectCard";
 import { getProjects } from "@/lib/cms";
 import { Reveal } from "@/lib/motion";
@@ -16,7 +17,10 @@ export default async function GalleryPage() {
 
   return (
     <Reveal as="section" className="page-shell">
-      <h1>&gt; gallery</h1>
+      <h1 className="heading-with-v">
+        <HandDrawnV direction="right" />
+        <span>gallery</span>
+      </h1>
       <p className="lede">
         films made in west yorkshire and nearby. stills are placeholders until
         the rushes land.

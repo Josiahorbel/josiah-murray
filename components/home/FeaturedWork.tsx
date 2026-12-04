@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { HandDrawnV } from "@/components/HandDrawnV";
 import { ProjectCard } from "@/components/ProjectCard";
 import type { Project } from "@/lib/cms";
 import { Reveal } from "@/lib/motion";
@@ -7,7 +8,10 @@ import { Reveal } from "@/lib/motion";
 export function FeaturedWork({ projects }: { projects: Project[] }) {
   return (
     <Reveal as="section" className="featured">
-      <h2>&gt; highlighted work</h2>
+      <h2 className="heading-with-v">
+        <HandDrawnV direction="right" />
+        <span>highlighted work</span>
+      </h2>
       <div className="featured-grid">
         {projects.map((project, index) => (
           <ProjectCard key={project.slug} project={project} index={index} />

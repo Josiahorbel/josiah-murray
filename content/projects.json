@@ -340,6 +340,7 @@
     "description": "Remember Me is a short film built on performance, light and a small kit footprint. Narrative work that still feels grounded in the North.",
     "featured": false,
     "featuredOrder": 9,
+    "comingSoon": true,
     "thumbnail": "/images/thumbnails/remember-me/01.png",
     "gallery": [
       "/images/thumbnails/remember-me/01.png",

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { HandDrawnV } from "@/components/HandDrawnV";
 import { TypeIn } from "@/components/TypeIn";
 import { getPosts } from "@/lib/cms";
 import { Reveal } from "@/lib/motion";
@@ -26,7 +27,10 @@ export default async function UpdatesPage() {
 
   return (
     <Reveal as="section" className="page-shell">
-      <h1>&gt; updates</h1>
+      <h1 className="heading-with-v">
+        <HandDrawnV direction="right" />
+        <span>updates</span>
+      </h1>
       <p className="lede">
         notes from set: halifax mornings, bradford streets, leeds offices.
       </p>
