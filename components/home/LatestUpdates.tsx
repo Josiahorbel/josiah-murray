@@ -35,7 +35,7 @@ export function LatestUpdates({ posts }: { posts: BlogPostCard[] }) {
           <BlogCover
             mainImage={latest.mainImage}
             youtubeUrl={latest.youtubeUrl}
-            alt=""
+            alt={latest.title}
             width={1600}
             height={1000}
             sizes="(max-width: 860px) 100vw, 68vw"

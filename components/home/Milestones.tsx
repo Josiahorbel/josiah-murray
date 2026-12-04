@@ -60,8 +60,8 @@ export function Milestones() {
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (reduce.matches) {
-      setInView(true);
-      return;
+      const idle = window.setTimeout(() => setInView(true), 0);
+      return () => window.clearTimeout(idle);
     }
 
     const observer = new IntersectionObserver(

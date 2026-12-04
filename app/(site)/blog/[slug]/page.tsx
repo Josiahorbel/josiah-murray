@@ -20,6 +20,7 @@ import {
 } from "@/sanity/lib/video";
 
 export const revalidate = 60;
+/** Allow newly published Sanity posts without a full rebuild. Unknown slugs still use not-found.tsx. */
 export const dynamicParams = true;
 
 type Props = {
@@ -99,12 +100,25 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         ]
       : undefined;
 
+  const isSamplePost = post.slug === "channel-launch-first-video";
+  const shouldNoIndex = Boolean(post.seo?.noIndex) || isSamplePost;
+  const shareImages =
+    openGraphImages ??
+    [
+      {
+        url: site.defaultOgImage,
+        width: 1200,
+        height: 630,
+        alt: `${site.name} — videographer, West Yorkshire`,
+      },
+    ];
+
   return {
     title: post.seo?.metaTitle?.trim() ? { absolute: title } : post.title,
     description,
     keywords: keywords.length > 0 ? keywords : undefined,
     alternates: { canonical },
-    robots: post.seo?.noIndex
+    robots: shouldNoIndex
       ? { index: false, follow: false }
       : { index: true, follow: true },
     openGraph: {
@@ -116,13 +130,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       modifiedTime: post._updatedAt,
       authors: post.author ? [post.author] : [site.name],
       tags: post.tags ?? undefined,
-      images: openGraphImages,
+      images: shareImages,
     },
     twitter: {
-      card: openGraphImages ? "summary_large_image" : "summary",
+      card: "summary_large_image",
       title,
       description,
-      images: openGraphImages ? [openGraphImages[0].url] : undefined,
+      images: [shareImages[0].url],
     },
   };
 }

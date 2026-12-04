@@ -29,7 +29,8 @@ export function HandDrawnPlus({ className }: HandDrawnPlusProps) {
   const [src, setSrc] = useState<string | null>(null);
 
   useEffect(() => {
-    setSrc(pickPlusSrc());
+    const idle = window.setTimeout(() => setSrc(pickPlusSrc()), 0);
+    return () => window.clearTimeout(idle);
   }, []);
 
   if (!src) {

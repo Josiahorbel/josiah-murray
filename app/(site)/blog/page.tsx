@@ -4,6 +4,7 @@ import { BlogCover } from "@/components/blog/BlogCover";
 import { HandDrawnV } from "@/components/HandDrawnV";
 import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/lib/motion";
+import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { formatBlogDate } from "@/sanity/lib/dates";
 import { getBlogPosts } from "@/sanity/lib/posts";
@@ -15,25 +16,17 @@ const title = "Blog";
 const description =
   "Writing from Josiah Murray, videographer and director of photography in West Yorkshire.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title,
   description,
-  alternates: { canonical: "/blog" },
-  openGraph: {
-    type: "website",
-    url: "/blog",
-    title: `${title} | ${site.name}`,
-    description,
-  },
-  twitter: {
-    card: "summary",
-    title: `${title} | ${site.name}`,
-    description,
-  },
-};
+  path: "/blog",
+});
+
+const SAMPLE_BLOG_SLUGS = new Set(["channel-launch-first-video"]);
 
 export default async function BlogPage() {
-  const { posts, error } = await getBlogPosts();
+  const { posts: allPosts, error } = await getBlogPosts();
+  const posts = allPosts.filter((post) => !SAMPLE_BLOG_SLUGS.has(post.slug));
 
   return (
     <Reveal as="section" className="page-shell" variant="fade-up">

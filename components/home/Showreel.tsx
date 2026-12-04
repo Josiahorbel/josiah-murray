@@ -3,7 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 
 const DEFAULT_SRC = "/videos/showreel.mp4";
-const DEFAULT_POSTER = "/images/showreel-poster.png";
+const MOBILE_SRC = "/videos/showreel-mobile.mp4";
+const DEFAULT_POSTER = "/images/showreel-poster.webp";
+const POSTER_FALLBACK = "/images/showreel-poster.jpg";
 
 type ShowreelProps = {
   src?: string;
@@ -17,12 +19,24 @@ export function Showreel({
   label = "Showreel",
 }: ShowreelProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  // Prefer the light poster for first paint / LCP; upgrade to video after probe.
   const [hasVideo, setHasVideo] = useState(false);
+  const [preferMobile, setPreferMobile] = useState(false);
+  const isDefaultShowreel = src === DEFAULT_SRC;
+  const activeSrc =
+    isDefaultShowreel && preferMobile ? MOBILE_SRC : src;
+
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 860px)");
+    const sync = () => setPreferMobile(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
 
   useEffect(() => {
     let active = true;
-    setHasVideo(false);
-    fetch(src, { method: "HEAD" })
+    fetch(activeSrc, { method: "HEAD" })
       .then((res) => {
         if (active) setHasVideo(res.ok);
       })
@@ -32,7 +46,7 @@ export function Showreel({
     return () => {
       active = false;
     };
-  }, [src]);
+  }, [activeSrc]);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -42,8 +56,29 @@ export function Showreel({
       video.pause();
       return;
     }
-    video.play().catch(() => undefined);
-  }, [hasVideo, src]);
+
+    const play = () => {
+      video.play().catch(() => undefined);
+    };
+
+    if (preferMobile) {
+      const w = window as Window & {
+        requestIdleCallback?: (
+          callback: IdleRequestCallback,
+          options?: IdleRequestOptions,
+        ) => number;
+        cancelIdleCallback?: (handle: number) => void;
+      };
+      if (typeof w.requestIdleCallback === "function") {
+        const idle = w.requestIdleCallback(play, { timeout: 1800 });
+        return () => w.cancelIdleCallback?.(idle);
+      }
+      const timeout = window.setTimeout(play, 600);
+      return () => window.clearTimeout(timeout);
+    }
+
+    play();
+  }, [hasVideo, activeSrc, preferMobile]);
 
   return (
     <div className="hero-reel">
@@ -55,16 +90,26 @@ export function Showreel({
           muted
           loop
           playsInline
-          preload="metadata"
+          preload={preferMobile ? "none" : "metadata"}
           poster={poster}
           aria-label={label}
           onError={() => setHasVideo(false)}
         >
-          <source src={src} type="video/mp4" />
+          <source src={activeSrc} type="video/mp4" />
         </video>
       ) : (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img className="hero-reel-media" src={poster} alt="" />
+        <picture>
+          <source srcSet={poster} type="image/webp" />
+          <img
+            className="hero-reel-media"
+            src={POSTER_FALLBACK}
+            alt="Showreel still from Josiah Murray’s West Yorkshire videography work"
+            width={1962}
+            height={1310}
+            decoding="async"
+            fetchPriority="high"
+          />
+        </picture>
       )}
       <div className="hero-veil" aria-hidden="true" />
     </div>

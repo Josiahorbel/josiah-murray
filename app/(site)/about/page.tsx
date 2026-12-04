@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AboutTimeline } from "@/components/about/AboutTimeline";
+import { pageMetadata } from "@/lib/seo";
 import { Reveal } from "@/lib/motion";
 
-export const metadata: Metadata = {
-  title: "About me | Videographer West Yorkshire",
+export const metadata: Metadata = pageMetadata({
+  title: "About me",
   description:
     "Josiah Murray, videographer and Director of Photography based in West Yorkshire. From freelance beginnings and Version3 to Dean Clough studio.",
-};
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

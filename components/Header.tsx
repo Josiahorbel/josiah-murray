@@ -17,7 +17,6 @@ function MobileActiveIcon() {
   return (
     <picture>
       <source srcSet="/images/icons/camera-icon.webp" type="image/webp" />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/images/icons/camera-icon.png"
         alt=""
@@ -62,12 +61,15 @@ export function Header() {
   }, [pathname]);
 
   useEffect(() => {
-    setServicesOpen(false);
-    setMobileOpen(false);
-    setMobileServicesOpen(false);
-    // New route starts at the top — yellow until they scroll into the lower half.
-    setPastMid(false);
-    setScrolled(false);
+    const reset = window.setTimeout(() => {
+      setServicesOpen(false);
+      setMobileOpen(false);
+      setMobileServicesOpen(false);
+      // New route starts at the top — yellow until they scroll into the lower half.
+      setPastMid(false);
+      setScrolled(false);
+    }, 0);
+    return () => window.clearTimeout(reset);
   }, [pathname]);
 
   useEffect(() => {
@@ -135,21 +137,24 @@ export function Header() {
                 )}
               </span>
             </button>
-            {servicesOpen ? (
-              <div className="nav-dropdown" role="menu">
-                {services.map((service) => (
-                  <Link
-                    key={service.slug}
-                    href={`/services/${service.slug}`}
-                    role="menuitem"
-                    className="nav-dropdown-link"
-                    onClick={() => setServicesOpen(false)}
-                  >
-                    {service.title}
-                  </Link>
-                ))}
-              </div>
-            ) : null}
+            <div
+              className={`nav-dropdown${servicesOpen ? " is-open" : ""}`}
+              role="menu"
+              hidden={!servicesOpen}
+            >
+              {services.map((service) => (
+                <Link
+                  key={service.slug}
+                  href={`/services/${service.slug}`}
+                  role="menuitem"
+                  className="nav-dropdown-link"
+                  tabIndex={servicesOpen ? 0 : -1}
+                  onClick={() => setServicesOpen(false)}
+                >
+                  {service.title}
+                </Link>
+              ))}
+            </div>
           </div>
           {links.map((link) => {
             const current =
@@ -220,20 +225,22 @@ export function Header() {
                 )}
               </span>
             </button>
-            {mobileServicesOpen ? (
-              <div className="nav-mobile-submenu">
-                {services.map((service) => (
-                  <Link
-                    key={service.slug}
-                    href={`/services/${service.slug}`}
-                    className="nav-mobile-sublink"
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    {service.title}
-                  </Link>
-                ))}
-              </div>
-            ) : null}
+            <div
+              className={`nav-mobile-submenu${mobileServicesOpen ? " is-open" : ""}`}
+              hidden={!mobileServicesOpen}
+            >
+              {services.map((service) => (
+                <Link
+                  key={service.slug}
+                  href={`/services/${service.slug}`}
+                  className="nav-mobile-sublink"
+                  tabIndex={mobileServicesOpen ? 0 : -1}
+                  onClick={() => setMobileOpen(false)}
+                >
+                  {service.title}
+                </Link>
+              ))}
+            </div>
           </div>
           {links.map((link) => {
             const current =

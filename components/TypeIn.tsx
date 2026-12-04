@@ -45,15 +45,12 @@ function delayForChar(char: string, baseMs: number) {
   let delay = baseMs * (0.55 + Math.random() * 0.9);
 
   if (isPauseChar(char)) {
-    // Often linger on spaces / punctuation like a real typist
     if (Math.random() < 0.7) {
       delay += 90 + Math.random() * 260;
     }
   } else if (Math.random() < 0.12) {
-    // Occasional mid-word stumble
     delay += 70 + Math.random() * 200;
   } else if (Math.random() < 0.04) {
-    // Rare longer think
     delay += 140 + Math.random() * 280;
   }
 
@@ -100,12 +97,17 @@ export function TypeIn({
   const full = parts.map((part) => part.text).join("");
 
   const ref = useRef<HTMLElement | null>(null);
+  // Full string on the server / first paint so crawlers see the H1 copy.
   const [visible, setVisible] = useState(!onceVisible);
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(full.length);
+  const [readyToAnimate, setReadyToAnimate] = useState(false);
   const reduceMotion = useRef(false);
   const completedRef = useRef(false);
   const onCompleteRef = useRef(onComplete);
-  onCompleteRef.current = onComplete;
+
+  useEffect(() => {
+    onCompleteRef.current = onComplete;
+  }, [onComplete]);
 
   useEffect(() => {
     reduceMotion.current = window.matchMedia(
@@ -114,7 +116,10 @@ export function TypeIn({
     if (reduceMotion.current) {
       setVisible(true);
       setCount(full.length);
+      setReadyToAnimate(false);
+      return;
     }
+    setReadyToAnimate(true);
   }, [full]);
 
   useEffect(() => {
@@ -137,40 +142,39 @@ export function TypeIn({
 
   useEffect(() => {
     completedRef.current = false;
-    if (reduceMotion.current) {
-      setCount(full.length);
-      return;
-    }
-    setCount(0);
+    if (reduceMotion.current || !readyToAnimate) return;
     if (!visible || full.length === 0) return;
-
-    const targetMs = pickDuration(minDuration, maxDuration) * 1000;
-    // Leave ~22% of the budget for natural pauses so total stays near the pick
-    const baseMs = (targetMs * 0.78) / full.length;
 
     let index = 0;
     let timer = 0;
     let cancelled = false;
+    const targetMs = pickDuration(minDuration, maxDuration) * 1000;
+    const baseMs = (targetMs * 0.78) / full.length;
 
-    const step = () => {
+    // Defer the zeroing so the effect body does not sync-set during commit.
+    timer = window.setTimeout(() => {
       if (cancelled) return;
-      index += 1;
-      setCount(index);
-      if (index >= full.length) return;
-      // Hesitate after the character we just typed (spaces, punctuation, letters)
-      timer = window.setTimeout(
-        step,
-        delayForChar(full[index - 1] ?? " ", baseMs),
-      );
-    };
+      setCount(0);
 
-    timer = window.setTimeout(step, baseMs * (0.4 + Math.random() * 0.4));
+      const step = () => {
+        if (cancelled) return;
+        index += 1;
+        setCount(index);
+        if (index >= full.length) return;
+        timer = window.setTimeout(
+          step,
+          delayForChar(full[index - 1] ?? " ", baseMs),
+        );
+      };
+
+      timer = window.setTimeout(step, baseMs * (0.4 + Math.random() * 0.4));
+    }, 0);
 
     return () => {
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [full, visible, minDuration, maxDuration]);
+  }, [full, visible, minDuration, maxDuration, readyToAnimate]);
 
   useEffect(() => {
     if (completedRef.current) return;
@@ -184,13 +188,12 @@ export function TypeIn({
       ref={ref}
       className={`type-in${className ? ` ${className}` : ""}`}
       style={style}
-      data-typing={count < full.length ? "true" : "false"}
+      data-typing={readyToAnimate && count < full.length ? "true" : "false"}
     >
-      <span className="type-in-live" aria-hidden="true">
+      <span className="type-in-live">
         {renderTyped(parts, count)}
-        <span className="type-in-caret" />
+        <span className="type-in-caret" aria-hidden="true" />
       </span>
-      <span className="sr-only">{full}</span>
     </Tag>
   );
 }

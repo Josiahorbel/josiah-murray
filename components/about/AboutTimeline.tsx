@@ -152,7 +152,7 @@ function TimelineTab({
       role="tab"
       id={`about-tab-${item.id}`}
       aria-selected={index === active}
-      aria-controls="about-timeline-panel"
+      aria-controls={`about-timeline-panel-${item.id}`}
       className={`${className} tone-${item.tone} ${state}`}
       onClick={() => onSelect(index)}
     >
@@ -262,76 +262,89 @@ export function AboutTimeline() {
         </div>
       )}
 
-      <div
-        className="about-timeline-panel"
-        id="about-timeline-panel"
-        role="tabpanel"
-        aria-labelledby={`about-tab-${chapter.id}`}
-        key={chapter.id}
-      >
-        <TypeIn
-          as="p"
-          className="about-timeline-index"
-          text={chapter.label}
-          onceVisible={false}
-        />
+      {aboutChapters.map((item, chapterIndex) => {
+        const isActive = chapterIndex === active;
+        return (
+          <div
+            key={item.id}
+            className={`about-timeline-panel${isActive ? " is-active" : ""}`}
+            id={`about-timeline-panel-${item.id}`}
+            role="tabpanel"
+            aria-labelledby={`about-tab-${item.id}`}
+            hidden={!isActive}
+          >
+            <TypeIn
+              as="p"
+              className="about-timeline-index"
+              text={item.label}
+              onceVisible={false}
+            />
 
-        <div className="about-timeline-blocks">
-          {chapter.sections.map((section, sectionIndex) => (
-            <article
-              key={`${chapter.id}-${section.title}`}
-              className="about-timeline-block"
-            >
-              <div className="about-timeline-copy">
-                <h2>{section.title}</h2>
-                {section.subtitle ? (
-                  <p className="about-timeline-subtitle">{section.subtitle}</p>
-                ) : null}
-                <p className="about-timeline-body">{section.body}</p>
-                {sectionIndex === chapter.sections.length - 1 ? (
-                  <TypeIn
-                    key={isMobile ? "hint-mobile" : "hint-desktop"}
-                    as="p"
-                    className="about-timeline-hint"
-                    text={
-                      isMobile
-                        ? "follow the path: top is the start, bottom is now."
-                        : "click a milestone: left is the start, right is now."
-                    }
-                    onceVisible={false}
-                  />
-                ) : null}
-              </div>
+            <div className="about-timeline-blocks">
+              {item.sections.map((section, sectionIndex) => (
+                <article
+                  key={`${item.id}-${section.title}`}
+                  className="about-timeline-block"
+                >
+                  <div className="about-timeline-copy">
+                    <h2>{section.title}</h2>
+                    {section.subtitle ? (
+                      <p className="about-timeline-subtitle">
+                        {section.subtitle}
+                      </p>
+                    ) : null}
+                    <p className="about-timeline-body">{section.body}</p>
+                    {isActive &&
+                    sectionIndex === item.sections.length - 1 ? (
+                      <TypeIn
+                        key={isMobile ? "hint-mobile" : "hint-desktop"}
+                        as="p"
+                        className="about-timeline-hint"
+                        text={
+                          isMobile
+                            ? "follow the path: top is the start, bottom is now."
+                            : "click a milestone: left is the start, right is now."
+                        }
+                        onceVisible={false}
+                      />
+                    ) : null}
+                  </div>
 
-              <div
-                className={`about-timeline-media${section.image ? "" : " is-placeholder"}`}
-              >
-                {section.image ? (
-                  <Image
-                    src={section.image}
-                    alt={`${section.title} | Josiah Murray`}
-                    fill
-                    sizes="(max-width: 860px) 92vw, 48vw"
-                    priority={active === 0 && sectionIndex === 0}
-                    style={{
-                      objectFit: "cover",
-                      objectPosition: section.imagePosition ?? "center",
-                      ...(section.imageShiftY
-                        ? {
-                            transform: `translateY(${section.imageShiftY}) scale(1.12)`,
-                            transformOrigin: "center top",
-                          }
-                        : {}),
-                    }}
-                  />
-                ) : (
-                  <span>image coming soon</span>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
+                  <div
+                    className={`about-timeline-media${section.image ? "" : " is-placeholder"}`}
+                  >
+                    {section.image ? (
+                      <Image
+                        src={section.image}
+                        alt={`${section.title} | Josiah Murray`}
+                        fill
+                        sizes="(max-width: 860px) 92vw, 48vw"
+                        priority={chapterIndex === 0 && sectionIndex === 0}
+                        style={{
+                          objectFit: "cover",
+                          objectPosition: section.imagePosition ?? "center",
+                          ...(section.imageShiftY
+                            ? {
+                                transform: `translateY(${section.imageShiftY}) scale(1.12)`,
+                                transformOrigin: "center top",
+                              }
+                            : {}),
+                        }}
+                      />
+                    ) : (
+                      <span>image coming soon</span>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+      {/* Keep a stable reference for the active chapter label used by CSS hooks */}
+      <span className="sr-only" aria-live="polite">
+        {chapter.title}
+      </span>
     </div>
   );
 }

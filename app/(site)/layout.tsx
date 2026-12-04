@@ -9,21 +9,26 @@ export const metadata: Metadata = {
     template: "%s | Josiah Murray",
   },
   description: site.description,
-  keywords: [
-    "videographer West Yorkshire",
-    "videographer Halifax",
-    "videographer Bradford",
-    "videographer Leeds",
-    "videographer Calderdale",
-    "Director of Photography West Yorkshire",
-    "Josiah Murray",
-  ],
   openGraph: {
     type: "website",
     locale: "en_GB",
     siteName: site.name,
     title: site.title,
     description: site.description,
+    images: [
+      {
+        url: site.defaultOgImage,
+        width: 1200,
+        height: 630,
+        alt: `${site.name} — videographer, West Yorkshire`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.title,
+    description: site.description,
+    images: [site.defaultOgImage],
   },
 };
 
