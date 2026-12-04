@@ -29,7 +29,8 @@ export const BLOG_POSTS_QUERY = defineQuery(`
         title,
         "slug": slug.current
       },
-      mainImage ${imageFields}
+      mainImage ${imageFields},
+      youtubeUrl
     }
 `);
 
@@ -49,6 +50,7 @@ export const BLOG_POST_QUERY = defineQuery(`
       "slug": slug.current
     },
     mainImage ${imageFields},
+    youtubeUrl,
     body[]{
       ...,
       _type == "image" => ${imageFields}

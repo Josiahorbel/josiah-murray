@@ -43,6 +43,7 @@ export type BlogPostCard = {
   tags: string[] | null;
   categories: BlogCategory[] | null;
   mainImage: SanityImage | null;
+  youtubeUrl: string | null;
 };
 
 export type BlogPost = BlogPostCard & {
