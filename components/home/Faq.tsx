@@ -36,12 +36,19 @@ const faqs = [
   },
 ] as const;
 
-export function Faq() {
+type FaqProps = {
+  showTitle?: boolean;
+  className?: string;
+};
+
+export function Faq({ showTitle = false, className }: FaqProps) {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
-    <Reveal as="section" className="faq">
-      <h2 className="sr-only">&gt; faq</h2>
+    <Reveal as="section" className={`faq${className ? ` ${className}` : ""}`}>
+      <h2 className={showTitle ? "faq-title" : "sr-only"}>
+        {showTitle ? "FAQ" : "> faq"}
+      </h2>
       <div className="faq-grid">
         {faqs.map((item, index) => {
           const isOpen = open === index;

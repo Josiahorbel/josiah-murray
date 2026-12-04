@@ -6,8 +6,15 @@ import { Parallax, Reveal } from "@/lib/motion";
 export function About() {
   return (
     <Reveal as="section" className="about">
+      <TypeIn
+        as="h2"
+        className="about-heading"
+        text="> 4+ years industry experience and counting."
+      />
+      <Parallax speed={0.18} className="about-photo">
+        <AboutPhotoCycle />
+      </Parallax>
       <div className="about-copy">
-        <TypeIn as="h2" text="> 4+ years industry experience and counting." />
         <p>
           <strong>
             I&apos;m a videographer and documentary filmmaker based in the
@@ -28,9 +35,6 @@ export function About() {
           learn more
         </Link>
       </div>
-      <Parallax speed={0.18} className="about-photo">
-        <AboutPhotoCycle />
-      </Parallax>
     </Reveal>
   );
 }

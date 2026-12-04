@@ -6,7 +6,7 @@ export function Footer() {
       <p>
         <Link href="/book">book a meeting</Link>
         {"  /  "}
-        <Link href="/contact">ask a question</Link>
+        <Link href="/book#ask-a-question">ask a question</Link>
       </p>
       <p>© 2026</p>
     </footer>

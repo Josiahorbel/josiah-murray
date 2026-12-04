@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import { BookHashScroll } from "@/components/book/BookHashScroll";
+import { BookWhereNext } from "@/components/book/BookWhereNext";
 import { BookingForm } from "@/components/BookingForm";
 import { BookingResponseNote } from "@/components/BookingResponseNote";
 import { QuickQuestionForm } from "@/components/QuickQuestionForm";
+import { Faq } from "@/components/home/Faq";
 import { Reveal } from "@/lib/motion";
 
 export const metadata: Metadata = {
@@ -13,6 +17,9 @@ export const metadata: Metadata = {
 export default function BookPage() {
   return (
     <div className="intro-book-page">
+      <Suspense fallback={null}>
+        <BookHashScroll />
+      </Suspense>
       <Reveal as="section" className="intro-book-section tone-paper">
         <div className="intro-book-layout">
           <div className="intro-book-hero">
@@ -27,15 +34,35 @@ export default function BookPage() {
         </div>
       </Reveal>
 
-      <Reveal as="section" className="intro-book-section tone-gray">
-        <div className="intro-quick">
-          <h2>ask a quick question</h2>
-          <p className="intro-quick-lede">
-            Prefer to write first? Drop your email and question below.
-          </p>
-          <QuickQuestionForm />
+      <Reveal
+        as="section"
+        id="ask-a-question"
+        className="intro-book-section tone-gray"
+      >
+        <div className="intro-quick-layout">
+          <div className="intro-quick">
+            <h2>ask a quick question</h2>
+            <p className="intro-quick-lede">
+              Prefer to write first? Drop your email and question below.
+            </p>
+            <QuickQuestionForm />
+          </div>
+          <div className="intro-quick-photo">
+            <div className="intro-quick-photo-frame">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/journey/fitness_commercial_BTS_photo_Josiah_Murray_Videographer_Halifax_Calderdale_West_Yorkshire.jpg"
+                alt="Behind the scenes on a fitness commercial shoot"
+              />
+              <span className="tape tape-winter" aria-hidden="true" />
+            </div>
+          </div>
         </div>
       </Reveal>
+
+      <Faq showTitle className="book-faq" />
+
+      <BookWhereNext />
     </div>
   );
 }

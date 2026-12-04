@@ -97,7 +97,7 @@ export function Hero({
           <Link className="btn" href="/book">
             {primaryCtaLabel}
           </Link>
-          <Link className="btn-ghost" href="/contact">
+          <Link className="btn-ghost" href="/book#ask-a-question">
             ask a question
           </Link>
         </div>

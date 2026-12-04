@@ -12,6 +12,17 @@ const links = [
   { href: "/updates", label: "updates" },
 ];
 
+function MobileActiveIcon() {
+  return (
+    <img
+      src="/images/icons/video-camera.svg"
+      alt=""
+      className="nav-mobile-active-icon"
+      aria-hidden="true"
+    />
+  );
+}
+
 export function Header() {
   const pathname = usePathname();
   const menuId = useId();
@@ -155,6 +166,15 @@ export function Header() {
         inert={!mobileOpen ? true : undefined}
       >
         <nav className="nav-mobile" aria-label="mobile primary">
+          <Link
+            href="/"
+            className={`nav-mobile-link${pathname === "/" ? " is-active" : ""}`}
+            aria-current={pathname === "/" ? "page" : undefined}
+            onClick={() => setMobileOpen(false)}
+          >
+            homepage
+            {pathname === "/" ? <MobileActiveIcon /> : null}
+          </Link>
           <div className="nav-mobile-group">
             <button
               type="button"
@@ -194,6 +214,7 @@ export function Header() {
                 onClick={() => setMobileOpen(false)}
               >
                 {link.label}
+                {current ? <MobileActiveIcon /> : null}
               </Link>
             );
           })}

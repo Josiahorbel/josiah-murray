@@ -64,7 +64,7 @@ export function LatestUpdates({ posts }: { posts: Post[] }) {
               <Link className="btn" href={`/updates/${latest.slug}`}>
                 read update
               </Link>
-              <Link className="btn-ghost is-on-dark" href="/contact">
+              <Link className="btn-ghost is-on-dark" href="/book#ask-a-question">
                 ask a question
               </Link>
             </div>

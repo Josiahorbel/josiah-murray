@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore, type ReactNode } from "react";
 import { TypeIn } from "@/components/TypeIn";
 import { aboutChapters } from "@/lib/about";
 
@@ -20,8 +20,8 @@ function getServerMobileSnapshot() {
 }
 
 /** Fixed snake geometry in a 100×100 viewBox — left/right rails + 3 row ys */
-const PATH_LEFT = 36;
-const PATH_RIGHT = 64;
+const PATH_LEFT = 30;
+const PATH_RIGHT = 70;
 const PATH_ROWS = [14, 50, 86];
 const PATH_RADIUS = 6;
 
@@ -92,6 +92,17 @@ function buildRoundedPath(
 const MOBILE_POINTS = snakePoints(aboutChapters.length);
 const MOBILE_PATH = buildRoundedPath(MOBILE_POINTS);
 
+const mobilePathTitles: Record<string, ReactNode> = {
+  "starting-out": (
+    <>
+      working/
+      <br />
+      studying
+    </>
+  ),
+  "dean-clough-studio": "The Studio",
+};
+
 function TimelineTab({
   item,
   index,
@@ -109,12 +120,12 @@ function TimelineTab({
 }) {
   const state =
     index < active ? "is-done" : index === active ? "is-active" : "is-next";
+  const pathTitle = mobilePathTitles[item.id] ?? item.title;
 
   const copy = (
     <span className="about-path-copy">
-      <TypeIn as="span" className="about-timeline-era" text={item.era} />
-      <span className="about-timeline-tab-title">{item.title}</span>
-      <span className="about-timeline-tab-summary">{item.summary}</span>
+      <span className="about-timeline-era">{item.era}</span>
+      <span className="about-timeline-tab-title">{pathTitle}</span>
     </span>
   );
 
