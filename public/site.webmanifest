@@ -1,0 +1,21 @@
+{
+  "name": "Josiah Murray",
+  "short_name": "Josiah Murray",
+  "description": "Videographer and Director of Photography based in West Yorkshire.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#040a12",
+  "icons": [
+    {
+      "src": "/brand/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/brand/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -38,6 +38,7 @@ export const personJsonLd = {
       "@type": "LocalBusiness",
       "@id": `${site.url}/#business`,
       name: `${site.name} | Videographer`,
+      logo: `${site.url}/brand/android-chrome-512x512.png`,
       image: `${site.url}/images/portrait.png`,
       url: site.url,
       email: site.email,
