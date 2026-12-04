@@ -9,7 +9,8 @@ import { LatestUpdates } from "@/components/home/LatestUpdates";
 import { Milestones } from "@/components/home/Milestones";
 import { WhoAmIFor } from "@/components/home/WhoAmIFor";
 import { ServiceTestimonials } from "@/components/services/ServiceTestimonials";
-import { getPosts, getProject } from "@/lib/cms";
+import { getProject } from "@/lib/cms";
+import { getBlogPosts } from "@/sanity/lib/posts";
 
 export const revalidate = 60;
 
@@ -28,10 +29,10 @@ const HIGHLIGHTED_PROJECT_SLUGS = [
 ] as const;
 
 export default async function HomePage() {
-  const [homeProjects, highlighted, posts] = await Promise.all([
+  const [homeProjects, highlighted, blog] = await Promise.all([
     Promise.all(HOME_PROJECT_SLUGS.map((slug) => getProject(slug))),
     Promise.all(HIGHLIGHTED_PROJECT_SLUGS.map((slug) => getProject(slug))),
-    getPosts(),
+    getBlogPosts(),
   ]);
 
   return (
@@ -53,7 +54,7 @@ export default async function HomePage() {
       />
       <HomeBooking />
       <Milestones />
-      <LatestUpdates posts={posts} />
+      <LatestUpdates posts={blog.posts} />
       <WhoAmIFor />
     </>
   );

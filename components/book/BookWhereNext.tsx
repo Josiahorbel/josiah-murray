@@ -10,7 +10,7 @@ const links = [
     label: service.title,
   })),
   { href: "/gallery", label: "Gallery" },
-  { href: "/updates", label: "Updates" },
+  { href: "/blog", label: "Blog" },
   { href: "/book", label: "Book a call" },
 ] as const;
 

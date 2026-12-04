@@ -25,20 +25,7 @@ export type Project = {
   seoDescription: string;
 };
 
-export type Post = {
-  title: string;
-  slug: string;
-  date: string;
-  excerpt: string;
-  body: string;
-  cover: string | null;
-  seoTitle: string;
-  seoDescription: string;
-};
-
 export type Cms = {
   getProjects(): Promise<Project[]>;
   getProject(slug: string): Promise<Project | null>;
-  getPosts(): Promise<Post[]>;
-  getPost(slug: string): Promise<Post | null>;
 };

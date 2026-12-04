@@ -1,4 +1,4 @@
-import type { Cms, Post, Project } from "./types";
+import type { Cms, Project } from "./types";
 
 const API = "https://api.webflow.com/v2";
 
@@ -79,19 +79,6 @@ function mapProject(fieldData: Record<string, unknown>): Project {
   };
 }
 
-function mapPost(fieldData: Record<string, unknown>): Post {
-  return {
-    title: str(fieldData.title),
-    slug: str(fieldData.slug),
-    date: str(fieldData.date),
-    excerpt: str(fieldData.excerpt),
-    body: str(fieldData.body),
-    cover: imageUrl(fieldData.cover),
-    seoTitle: str(fieldData.seotitle ?? fieldData.seoTitle),
-    seoDescription: str(fieldData.seodescription ?? fieldData.seoDescription),
-  };
-}
-
 type WebflowItem = { fieldData: Record<string, unknown> };
 
 async function fetchCollection(collectionId: string): Promise<WebflowItem[]> {
@@ -135,16 +122,5 @@ export const webflowCms: Cms = {
   async getProject(slug) {
     const projects = await this.getProjects();
     return projects.find((project) => project.slug === slug) ?? null;
-  },
-  async getPosts() {
-    const collectionId = required("WEBFLOW_POSTS_COLLECTION_ID");
-    const items = await fetchCollection(collectionId);
-    return items
-      .map((item) => mapPost(item.fieldData))
-      .sort((a, b) => b.date.localeCompare(a.date));
-  },
-  async getPost(slug) {
-    const posts = await this.getPosts();
-    return posts.find((post) => post.slug === slug) ?? null;
   },
 };

@@ -13,20 +13,15 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Content
 
-Until Webflow is connected, projects and short updates live in:
+Until Webflow is connected, projects live in `content/projects.json`. Each project has its own URL (`/gallery/[slug]`) for SEO.
 
-- `content/projects.json`
-- `content/posts.json`
+Writing lives on the blog at `/blog`, edited in Sanity Studio at `/studio`. Old `/updates` addresses redirect there.
 
-Each project and each update has its own URL (`/gallery/[slug]`, `/updates/[slug]`) for SEO.
-
-Longer writing is a separate blog at `/blog`, edited in Sanity Studio at `/studio`. Updates stay as the short dated notes already on the site. The blog does not replace them.
-
-Leave `thumbnail` / `cover` as `null` to keep the labelled placeholder boxes. When you have files, put a path or URL in those fields.
+Leave `thumbnail` as `null` to keep the labelled placeholder boxes. When you have a file, put a path or URL in that field.
 
 ## Webflow CMS
 
-Set `CMS_PROVIDER=webflow` and the collection IDs. Pages already call `getProjects()` / `getPosts()` | they do not read JSON directly.
+Set `CMS_PROVIDER=webflow` and the projects collection ID. Gallery pages already call `getProjects()` | they do not read JSON directly.
 
 ### Env
 
@@ -36,7 +31,6 @@ Copy `.env.example` to `.env.local`:
 - `WEBFLOW_API_TOKEN`
 - `WEBFLOW_SITE_ID` (kept for reference; items are fetched by collection ID)
 - `WEBFLOW_PROJECTS_COLLECTION_ID`
-- `WEBFLOW_POSTS_COLLECTION_ID`
 - `REVALIDATE_SECRET` | shared secret for `POST /api/revalidate`
 - `SITE_URL` or `NEXT_PUBLIC_SITE_URL` | canonical site URL for the sitemap, metadata and JSON-LD. Falls back to `https://www.josiah.video` when unset.
 
@@ -62,8 +56,6 @@ The dataset must stay public. `/studio` is disallowed in `robots.txt`.
 ### Collection fields (match these slugs)
 
 **Projects:** `name`, `slug`, `client`, `location`, `year`, `role`, `description`, `featured` (switch), `featuredorder` (number), `thumbnail` (image), `body` (rich text), `seotitle`, `seodescription`
-
-**Updates:** `title`, `slug`, `date`, `excerpt`, `body`, `cover`, `seotitle`, `seodescription`
 
 After publishing in Webflow, POST to `/api/revalidate?secret=YOUR_SECRET` (or send header `x-webflow-secret`).
 
