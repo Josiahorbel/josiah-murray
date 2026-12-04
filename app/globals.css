@@ -1975,9 +1975,16 @@ strong,
 }
 
 .explore-services {
+  position: relative;
+  z-index: 6;
   padding-block: 1.25rem 1.4rem;
   background: var(--white);
   border-block: 1px solid color-mix(in srgb, var(--midnight) 12%, transparent);
+}
+
+.explore-services:has(.explore-services-menu.is-open),
+.explore-services:has(.explore-services-select.is-open) {
+  z-index: 12;
 }
 
 .explore-services-inner {
@@ -2055,7 +2062,7 @@ strong,
 
 .explore-services-menu {
   position: absolute;
-  z-index: 5;
+  z-index: 20;
   top: calc(100% + 0.25rem);
   left: 0;
   right: 0;
@@ -2106,6 +2113,8 @@ strong,
 }
 
 .service-quotes {
+  position: relative;
+  z-index: 1;
   padding-block: 4vh 10vh;
   background: var(--white);
 }
@@ -4619,7 +4628,7 @@ h3.type-in {
   }
 
   .explore-services-menu {
-    z-index: 12;
+    z-index: 20;
   }
 
   .explore-services-option {
