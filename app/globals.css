@@ -4807,6 +4807,13 @@ h3.type-in {
   object-fit: cover;
 }
 
+/* YouTube hqdefault is 4:3 with letterbox bars for 16:9 videos — crop them out. */
+.blog-cover.is-youtube .blog-cover-img {
+  object-fit: cover;
+  transform: scale(1.34);
+  transform-origin: center;
+}
+
 .blog-cover-fallback {
   position: absolute;
   inset: 0;

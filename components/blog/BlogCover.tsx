@@ -38,11 +38,12 @@ export function BlogCover({
   const youtubePoster = youtube
     ? youtubeThumbnailUrl(youtube.id, "hqdefault")
     : null;
+  const usingYoutubePoster = Boolean(!cover && youtubePoster);
   const hasMedia = Boolean(cover || youtubePoster);
 
   return (
     <div
-      className={`blog-cover${fill ? " is-fill" : ""}${className ? ` ${className}` : ""}`}
+      className={`blog-cover${fill ? " is-fill" : ""}${usingYoutubePoster ? " is-youtube" : ""}${className ? ` ${className}` : ""}`}
     >
       {cover ? (
         fill ? (
