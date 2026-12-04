@@ -58,69 +58,79 @@ export function BookingForm() {
   useEffect(() => {
     if (step !== 3) return;
     let active = true;
-    setLoadingMonth(true);
+    const start = window.setTimeout(() => {
+      if (!active) return;
+      setLoadingMonth(true);
 
-    const params = new URLSearchParams({
-      year: String(year),
-      month: String(month),
-    });
-
-    fetch(`/api/book/availability?${params}`)
-      .then((res) => res.json())
-      .then((data: { days?: DayInfo[] }) => {
-        if (!active) return;
-        setDays(data.days ?? []);
-      })
-      .catch(() => {
-        if (!active) return;
-        setDays(
-          cells
-            .filter((iso): iso is string => Boolean(iso))
-            .map((iso) => ({ date: iso, available: isDateBookable(iso) })),
-        );
-      })
-      .finally(() => {
-        if (active) setLoadingMonth(false);
+      const params = new URLSearchParams({
+        year: String(year),
+        month: String(month),
       });
+
+      fetch(`/api/book/availability?${params}`)
+        .then((res) => res.json())
+        .then((data: { days?: DayInfo[] }) => {
+          if (!active) return;
+          setDays(data.days ?? []);
+        })
+        .catch(() => {
+          if (!active) return;
+          setDays(
+            cells
+              .filter((iso): iso is string => Boolean(iso))
+              .map((iso) => ({ date: iso, available: isDateBookable(iso) })),
+          );
+        })
+        .finally(() => {
+          if (active) setLoadingMonth(false);
+        });
+    }, 0);
 
     return () => {
       active = false;
+      window.clearTimeout(start);
     };
   }, [step, year, month, cells]);
 
   useEffect(() => {
     if (step !== 3 || !date) {
-      setSlots([]);
-      setLoadingSlots(false);
-      return;
+      const reset = window.setTimeout(() => {
+        setSlots([]);
+        setLoadingSlots(false);
+      }, 0);
+      return () => window.clearTimeout(reset);
     }
 
     let active = true;
-    setLoadingSlots(true);
-    setSlots([]);
+    const start = window.setTimeout(() => {
+      if (!active) return;
+      setLoadingSlots(true);
+      setSlots([]);
 
-    const params = new URLSearchParams({
-      year: String(year),
-      month: String(month),
-      date,
-    });
-
-    fetch(`/api/book/availability?${params}`)
-      .then((res) => res.json())
-      .then((data: { slots?: SlotInfo[] }) => {
-        if (!active) return;
-        setSlots(data.slots ?? []);
-      })
-      .catch(() => {
-        if (!active) return;
-        setSlots([]);
-      })
-      .finally(() => {
-        if (active) setLoadingSlots(false);
+      const params = new URLSearchParams({
+        year: String(year),
+        month: String(month),
+        date,
       });
+
+      fetch(`/api/book/availability?${params}`)
+        .then((res) => res.json())
+        .then((data: { slots?: SlotInfo[] }) => {
+          if (!active) return;
+          setSlots(data.slots ?? []);
+        })
+        .catch(() => {
+          if (!active) return;
+          setSlots([]);
+        })
+        .finally(() => {
+          if (active) setLoadingSlots(false);
+        });
+    }, 0);
 
     return () => {
       active = false;
+      window.clearTimeout(start);
     };
   }, [step, year, month, date]);
 

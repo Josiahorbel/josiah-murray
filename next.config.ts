@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  experimental: {
+    // Serve a full HTML document (with lang) for unmatched routes / hard 404s.
+    globalNotFound: true,
+  },
   compiler: {
     styledComponents: true,
   },

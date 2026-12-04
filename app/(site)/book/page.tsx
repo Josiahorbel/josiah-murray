@@ -6,13 +6,15 @@ import { BookingForm } from "@/components/BookingForm";
 import { BookingResponseNote } from "@/components/BookingResponseNote";
 import { QuickQuestionForm } from "@/components/QuickQuestionForm";
 import { Faq } from "@/components/home/Faq";
+import { pageMetadata } from "@/lib/seo";
 import { Reveal } from "@/lib/motion";
 
-export const metadata: Metadata = {
-  title: "Book an introduction | Videographer West Yorkshire",
+export const metadata: Metadata = pageMetadata({
+  title: "Book an introduction",
   description:
     "Book a 30-minute introduction call with Josiah Murray, videographer and DoP based in West Yorkshire.",
-};
+  path: "/book",
+});
 
 export default function BookPage() {
   return (

@@ -13,14 +13,34 @@ export const site = {
   email: "hello@josiahmurray.co.uk",
   instagram: "https://www.instagram.com/josiahmurray.prod/",
   instagramHandle: "@josiahmurray.prod",
+  linkedin: "https://www.linkedin.com/in/josiahmurray/",
   role: "Videographer & Director of Photography",
+  schemaImage: "/images/portrait-schema.jpg",
+  defaultOgImage: "/images/og-default.jpg",
   locations: [
     "West Yorkshire",
     "Halifax",
     "Bradford",
     "Leeds",
     "Calderdale",
+    "Manchester",
   ] as const,
+  areaServed: [
+    "Halifax",
+    "Bradford",
+    "Leeds",
+    "Calderdale",
+    "Manchester",
+  ] as const,
+};
+
+const sameAs = [site.instagram, site.linkedin];
+
+const postalAddress = {
+  "@type": "PostalAddress",
+  addressLocality: "Halifax",
+  addressRegion: "West Yorkshire",
+  addressCountry: "GB",
 };
 
 export const personJsonLd = {
@@ -33,32 +53,36 @@ export const personJsonLd = {
       jobTitle: site.role,
       email: site.email,
       url: site.url,
-      image: `${site.url}/images/portrait.png`,
-      address: {
-        "@type": "PostalAddress",
-        addressRegion: "West Yorkshire",
-        addressCountry: "GB",
-      },
+      image: `${site.url}${site.schemaImage}`,
+      sameAs,
+      address: postalAddress,
     },
     {
-      "@type": "LocalBusiness",
+      "@type": ["LocalBusiness", "ProfessionalService"],
       "@id": `${site.url}/#business`,
       name: `${site.name} | Videographer`,
       logo: `${site.url}/brand/android-chrome-512x512.png`,
-      image: `${site.url}/images/portrait.png`,
+      image: `${site.url}${site.schemaImage}`,
       url: site.url,
       email: site.email,
       description: site.description,
-      areaServed: site.locations.map((name) => ({
-        "@type": "AdministrativeArea",
+      sameAs,
+      areaServed: site.areaServed.map((name) => ({
+        "@type": "City",
         name,
       })),
-      address: {
-        "@type": "PostalAddress",
-        addressRegion: "West Yorkshire",
-        addressCountry: "GB",
-      },
+      address: postalAddress,
       founder: { "@id": `${site.url}/#person` },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      name: site.name,
+      url: site.url,
+      description: site.description,
+      inLanguage: "en-GB",
+      publisher: { "@id": `${site.url}/#person` },
+      about: { "@id": `${site.url}/#business` },
     },
   ],
 };

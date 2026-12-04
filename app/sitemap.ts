@@ -1,9 +1,15 @@
 import type { MetadataRoute } from "next";
 import { getProjects } from "@/lib/cms";
 import { site } from "@/lib/site";
+import { services } from "@/lib/services";
 import { getBlogSitemapEntries } from "@/sanity/lib/posts";
 
 export const revalidate = 60;
+
+/** Static route lastmods — bump when the page copy or structure changes. */
+const STATIC_LASTMOD = new Date("2026-12-04T20:00:00.000Z");
+
+const SAMPLE_BLOG_SLUGS = new Set(["channel-launch-first-video"]);
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [projects, blogPosts] = await Promise.all([
@@ -11,22 +17,58 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getBlogSitemapEntries(),
   ]);
 
+  const indexableProjects = projects.filter((project) => !project.comingSoon);
+
   return [
-    { url: site.url, changeFrequency: "weekly", priority: 1 },
-    { url: `${site.url}/gallery`, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${site.url}/blog`, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${site.url}/book`, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${site.url}/contact`, changeFrequency: "monthly", priority: 0.6 },
-    ...projects.map((project) => ({
+    {
+      url: site.url,
+      lastModified: STATIC_LASTMOD,
+      changeFrequency: "weekly",
+      priority: 1,
+    },
+    {
+      url: `${site.url}/about`,
+      lastModified: STATIC_LASTMOD,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${site.url}/gallery`,
+      lastModified: STATIC_LASTMOD,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${site.url}/blog`,
+      lastModified: STATIC_LASTMOD,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${site.url}/book`,
+      lastModified: STATIC_LASTMOD,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    ...services.map((service) => ({
+      url: `${site.url}/services/${service.slug}`,
+      lastModified: STATIC_LASTMOD,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    ...indexableProjects.map((project) => ({
       url: `${site.url}/gallery/${project.slug}`,
+      lastModified: STATIC_LASTMOD,
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
-    ...blogPosts.map((post) => ({
-      url: `${site.url}/blog/${post.slug}`,
-      lastModified: post._updatedAt ? new Date(post._updatedAt) : undefined,
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-    })),
+    ...blogPosts
+      .filter((post) => !SAMPLE_BLOG_SLUGS.has(post.slug))
+      .map((post) => ({
+        url: `${site.url}/blog/${post.slug}`,
+        lastModified: post._updatedAt ? new Date(post._updatedAt) : STATIC_LASTMOD,
+        changeFrequency: "monthly" as const,
+        priority: 0.6,
+      })),
   ];
 }

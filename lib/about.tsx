@@ -81,7 +81,7 @@ export const aboutChapters: AboutChapter[] = [
         title: "Currently in production",
         image:
           "/images/journey/4_Noasplace_documentary_still__Josiah_Murray_Videographer_Halifax_Calderdale_West_Yorkshire.jpg",
-        body: "Both films are still moving: Noa's Place and Unmasked Mental Health. Long days of access, quiet interviews and edits that refuse to rush. Placeholder copy for the process, the partners, and where each film sits today.",
+        body: "Both films are still moving: Noa's Place and Unmasked Mental Health. Long days of access, quiet interviews and edits that refuse to rush — stories that need patience, trust and a camera that stays with people.",
       },
     ],
   },

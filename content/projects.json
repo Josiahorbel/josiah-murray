@@ -216,6 +216,7 @@
     "description": "Cinematic commercial montages: paced edits, product texture and motion that hold attention from the first frame.",
     "featured": false,
     "featuredOrder": 6,
+    "comingSoon": true,
     "thumbnail": "/images/thumbnails/cinematic-commercial-montages/01.png",
     "gallery": [
       "/images/thumbnails/cinematic-commercial-montages/01.png",

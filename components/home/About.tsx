@@ -77,22 +77,26 @@ export function About() {
               <HandDrawnV direction={open ? "up" : "down"} />
             </span>
           </button>
-          {open ? (
-            <ul id={menuId} className="about-services-menu" role="menu">
-              {services.map((service) => (
-                <li key={service.slug} role="none">
-                  <Link
-                    href={`/services/${service.slug}`}
-                    role="menuitem"
-                    className="about-services-option"
-                    onClick={() => setOpen(false)}
-                  >
-                    {service.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          ) : null}
+          <ul
+            id={menuId}
+            className={`about-services-menu${open ? " is-open" : ""}`}
+            role="menu"
+            hidden={!open}
+          >
+            {services.map((service) => (
+              <li key={service.slug} role="none">
+                <Link
+                  href={`/services/${service.slug}`}
+                  role="menuitem"
+                  className="about-services-option"
+                  tabIndex={open ? 0 : -1}
+                  onClick={() => setOpen(false)}
+                >
+                  {service.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </Reveal>

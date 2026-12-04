@@ -1,13 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import { HandDrawnV } from "@/components/HandDrawnV";
 import { Reveal } from "@/lib/motion";
 import { services, type Service } from "@/lib/services";
 
 export function ExploreServices() {
-  const router = useRouter();
   const listId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
@@ -38,10 +37,9 @@ export function ExploreServices() {
     };
   }, [open]);
 
-  function goToService(slug: Service["slug"]) {
+  function selectService(slug: Service["slug"]) {
     setSelectedSlug(slug);
     setOpen(false);
-    router.push(`/services/${slug}`);
   }
 
   return (
@@ -65,29 +63,29 @@ export function ExploreServices() {
               <HandDrawnV direction={open ? "up" : "down"} />
             </span>
           </button>
-          {open ? (
-            <ul
-              id={listId}
-              className="explore-services-menu"
-              role="listbox"
-              aria-labelledby={`${listId}-label`}
-            >
-              {services.map((service) => {
-                const isActive = service.slug === selected.slug;
-                return (
-                  <li key={service.slug} role="option" aria-selected={isActive}>
-                    <button
-                      type="button"
-                      className={`explore-services-option${isActive ? " is-active" : ""}`}
-                      onClick={() => goToService(service.slug)}
-                    >
-                      {service.title}
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          ) : null}
+          <ul
+            id={listId}
+            className={`explore-services-menu${open ? " is-open" : ""}`}
+            role="listbox"
+            aria-labelledby={`${listId}-label`}
+            hidden={!open}
+          >
+            {services.map((service) => {
+              const isActive = service.slug === selected.slug;
+              return (
+                <li key={service.slug} role="option" aria-selected={isActive}>
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className={`explore-services-option${isActive ? " is-active" : ""}`}
+                    tabIndex={open ? 0 : -1}
+                    onClick={() => selectService(service.slug)}
+                  >
+                    {service.title}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
     </Reveal>

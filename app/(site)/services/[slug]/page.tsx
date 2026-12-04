@@ -6,11 +6,14 @@ import { ServiceGetting } from "@/components/services/ServiceGetting";
 import { ServiceShortFilmIntro } from "@/components/services/ServiceShortFilmIntro";
 import { ServiceTestimonials } from "@/components/services/ServiceTestimonials";
 import { ServiceWorkingWithMe } from "@/components/services/ServiceWorkingWithMe";
+import { pageMetadata } from "@/lib/seo";
 import { getService, services } from "@/lib/services";
 
 type Props = {
   params: Promise<{ slug: string }>;
 };
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return services.map((service) => ({ slug: service.slug }));
@@ -20,10 +23,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const service = getService(slug);
   if (!service) return { title: "Service" };
-  return {
-    title: `${service.title} | Videographer West Yorkshire`,
+  return pageMetadata({
+    title: service.title,
     description: service.summary,
-  };
+    path: `/services/${service.slug}`,
+  });
 }
 
 export default async function ServicePage({ params }: Props) {

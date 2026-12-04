@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 
 export default function ContactPage() {
-  redirect("/book?ask=1");
+  permanentRedirect("/book?ask=1");
 }
