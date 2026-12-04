@@ -16,7 +16,7 @@ export default async function GalleryPage() {
   const projects = await getProjects();
 
   return (
-    <Reveal as="section" className="page-shell">
+    <Reveal as="section" className="page-shell" variant="fade-up">
       <h1 className="heading-with-v">
         <HandDrawnV direction="right" />
         <span>gallery</span>

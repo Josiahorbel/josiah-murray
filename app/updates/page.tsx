@@ -26,7 +26,7 @@ export default async function UpdatesPage() {
   const posts = await getPosts();
 
   return (
-    <Reveal as="section" className="page-shell">
+    <Reveal as="section" className="page-shell" variant="fade-up">
       <h1 className="heading-with-v">
         <HandDrawnV direction="right" />
         <span>updates</span>

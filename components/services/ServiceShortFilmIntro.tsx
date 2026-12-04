@@ -20,7 +20,7 @@ const photos = [
 
 export function ServiceShortFilmIntro() {
   return (
-    <Reveal as="section" className="service-short-intro">
+    <Reveal as="section" className="service-short-intro" variant="fade-up">
       <div className="service-short-intro-inner">
         <h2>Short Film, Commercial and Documentary DP</h2>
         <div

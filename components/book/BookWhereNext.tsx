@@ -16,7 +16,7 @@ const links = [
 
 export function BookWhereNext() {
   return (
-    <Reveal as="section" className="book-where-next">
+    <Reveal as="section" className="book-where-next" variant="fade-up">
       <div className="book-where-next-inner">
         <div className="book-where-next-copy">
           <h2>Where to next</h2>

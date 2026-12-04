@@ -2,9 +2,17 @@
 
 type RevealTag = "section" | "div" | "h1" | "h2" | "article" | "header";
 
+export type RevealVariant =
+  | "fade-up"
+  | "fade"
+  | "drop"
+  | "slide-left"
+  | "slide-right"
+  | "none";
+
 type RevealProps = {
   as?: RevealTag;
-  variant?: "fade-up" | "type";
+  variant?: RevealVariant;
   className?: string;
   id?: string;
   children: React.ReactNode;

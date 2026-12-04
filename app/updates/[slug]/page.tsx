@@ -58,7 +58,7 @@ export default async function UpdatePage({ params }: Props) {
         }}
       />
       <article className="article">
-        <Reveal as="div" className="article-copy">
+        <Reveal as="div" className="article-copy" variant="fade-up">
           <TypeIn
             as="p"
             className="kicker"

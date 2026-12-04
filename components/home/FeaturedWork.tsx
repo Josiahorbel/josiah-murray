@@ -7,7 +7,7 @@ import { Reveal } from "@/lib/motion";
 
 export function FeaturedWork({ projects }: { projects: Project[] }) {
   return (
-    <Reveal as="section" className="featured">
+    <Reveal as="section" className="featured" variant="fade-up">
       <h2 className="heading-with-v">
         <HandDrawnV direction="right" />
         <span>highlighted work</span>

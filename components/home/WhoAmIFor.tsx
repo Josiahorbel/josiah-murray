@@ -51,7 +51,7 @@ export function WhoAmIFor() {
   }
 
   return (
-    <Reveal as="section" className="who-for">
+    <Reveal as="section" className="who-for" variant="drop">
       <h2>who are my services for</h2>
       <p className="who-for-lede">
         A clear fit check: the people these services are built to serve.

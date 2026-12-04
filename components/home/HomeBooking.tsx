@@ -4,7 +4,7 @@ import { Reveal } from "@/lib/motion";
 
 export function HomeBooking() {
   return (
-    <Reveal as="section" className="home-booking">
+    <Reveal as="section" className="home-booking" variant="slide-left">
       <div className="home-booking-inner">
         <div className="home-booking-copy">
           <h2>Let&apos;s get started</h2>

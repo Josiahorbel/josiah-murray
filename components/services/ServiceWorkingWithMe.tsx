@@ -49,7 +49,7 @@ export function ServiceWorkingWithMe({
   const points = variant === "documentary" ? documentaryPoints : defaultPoints;
 
   return (
-    <Reveal as="section" className="service-working">
+    <Reveal as="section" className="service-working" variant="slide-left">
       <h2>Working with me</h2>
       <div className="service-working-layout">
         <div className="service-working-media">

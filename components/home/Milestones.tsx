@@ -112,6 +112,7 @@ export function Milestones() {
     <Reveal
       as="section"
       className={`milestones${inView ? " is-inview" : ""}`}
+      variant="fade-up"
     >
       <div ref={sectionRef}>
         <div className="milestones-head">

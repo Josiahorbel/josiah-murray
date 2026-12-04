@@ -27,7 +27,7 @@ export function LatestUpdates({ posts }: { posts: Post[] }) {
   const [latest, ...previous] = posts;
 
   return (
-    <Reveal as="section" className="latest-updates">
+    <Reveal as="section" className="latest-updates" variant="fade-up">
       <h2 className="heading-with-v">
         <HandDrawnV direction="right" />
         <span>latest updates</span>

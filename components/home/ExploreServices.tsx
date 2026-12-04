@@ -45,7 +45,7 @@ export function ExploreServices() {
   }
 
   return (
-    <Reveal as="section" className="explore-services">
+    <Reveal as="section" className="explore-services" variant="fade-up">
       <div className="explore-services-inner">
         <p className="explore-services-label" id={`${listId}-label`}>
           Explore my services

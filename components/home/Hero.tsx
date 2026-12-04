@@ -28,7 +28,7 @@ export function Hero({
     roleLabel ??
     (!title ? "Videographer & Documentary filmmaker" : undefined);
   return (
-    <Reveal as="section" className="hero">
+    <Reveal as="section" className="hero" variant="none">
       <div className="hero-stage">
         <div className="hero-copy">
           <TypeIn

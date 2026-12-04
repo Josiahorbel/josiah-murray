@@ -35,22 +35,39 @@ export function Header() {
   const pathname = usePathname();
   const menuId = useId();
   const [scrolled, setScrolled] = useState(false);
+  const [pastMid, setPastMid] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    const updateScrollState = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      const maxScroll = Math.max(
+        0,
+        document.documentElement.scrollHeight - window.innerHeight,
+      );
+      setPastMid(maxScroll > 0 && y >= maxScroll * 0.5);
+    };
+
+    updateScrollState();
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+    window.addEventListener("resize", updateScrollState, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", updateScrollState);
+      window.removeEventListener("resize", updateScrollState);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     setServicesOpen(false);
     setMobileOpen(false);
     setMobileServicesOpen(false);
+    // New route starts at the top — yellow until they scroll into the lower half.
+    setPastMid(false);
+    setScrolled(false);
   }, [pathname]);
 
   useEffect(() => {
@@ -93,7 +110,7 @@ export function Header() {
 
   return (
     <header
-      className={`site-header${scrolled ? " is-scrolled" : ""}${mobileOpen ? " is-menu-open" : ""}`}
+      className={`site-header${scrolled ? " is-scrolled" : ""}${pastMid ? " is-past-mid" : ""}${mobileOpen ? " is-menu-open" : ""}`}
     >
       <div className="site-header-inner">
         <Link href="/" className="wordmark">

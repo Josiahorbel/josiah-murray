@@ -10,9 +10,9 @@
   --font-sans: var(--font-inter), "Inter", sans-serif;
   --font-mono: var(--font-roboto-mono), "Roboto Mono", monospace;
 
-  --motion-duration: 0.9s;
+  --motion-duration: 0.75s;
   --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --motion-distance: 32px;
+  --motion-distance: 28px;
 
   --page: 1120px;
   --gutter: 1.5rem;
@@ -844,6 +844,71 @@ strong,
 
 .about-copy p + p {
   margin-top: 1.25rem;
+}
+
+.about-services {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 0.6rem;
+  max-width: 100%;
+}
+
+.about-services-trigger {
+  gap: 0.55rem;
+  margin-top: 0;
+}
+
+.about-services-trigger .hand-drawn-v {
+  width: 0.75rem;
+  height: 0.75rem;
+  filter: brightness(0) invert(1);
+}
+
+.about-services-trigger:hover .hand-drawn-v {
+  filter: none;
+}
+
+.about-services-caret {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.about-services-menu {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  z-index: 8;
+  min-width: min(100%, 18rem);
+  width: max-content;
+  max-width: min(22rem, 92vw);
+  margin: 0;
+  padding: 0.35rem 0;
+  list-style: none;
+  background: var(--paper);
+  border: 1px solid var(--midnight);
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--midnight) 12%, transparent);
+}
+
+.about-services-option {
+  display: block;
+  padding: 0.7rem 1rem;
+  color: var(--midnight);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.92rem;
+  line-height: 1.3;
+  text-decoration: none;
+  white-space: normal;
+}
+
+.about-services-option:hover,
+.about-services-option:focus-visible {
+  background: var(--summer);
+  outline: none;
 }
 
 .about-photo {
@@ -3293,6 +3358,7 @@ h3.type-in {
   transform: skewX(-8deg) rotate(-5deg);
   z-index: -1;
   pointer-events: none;
+  transition: background 0.35s var(--motion-ease);
 }
 
 .nav-book-now:hover,
@@ -3303,6 +3369,15 @@ h3.type-in {
 .nav-book-now:hover::before,
 .nav-book-now.is-active::before {
   background: color-mix(in srgb, var(--summer) 88%, transparent);
+}
+
+.site-header.is-past-mid .nav-book-now::before {
+  background: color-mix(in srgb, var(--intro-purple) 35%, transparent);
+}
+
+.site-header.is-past-mid .nav-book-now:hover::before,
+.site-header.is-past-mid .nav-book-now.is-active::before {
+  background: color-mix(in srgb, var(--intro-purple) 35%, transparent);
 }
 
 .intro-book-layout {
@@ -4258,6 +4333,11 @@ h3.type-in {
   .nav-mobile-book.is-active {
     background: var(--midnight);
     color: var(--summer);
+  }
+
+  .site-header.is-past-mid .nav-mobile-book:hover,
+  .site-header.is-past-mid .nav-mobile-book.is-active {
+    color: color-mix(in srgb, var(--intro-purple) 70%, var(--paper));
   }
 
   .hero,

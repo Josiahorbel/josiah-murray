@@ -20,7 +20,7 @@ export default function BookPage() {
       <Suspense fallback={null}>
         <BookHashScroll />
       </Suspense>
-      <Reveal as="section" className="intro-book-section tone-paper">
+      <Reveal as="section" className="intro-book-section tone-paper" variant="fade-up">
         <div className="intro-book-layout">
           <div className="intro-book-hero">
             <p className="intro-book-kicker">Book a call</p>
@@ -38,6 +38,7 @@ export default function BookPage() {
         as="section"
         id="ask-a-question"
         className="intro-book-section tone-gray"
+        variant="slide-right"
       >
         <div className="intro-quick-layout">
           <div className="intro-quick">

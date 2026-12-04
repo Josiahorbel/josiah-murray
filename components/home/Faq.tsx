@@ -46,7 +46,11 @@ export function Faq({ showTitle = false, className }: FaqProps) {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
-    <Reveal as="section" className={`faq${className ? ` ${className}` : ""}`}>
+    <Reveal
+      as="section"
+      className={`faq${className ? ` ${className}` : ""}`}
+      variant="fade-up"
+    >
       <h2 className={showTitle ? "faq-title" : "sr-only"}>
         {showTitle ? "FAQ" : "faq"}
       </h2>

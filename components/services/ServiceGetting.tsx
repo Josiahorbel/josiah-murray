@@ -151,7 +151,7 @@ export function ServiceGetting({ slug }: ServiceGettingProps) {
   const current = stages[active];
 
   return (
-    <Reveal as="section" className="service-getting">
+    <Reveal as="section" className="service-getting" variant="fade-up">
       <h2>what you&apos;re getting</h2>
       <div className="service-getting-layout">
         <div

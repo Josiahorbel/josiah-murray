@@ -136,7 +136,7 @@ export function ServiceTestimonials({
   }
 
   return (
-    <Reveal as="section" className="service-quotes">
+    <Reveal as="section" className="service-quotes" variant="fade">
       {showTitle ? <h2>quality work, quality results</h2> : null}
       <div
         ref={viewportRef}

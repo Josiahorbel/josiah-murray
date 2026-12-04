@@ -1,12 +1,41 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect, useId, useRef, useState } from "react";
 import { AboutPhotoCycle } from "@/components/home/AboutPhotoCycle";
 import { HandDrawnV } from "@/components/HandDrawnV";
 import { TypeIn } from "@/components/TypeIn";
 import { Parallax, Reveal } from "@/lib/motion";
+import { services } from "@/lib/services";
 
 export function About() {
+  const menuId = useId();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+
+    function onPointerDown(event: MouseEvent) {
+      if (!rootRef.current?.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    }
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") setOpen(false);
+    }
+
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
   return (
-    <Reveal as="section" className="about">
+    <Reveal as="section" className="about" variant="fade-up">
       <h2 className="about-heading heading-with-v">
         <HandDrawnV direction="right" />
         <TypeIn
@@ -34,9 +63,37 @@ export function About() {
           and many more. I work across Yorkshire and Manchester, covering
           Halifax, Bradford, Leeds and Calderdale.
         </p>
-        <Link className="btn" href="/about">
-          learn more
-        </Link>
+        <div className="about-services" ref={rootRef}>
+          <button
+            type="button"
+            className={`btn about-services-trigger${open ? " is-open" : ""}`}
+            aria-haspopup="menu"
+            aria-expanded={open}
+            aria-controls={menuId}
+            onClick={() => setOpen((current) => !current)}
+          >
+            <span>explore services</span>
+            <span className="about-services-caret" aria-hidden="true">
+              <HandDrawnV direction={open ? "up" : "down"} />
+            </span>
+          </button>
+          {open ? (
+            <ul id={menuId} className="about-services-menu" role="menu">
+              {services.map((service) => (
+                <li key={service.slug} role="none">
+                  <Link
+                    href={`/services/${service.slug}`}
+                    role="menuitem"
+                    className="about-services-option"
+                    onClick={() => setOpen(false)}
+                  >
+                    {service.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
       </div>
     </Reveal>
   );

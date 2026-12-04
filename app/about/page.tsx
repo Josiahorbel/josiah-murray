@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <section className="about-page">
-      <Reveal as="header" className="about-hero">
+      <Reveal as="header" className="about-hero" variant="fade-up">
         <h1>about me</h1>
         <p className="about-hero-lede">
           a short path from first freelance days to a studio at dean clough.
@@ -20,7 +20,7 @@ export default function AboutPage() {
         </p>
       </Reveal>
 
-      <Reveal as="div" className="about-panel">
+      <Reveal as="div" className="about-panel" variant="fade-up">
         <AboutTimeline />
       </Reveal>
 

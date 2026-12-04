@@ -50,7 +50,7 @@ export default async function ProjectPage({ params }: Props) {
           url: `${site.url}/gallery/${project.slug}`,
         }}
       />
-      <Reveal as="div" className="project-case-wrap">
+      <Reveal as="div" className="project-case-wrap" variant="fade-up">
         <ProjectCaseStudy project={project} />
       </Reveal>
     </>

@@ -22,7 +22,7 @@ const HOME_META: Record<string, { year: string; blurb: string }> = {
 
 export function HomeProjects({ projects }: { projects: Project[] }) {
   return (
-    <Reveal as="section" className="home-projects">
+    <Reveal as="section" className="home-projects" variant="fade-up">
       <h2 className="heading-with-v home-projects-title">
         <span>featured projects</span>
         {/* eslint-disable-next-line @next/next/no-img-element */}

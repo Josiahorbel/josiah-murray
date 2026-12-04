@@ -4,7 +4,7 @@ import { Reveal } from "@/lib/motion";
 
 export function ServiceBookCta() {
   return (
-    <Reveal as="section" className="service-book-cta">
+    <Reveal as="section" className="service-book-cta" variant="fade-up">
       <div className="service-book-cta-inner">
         <div className="service-book-cta-copy">
           <h2>Book a short chat with me</h2>
