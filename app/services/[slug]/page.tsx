@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Hero } from "@/components/home/Hero";
 import { ServiceBookCta } from "@/components/services/ServiceBookCta";
 import { ServiceGetting } from "@/components/services/ServiceGetting";
+import { ServiceShortFilmIntro } from "@/components/services/ServiceShortFilmIntro";
 import { ServiceTestimonials } from "@/components/services/ServiceTestimonials";
 import { ServiceWorkingWithMe } from "@/components/services/ServiceWorkingWithMe";
 import { getService, services } from "@/lib/services";
@@ -34,17 +35,39 @@ export default async function ServicePage({ params }: Props) {
     <>
       <Hero
         title={service.title.toLowerCase()}
-        blankMedia={slug !== "full-service-videography"}
+        blankMedia={
+          slug !== "full-service-videography" &&
+          slug !== "short-films-documentaries"
+        }
         videoSrc={
           slug === "full-service-videography"
             ? "/videos/videographer-backvideo1.mp4"
+            : slug === "short-films-documentaries"
+              ? "/videos/short-films-jmv1.mp4"
+              : undefined
+        }
+        roleLabel={
+          slug === "short-films-documentaries"
+            ? "owner-operator DOP and documentary filmmaker"
             : undefined
         }
         primaryCtaLabel="book a new project"
       />
-      <ServiceTestimonials />
+      {slug === "short-films-documentaries" ? (
+        <ServiceShortFilmIntro />
+      ) : (
+        <ServiceTestimonials />
+      )}
       <ServiceGetting slug={slug} />
-      <ServiceWorkingWithMe />
+      <ServiceWorkingWithMe
+        {...(slug === "short-films-documentaries"
+          ? {
+              variant: "documentary" as const,
+              imageSrc: "/images/studio/insta-studio-2-2.jpg",
+              imageAlt: "Josiah Murray in the studio",
+            }
+          : {})}
+      />
       <ServiceBookCta />
     </>
   );

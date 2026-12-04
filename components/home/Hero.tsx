@@ -12,6 +12,8 @@ type HeroProps = {
   blankMedia?: boolean;
   /** Custom autoplay reel (homepage showreel used when omitted) */
   videoSrc?: string;
+  /** Bottom-left overlay on the hero video */
+  roleLabel?: string;
   primaryCtaLabel?: string;
 };
 
@@ -19,8 +21,12 @@ export function Hero({
   title,
   blankMedia = false,
   videoSrc,
+  roleLabel,
   primaryCtaLabel = "book an introduction",
 }: HeroProps) {
+  const roleText =
+    roleLabel ??
+    (!title ? "Videographer & Documentary filmmaker" : undefined);
   return (
     <Reveal as="section" className="hero">
       <div className="hero-stage">
@@ -81,14 +87,14 @@ export function Hero({
             label={videoSrc ? "Service video" : "Showreel"}
           />
         )}
-        {!title ? (
+        {roleText ? (
           <TypeIn
             as="p"
             className="hero-role"
             onceVisible={false}
             minDuration={1.2}
             maxDuration={1.9}
-            text="Videographer & Documentary filmmaker"
+            text={roleText}
           />
         ) : null}
       </div>

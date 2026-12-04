@@ -1,6 +1,11 @@
 import { Reveal } from "@/lib/motion";
 
-const points = [
+type Point = {
+  title: string;
+  body: string;
+};
+
+const defaultPoints: Point[] = [
   {
     title: "Story first",
     body: "The story is the most important thing. We can make viewers laugh, cry, feel motivated, or get educated. It sits behind the music, the shots, and the voice lines, and it is the key to pushing your project forward.",
@@ -13,9 +18,36 @@ const points = [
     title: "Quality matters",
     body: "There's a big difference between owning a camera and being able to create cinematic images. I've always had a passion for great cinematography. We'll always push for you to get the best image possible, because presentation is extremely important.",
   },
-] as const;
+];
 
-export function ServiceWorkingWithMe() {
+const documentaryPoints: Point[] = [
+  {
+    title: "Camera experience",
+    body: "The different camera systems that I'm used to are Red, Canon, Blackmagic, and Sony. I have used the following camera systems: Red Epic Dragon X6K, Red Komodo 6K, Blackmagic Pocket 6K, Sony FX3, Canon C70, and many other DSLR camera systems.",
+  },
+  {
+    title: "Lighting",
+    body: "For lighting, I am using five C stands, two 4x4 floppies, two 4x4 bounce boards, an Aputure 300D, Amaran 300C, a matte light floppy 4x2 roll up light, two Amaran 21Xs, and multiple lighting attachments including light domes, lanterns, and fresnels. This kit list has helped me create many of the cinematic interview scenes that you have seen throughout my portfolio.",
+  },
+  {
+    title: "Quality matters",
+    body: "There's a big difference between owning a camera and being able to create cinematic images. I've always had a passion for great cinematography. We'll always push for you to get the best image possible, because presentation is extremely important.",
+  },
+];
+
+type ServiceWorkingWithMeProps = {
+  imageSrc?: string;
+  imageAlt?: string;
+  variant?: "default" | "documentary";
+};
+
+export function ServiceWorkingWithMe({
+  imageSrc = "/images/studio/working-with-me.jpg",
+  imageAlt = "Josiah Murray working at a desk in the studio",
+  variant = "default",
+}: ServiceWorkingWithMeProps = {}) {
+  const points = variant === "documentary" ? documentaryPoints : defaultPoints;
+
   return (
     <Reveal as="section" className="service-working">
       <h2>Working with me</h2>
@@ -23,10 +55,7 @@ export function ServiceWorkingWithMe() {
         <div className="service-working-media">
           {/* Plain img: next/image optimizer was returning 404/null for this file */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/studio/working-with-me.jpg"
-            alt="Josiah Murray working at a desk in the studio"
-          />
+          <img src={imageSrc} alt={imageAlt} />
         </div>
         <ol className="service-working-points">
           {points.map((point, index) => (

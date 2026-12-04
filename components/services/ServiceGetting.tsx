@@ -1,13 +1,15 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { useState } from "react";
 import { Reveal } from "@/lib/motion";
+import { site } from "@/lib/site";
 
 type Stage = {
   id: string;
   label: string;
   summary: string;
-  detail: string[];
+  detail: ReactNode[];
   image: string;
   imageAlt: string;
 };
@@ -43,6 +45,57 @@ const fullServiceStages: Stage[] = [
     ],
     image: "/images/journey/dean-clough-studio.jpeg",
     imageAlt: "Editing suite and delivery workspace",
+  },
+];
+
+const shortFilmsStages: Stage[] = [
+  {
+    id: "set-experience",
+    label: "set experience",
+    summary:
+      "Work with a DOP across university, passion, and commercial agency sets.",
+    detail: [
+      "Work with the DOP who has worked on a variety of different budget sets, from university projects, passion projects, to commercial agency work in Manchester. I'm happy to provide briefs, support, and equipment to all types of projects.",
+    ],
+    image: "/images/services/bts/filming-red-commercial.jpg",
+    imageAlt:
+      "Josiah Murray filming a clothing commercial on a RED cinema camera",
+  },
+  {
+    id: "owner-operator",
+    label: "owner operator",
+    summary: "I own and operate my own camera system and supporting kit.",
+    detail: [
+      "I own, operate my own camera system along with C stands, lights, camera sliders, gimbals, colour charts, audio equipment. Most things that you need for the basics of a cinematic short film or documentary.",
+    ],
+    image: "/images/services/bts/camera-crew-commercial.jpg",
+    imageAlt: "Camera crew shooting a commercial on location",
+  },
+  {
+    id: "transport-details",
+    label: "transport and details",
+    summary:
+      "Production van for UK travel, plus clear next steps for brand or passion projects.",
+    detail: [
+      <>
+        With the owned equipment also comes a production van, so it can transport
+        anywhere in the UK. For brand documentaries, please book an introduction
+        call with me and we can discuss project scope, rates, and end goal. If
+        you&apos;re pursuing a passion project, aiming for festival release, please
+        contact me via my Instagram{" "}
+        <a
+          className="service-getting-inline-link"
+          href={site.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {site.instagramHandle}
+        </a>
+        .
+      </>,
+    ],
+    image: "/images/services/bts/arri-crane.jpg",
+    imageAlt: "Cinematographer moving an ARRI camera on a crane",
   },
 ];
 
@@ -84,6 +137,7 @@ const videoEditingStages: Stage[] = [
 
 function getStages(slug?: string): Stage[] {
   if (slug === "video-editing") return videoEditingStages;
+  if (slug === "short-films-documentaries") return shortFilmsStages;
   return fullServiceStages;
 }
 
@@ -100,41 +154,53 @@ export function ServiceGetting({ slug }: ServiceGettingProps) {
     <Reveal as="section" className="service-getting">
       <h2>what you&apos;re getting</h2>
       <div className="service-getting-layout">
-        <div className="service-getting-list" role="tablist" aria-label="What you're getting">
+        <div
+          className="service-getting-list"
+          role="tablist"
+          aria-label="What you're getting"
+        >
           {stages.map((stage, index) => {
             const isOpen = index === active;
             return (
-              <button
+              <div
                 key={stage.id}
-                type="button"
-                role="tab"
-                id={`getting-tab-${stage.id}`}
-                aria-selected={isOpen}
-                aria-controls={`getting-panel-${stage.id}`}
                 className={`service-getting-item${isOpen ? " is-open" : ""}`}
-                onClick={() => setActive(index)}
               >
-                <span className="service-getting-item-head">
-                  <span className="service-getting-index">0{index + 1}</span>
-                  <span className="service-getting-label">{stage.label}</span>
-                </span>
-                <span className="service-getting-summary">{stage.summary}</span>
-                <span
+                <button
+                  type="button"
+                  role="tab"
+                  id={`getting-tab-${stage.id}`}
+                  aria-selected={isOpen}
+                  aria-controls={`getting-panel-${stage.id}`}
+                  className="service-getting-trigger"
+                  onClick={() => setActive(index)}
+                >
+                  <span className="service-getting-item-head">
+                    <span className="service-getting-index">0{index + 1}</span>
+                    <span className="service-getting-label">{stage.label}</span>
+                  </span>
+                  <span className="service-getting-summary">{stage.summary}</span>
+                </button>
+                <div
                   className="service-getting-detail"
                   id={`getting-panel-${stage.id}`}
                   role="tabpanel"
                   aria-labelledby={`getting-tab-${stage.id}`}
                   aria-hidden={!isOpen}
+                  inert={!isOpen ? true : undefined}
                 >
-                  <span className="service-getting-detail-inner">
-                    {stage.detail.map((paragraph) => (
-                      <span key={paragraph} className="service-getting-p">
+                  <div className="service-getting-detail-inner">
+                    {stage.detail.map((paragraph, paragraphIndex) => (
+                      <p
+                        key={`${stage.id}-p-${paragraphIndex}`}
+                        className="service-getting-p"
+                      >
                         {paragraph}
-                      </span>
+                      </p>
                     ))}
-                  </span>
-                </span>
-              </button>
+                  </div>
+                </div>
+              </div>
             );
           })}
         </div>

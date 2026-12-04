@@ -5,6 +5,8 @@ export const site = {
     "Videographer and Director of Photography based in West Yorkshire. Available across Halifax, Bradford, Leeds and Calderdale.",
   url: process.env.SITE_URL ?? "http://localhost:3000",
   email: "hello@josiahmurray.co.uk",
+  instagram: "https://www.instagram.com/josiahmurray.prod/",
+  instagramHandle: "@josiahmurray.prod",
   role: "Videographer & Director of Photography",
   locations: [
     "West Yorkshire",

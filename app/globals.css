@@ -134,6 +134,7 @@ img {
 .latest-updates,
 .who-for,
 .service-quotes,
+.service-short-intro,
 .service-getting,
 .service-working,
 .service-book-cta,
@@ -1875,6 +1876,90 @@ strong,
   margin-bottom: 1.6rem;
 }
 
+.service-short-intro {
+  padding-block: 3.5vh 5vh;
+  background: var(--paper);
+}
+
+.service-short-intro-inner {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.85fr) minmax(16rem, 1.15fr);
+  gap: 1.5rem 2rem;
+  align-items: center;
+  max-width: 68rem;
+  margin-inline: auto;
+}
+
+.service-short-intro h2 {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  text-transform: lowercase;
+  letter-spacing: -0.03em;
+  font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+  line-height: 1.05;
+  margin: 0;
+  max-width: 14ch;
+  text-align: left;
+}
+
+.service-short-fan {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 0.35rem;
+  width: 100%;
+  max-width: 26rem;
+  margin-inline: auto 0;
+  min-height: 11.5rem;
+  padding-block: 0.6rem 0.2rem;
+}
+
+.service-short-fan-frame {
+  position: relative;
+  margin: 0;
+  width: 31%;
+  aspect-ratio: 3 / 4;
+  border: 1px solid var(--midnight);
+  overflow: hidden;
+  background: var(--midnight);
+}
+
+.service-short-fan-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.service-short-fan-frame.is-left {
+  transform: rotate(-8deg) translateY(0.55rem);
+  z-index: 1;
+}
+
+.service-short-fan-frame.is-center {
+  width: 34%;
+  transform: translateY(-0.7rem);
+  z-index: 3;
+}
+
+.service-short-fan-frame.is-right {
+  transform: rotate(8deg) translateY(0.55rem);
+  z-index: 2;
+}
+
+.service-short-fan-frame.is-left img {
+  object-position: center 35%;
+}
+
+.service-short-fan-frame.is-center img {
+  object-position: center 20%;
+}
+
+.service-short-fan-frame.is-right img {
+  object-position: center 30%;
+}
+
 .service-quotes-viewport {
   overflow: hidden;
   width: 100%;
@@ -1995,13 +2080,11 @@ strong,
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 0.45rem;
   width: 100%;
   text-align: left;
   padding: 1rem 1.1rem;
   border: 1px solid color-mix(in srgb, var(--midnight) 16%, transparent);
   background: var(--white);
-  cursor: pointer;
   transition:
     border-color 0.3s var(--motion-ease),
     background 0.3s var(--motion-ease),
@@ -2014,6 +2097,21 @@ strong,
   background: var(--paper);
   padding: 1.25rem 1.2rem 1.35rem;
   transform: translateX(0.35rem);
+}
+
+.service-getting-trigger {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.45rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
 }
 
 .service-getting-item-head {
@@ -2072,6 +2170,19 @@ strong,
   font-size: 0.9rem;
   line-height: 1.55;
   opacity: 0.82;
+}
+
+.service-getting-inline-link {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  color: var(--midnight);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+  opacity: 1;
+}
+
+.service-getting-inline-link:hover {
+  color: color-mix(in srgb, var(--midnight) 70%, transparent);
 }
 
 .service-getting-media {
@@ -4045,6 +4156,29 @@ h3.type-in {
     order: -1;
   }
 
+  .service-short-intro-inner {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .service-short-fan {
+    margin-inline: 0;
+    max-width: 20rem;
+    min-height: 10rem;
+  }
+
+  .service-short-fan-frame.is-left {
+    transform: rotate(-7deg) translateY(0.4rem);
+  }
+
+  .service-short-fan-frame.is-center {
+    transform: translateY(-0.5rem);
+  }
+
+  .service-short-fan-frame.is-right {
+    transform: rotate(7deg) translateY(0.4rem);
+  }
+
   .intro-book-steps li {
     flex-direction: column;
     gap: 0.25rem;
@@ -4252,8 +4386,9 @@ h3.type-in {
   }
 
   .hero h1 {
-    white-space: nowrap;
-    font-size: clamp(1.85rem, 8.4vw, 2.35rem);
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: clamp(1.7rem, 7.6vw, 2.2rem);
   }
 
   .hero-role {
