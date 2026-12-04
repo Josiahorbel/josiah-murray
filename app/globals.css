@@ -95,7 +95,6 @@ img {
 .site-header,
 .hero,
 .faq,
-.article,
 .blog-post {
   background: var(--paper);
 }
@@ -128,7 +127,6 @@ img {
 .featured,
 .milestones,
 .page-shell,
-.article,
 .blog-post,
 .form-page,
 .about-page,
@@ -223,7 +221,7 @@ strong,
 }
 
 .site-header.is-scrolled .site-header-inner {
-  max-width: 58rem;
+  max-width: 42rem;
   gap: 1rem;
   padding: 0.45rem 0.85rem;
   border: 1px solid color-mix(in srgb, var(--midnight) 14%, transparent);
@@ -254,18 +252,6 @@ strong,
 .site-header.is-scrolled .nav {
   gap: 0.35rem;
   font-size: 0.88rem;
-}
-
-@media (max-width: 1120px) {
-  .nav {
-    gap: 0.15rem;
-    font-size: 0.84rem;
-  }
-
-  .nav-link,
-  .nav-services-trigger {
-    padding: 0.5rem 0.4rem;
-  }
 }
 
 .nav-burger {
@@ -1352,6 +1338,14 @@ strong,
   border: 1px solid var(--midnight);
   background: var(--paper);
   min-height: clamp(28rem, 58vh, 36rem);
+}
+
+.latest-updates-layout.is-single {
+  grid-template-columns: 1fr;
+}
+
+.latest-updates-layout.is-single .latest-updates-feature {
+  clip-path: none;
 }
 
 .latest-updates-feature {
@@ -3077,60 +3071,9 @@ h3.type-in {
   margin-top: 8vh;
 }
 
-.update-list {
-  display: flex;
-  flex-direction: column;
-  gap: 5.5rem;
-  max-width: 52rem;
-}
-
-.update-item {
-  display: grid;
-  grid-template-columns: 8rem 1fr;
-  gap: 2.5rem;
-  align-items: start;
-}
-
-.update-item time {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  opacity: 0.6;
-  padding-top: 0.45rem;
-}
-
-.update-item h2 {
-  font-size: clamp(1.4rem, 3vw, 2.1rem);
-  margin-bottom: 0.7rem;
-}
-
-.update-item:hover h2 {
-  background: var(--spring);
-}
-
-.article {
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 3.5rem;
-  padding-block: 10vh 14vh;
-  align-items: start;
-}
-
-.article-copy {
-  max-width: 42ch;
-}
-
-.article h1 {
-  font-size: clamp(2rem, 4.5vw, 3.4rem);
-  margin: 0.6rem 0 1.4rem;
-}
-
 .kicker {
   font-size: 0.75rem;
   opacity: 0.55;
-}
-
-.prose p + p {
-  margin-top: 1.15rem;
 }
 
 .back {
@@ -4365,7 +4308,6 @@ h3.type-in {
 
   .hero,
   .about,
-  .article,
   .form-page,
   .intro-book-layout,
   .service-book-cta-inner,
@@ -4373,8 +4315,7 @@ h3.type-in {
   .book-where-next-inner,
   .intro-quick-layout,
   .intro-book-fields-row,
-  .site-footer,
-  .update-item {
+  .site-footer {
     grid-template-columns: 1fr;
   }
 

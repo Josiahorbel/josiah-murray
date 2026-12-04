@@ -32,6 +32,7 @@ export async function POST(request: NextRequest) {
 
     revalidateTag("post", "max");
     revalidateTag("category", "max");
+    revalidatePath("/");
     revalidatePath("/blog");
     revalidatePath("/blog/[slug]", "page");
     revalidatePath("/sitemap.xml");

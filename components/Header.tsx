@@ -10,7 +10,6 @@ import { services } from "@/lib/services";
 const links = [
   { href: "/about", label: "about" },
   { href: "/gallery", label: "gallery" },
-  { href: "/updates", label: "updates" },
   { href: "/blog", label: "blog" },
 ];
 

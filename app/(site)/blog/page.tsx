@@ -12,7 +12,7 @@ export const revalidate = 60;
 
 const title = "Blog";
 const description =
-  "Longer writing from Josiah Murray, videographer and director of photography in West Yorkshire. Shoot notes stay on the updates page.";
+  "Writing from Josiah Murray, videographer and director of photography in West Yorkshire.";
 
 export const metadata: Metadata = {
   title,
@@ -79,10 +79,7 @@ export default async function BlogPage() {
         <HandDrawnV direction="right" />
         <span>blog</span>
       </h1>
-      <p className="lede">
-        longer pieces from the work in west yorkshire. shorter shoot notes
-        stay in <Link href="/updates">updates</Link>.
-      </p>
+      <p className="lede">writing from the work in west yorkshire.</p>
 
       {error ? (
         <p className="blog-status">

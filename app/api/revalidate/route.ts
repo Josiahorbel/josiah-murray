@@ -13,7 +13,6 @@ export async function POST(request: Request) {
   revalidateTag("cms", "max");
   revalidatePath("/", "layout");
   revalidatePath("/gallery", "layout");
-  revalidatePath("/updates", "layout");
 
   return NextResponse.json({ revalidated: true });
 }
