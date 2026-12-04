@@ -1,6 +1,7 @@
 import { DocumentTextIcon } from "@sanity/icons/DocumentText";
 import { defineArrayMember, defineField, defineType } from "@sanity/types";
 import { apiVersion } from "../env";
+import { parseYouTubeUrl } from "../lib/video";
 
 export const post = defineType({
   name: "post",
@@ -44,6 +45,21 @@ export const post = defineType({
         }),
     }),
     defineField({
+      name: "youtubeUrl",
+      title: "Featured YouTube video",
+      type: "url",
+      group: "content",
+      description:
+        "Optional. Paste a youtube.com/watch, youtu.be or youtube.com/shorts link when this post goes with a video.",
+      validation: (rule) =>
+        rule.custom((value) => {
+          if (!value) return true;
+          return parseYouTubeUrl(value)
+            ? true
+            : "Use a YouTube link (youtube.com/watch, youtu.be or youtube.com/shorts).";
+        }),
+    }),
+    defineField({
       name: "excerpt",
       title: "Excerpt",
       type: "text",
@@ -62,15 +78,34 @@ export const post = defineType({
       title: "Main image",
       type: "image",
       group: "content",
-      description: "The photo at the top of the post and in the blog list.",
+      description:
+        "Optional when a YouTube video is set. Used at the top of text-only posts, and as the card image when present.",
       options: { hotspot: true },
+      validation: (rule) =>
+        rule.custom((value, context) => {
+          const youtubeUrl = (
+            context.document as { youtubeUrl?: string | null } | undefined
+          )?.youtubeUrl;
+          if (parseYouTubeUrl(youtubeUrl)) return true;
+          const asset = (value as { asset?: unknown } | undefined)?.asset;
+          return asset
+            ? true
+            : "Add a main image, or set a Featured YouTube video instead.";
+        }),
       fields: [
         defineField({
           name: "alt",
           title: "Alternative text",
           type: "string",
-          description: "Required. Describe what is in the picture.",
-          validation: (rule) => rule.required(),
+          description: "Required whenever this image is set.",
+          validation: (rule) =>
+            rule.custom((value, context) => {
+              const parent = context.parent as { asset?: unknown } | undefined;
+              if (!parent?.asset) return true;
+              return value?.trim()
+                ? true
+                : "Add alt text that describes the picture.";
+            }),
         }),
       ],
     }),

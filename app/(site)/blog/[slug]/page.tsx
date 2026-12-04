@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { toPlainText } from "@portabletext/react";
 import { BlogImage } from "@/components/blog/BlogImage";
 import { PortableBody } from "@/components/blog/PortableBody";
+import { YouTubeLite } from "@/components/blog/YouTubeLite";
 import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/lib/motion";
 import { site } from "@/lib/site";
@@ -11,6 +12,12 @@ import { formatBlogDate } from "@/sanity/lib/dates";
 import { imageHasAsset, imageUrl } from "@/sanity/lib/image";
 import { getBlogPost, getBlogSlugs } from "@/sanity/lib/posts";
 import type { BlogPost, SanityImage } from "@/sanity/lib/types";
+import {
+  parseYouTubeUrl,
+  youtubeThumbnailUrl,
+  youtubeWatchUrl,
+  videoEmbedSrc,
+} from "@/sanity/lib/video";
 
 export const revalidate = 60;
 export const dynamicParams = true;
@@ -61,12 +68,36 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const { title, description } = pageCopy(post);
   const canonical = canonicalPath(post);
-  const image = imageUrl(socialImage(post), 1200, 630);
+  const sanityImage = imageUrl(socialImage(post), 1200, 630);
+  const youtube = parseYouTubeUrl(post.youtubeUrl);
+  const youtubePoster = youtube
+    ? youtubeThumbnailUrl(youtube.id, "hqdefault")
+    : null;
   const keywords = [
     post.seo?.focusKeyword,
     ...(post.tags ?? []),
     ...(post.categories ?? []).map((category) => category?.title),
   ].filter((keyword): keyword is string => Boolean(keyword));
+
+  const openGraphImages = sanityImage
+    ? [
+        {
+          url: sanityImage.src,
+          width: sanityImage.width,
+          height: sanityImage.height,
+          alt: socialImage(post)?.alt || post.title,
+        },
+      ]
+    : youtubePoster
+      ? [
+          {
+            url: youtubePoster,
+            width: 1280,
+            height: 720,
+            alt: post.title,
+          },
+        ]
+      : undefined;
 
   return {
     title: post.seo?.metaTitle?.trim() ? { absolute: title } : post.title,
@@ -85,22 +116,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       modifiedTime: post._updatedAt,
       authors: post.author ? [post.author] : [site.name],
       tags: post.tags ?? undefined,
-      images: image
-        ? [
-            {
-              url: image.src,
-              width: image.width,
-              height: image.height,
-              alt: socialImage(post)?.alt || post.title,
-            },
-          ]
-        : undefined,
+      images: openGraphImages,
     },
     twitter: {
-      card: image ? "summary_large_image" : "summary",
+      card: openGraphImages ? "summary_large_image" : "summary",
       title,
       description,
-      images: image ? [image.src] : undefined,
+      images: openGraphImages ? [openGraphImages[0].url] : undefined,
     },
   };
 }
@@ -115,12 +137,17 @@ export default async function BlogPostPage({ params }: Props) {
 
   const { description } = pageCopy(post);
   const pageUrl = `${site.url}/blog/${post.slug}`;
+  const youtube = parseYouTubeUrl(post.youtubeUrl);
   const image = imageUrl(post.mainImage, 1600, 900);
+  const youtubePoster = youtube
+    ? youtubeThumbnailUrl(youtube.id, "hqdefault")
+    : null;
   const categories = (post.categories ?? []).filter(
     (category): category is { _id: string; title: string; slug: string | null } =>
       Boolean(category?.title),
   );
   const articleBody = post.body?.length ? toPlainText(post.body) : undefined;
+  const jsonLdImage = image?.src ?? youtubePoster ?? undefined;
 
   return (
     <article className="blog-post">
@@ -133,7 +160,7 @@ export default async function BlogPostPage({ params }: Props) {
               "@id": `${pageUrl}#article`,
               headline: post.title,
               description,
-              image: image ? [image.src] : undefined,
+              image: jsonLdImage ? [jsonLdImage] : undefined,
               datePublished: post.publishedAt,
               dateModified: post._updatedAt,
               inLanguage: "en-GB",
@@ -155,6 +182,26 @@ export default async function BlogPostPage({ params }: Props) {
               mainEntityOfPage: pageUrl,
               url: pageUrl,
             },
+            ...(youtube
+              ? [
+                  {
+                    "@type": "VideoObject",
+                    "@id": `${pageUrl}#video`,
+                    name: post.title,
+                    description,
+                    thumbnailUrl: [youtubeThumbnailUrl(youtube.id, "hqdefault")],
+                    uploadDate: post.publishedAt,
+                    embedUrl: videoEmbedSrc(youtube),
+                    contentUrl: youtubeWatchUrl(youtube.id),
+                    publisher: {
+                      "@type": "Person",
+                      "@id": `${site.url}/#person`,
+                      name: site.name,
+                      url: site.url,
+                    },
+                  },
+                ]
+              : []),
             {
               "@type": "BreadcrumbList",
               "@id": `${pageUrl}#breadcrumbs`,
@@ -182,6 +229,12 @@ export default async function BlogPostPage({ params }: Props) {
           ],
         }}
       />
+
+      {youtube ? (
+        <Reveal as="div" className="blog-featured-video" variant="fade-up">
+          <YouTubeLite video={youtube} title={post.title} priority />
+        </Reveal>
+      ) : null}
 
       <Reveal as="header" className="blog-post-header" variant="fade-up">
         <nav className="blog-crumbs" aria-label="Breadcrumb">
@@ -211,7 +264,7 @@ export default async function BlogPostPage({ params }: Props) {
         ) : null}
       </Reveal>
 
-      {post.mainImage?.asset?._id ? (
+      {!youtube && post.mainImage?.asset?._id ? (
         <figure className="blog-hero">
           <BlogImage
             image={post.mainImage}

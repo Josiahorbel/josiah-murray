@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BlogImage } from "@/components/blog/BlogImage";
+import { BlogCover } from "@/components/blog/BlogCover";
 import { HandDrawnV } from "@/components/HandDrawnV";
 import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/lib/motion";
 import { site } from "@/lib/site";
 import { formatBlogDate } from "@/sanity/lib/dates";
 import { getBlogPosts } from "@/sanity/lib/posts";
+import { parseYouTubeUrl } from "@/sanity/lib/video";
 
 export const revalidate = 60;
 
@@ -92,32 +93,33 @@ export default async function BlogPage() {
       ) : null}
 
       <div className="blog-list">
-        {posts.map((post) => (
-          <article key={post._id} className="blog-card">
-            <Link href={`/blog/${post.slug}`} className="blog-card-link">
-              {post.mainImage?.asset?._id ? (
-                <BlogImage
-                  image={post.mainImage}
+        {posts.map((post) => {
+          const hasVideo = Boolean(parseYouTubeUrl(post.youtubeUrl));
+          return (
+            <article key={post._id} className="blog-card">
+              <Link href={`/blog/${post.slug}`} className="blog-card-link">
+                <BlogCover
+                  mainImage={post.mainImage}
+                  youtubeUrl={post.youtubeUrl}
                   alt=""
                   width={900}
                   height={600}
                   sizes="(max-width: 860px) 100vw, 16rem"
-                  className="blog-card-img"
+                  className="blog-card-media"
+                  showPlayBadge={hasVideo}
                 />
-              ) : (
-                <div className="blog-card-fallback" aria-hidden="true" />
-              )}
-              <div>
-                <time dateTime={post.publishedAt}>
-                  {formatBlogDate(post.publishedAt)}
-                </time>
-                <h2>{post.title}</h2>
-                {post.excerpt ? <p>{post.excerpt}</p> : null}
-              </div>
-            </Link>
-            <BlogMeta post={post} />
-          </article>
-        ))}
+                <div>
+                  <time dateTime={post.publishedAt}>
+                    {formatBlogDate(post.publishedAt)}
+                  </time>
+                  <h2>{post.title}</h2>
+                  {post.excerpt ? <p>{post.excerpt}</p> : null}
+                </div>
+              </Link>
+              <BlogMeta post={post} />
+            </article>
+          );
+        })}
       </div>
     </Reveal>
   );
