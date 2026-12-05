@@ -4221,7 +4221,7 @@ h3.type-in {
   }
 
   .site-header.is-menu-open.is-scrolled {
-    background: var(--paper);
+    background: #fff;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
@@ -4230,7 +4230,7 @@ h3.type-in {
     max-width: 100%;
     border: 0;
     box-shadow: none;
-    background: transparent;
+    background: #fff;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     padding-inline: 0;
@@ -4257,12 +4257,12 @@ h3.type-in {
     display: block;
     position: fixed;
     inset: 0;
-    z-index: 35;
+    z-index: 100;
     padding:
       calc(3.85rem + env(safe-area-inset-top, 0px))
       var(--gutter)
       1.5rem;
-    background: var(--paper);
+    background: #fff;
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -4275,16 +4275,24 @@ h3.type-in {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
+    background: #fff;
   }
 
   .site-header.is-menu-open {
-    z-index: 45;
-    background: var(--paper);
+    z-index: 110;
+    background: #fff;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 
   .site-header.is-menu-open .site-header-inner {
     position: relative;
-    z-index: 46;
+    z-index: 111;
+    background: #fff;
+  }
+
+  .site-header.is-menu-open .nav-burger-line {
+    background: var(--midnight);
   }
 
   .nav-mobile {
@@ -4314,7 +4322,7 @@ h3.type-in {
     line-height: 1.2;
     background: transparent;
     border: 0;
-    color: inherit;
+    color: var(--midnight);
     cursor: pointer;
     text-align: left;
   }
@@ -4353,6 +4361,7 @@ h3.type-in {
     font-family: var(--font-sans);
     font-weight: 600;
     font-size: 0.92rem;
+    color: var(--midnight);
   }
 
   .nav-mobile-sublink:hover {
