@@ -3152,6 +3152,7 @@ h3.type-in {
 
 .project-case-wrap {
   padding-block: 8vh 12vh;
+  padding-inline: var(--inset);
 }
 
 .project-case {
@@ -3161,7 +3162,7 @@ h3.type-in {
 
 .project-case-hero {
   text-align: center;
-  max-width: 42rem;
+  max-width: 56rem;
   margin: 0 auto 4.5rem;
 }
 
@@ -3181,7 +3182,7 @@ h3.type-in {
 .project-case-description {
   font-size: 1.08rem;
   line-height: 1.55;
-  max-width: 40ch;
+  max-width: 68ch;
   margin-inline: auto;
   opacity: 0.85;
 }
