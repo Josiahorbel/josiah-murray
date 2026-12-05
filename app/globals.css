@@ -2791,6 +2791,7 @@ strong,
   width: 2.35rem;
   height: 2.35rem;
   border-radius: 999px;
+  overflow: hidden;
   background: color-mix(in srgb, var(--winter) 40%, var(--paper));
   border: 2px solid color-mix(in srgb, var(--midnight) 12%, transparent);
   transition:
@@ -2809,11 +2810,43 @@ strong,
 }
 
 .about-timeline-node-icon {
-  width: 1.15rem;
-  height: 1.15rem;
+  width: 1.86rem;
+  height: 1.86rem;
+  max-width: none;
+  max-height: none;
   object-fit: contain;
   display: block;
   filter: brightness(0);
+}
+
+.about-timeline-node-icon[src*="study-icon"] {
+  width: 2.22rem;
+  height: 2.22rem;
+}
+
+.about-timeline-node-icon[src*="version-3-icon"] {
+  width: 2.56rem;
+  height: 2.56rem;
+}
+
+.about-timeline-node-icon[src*="camera-icon"] {
+  width: 1.9rem;
+  height: 1.9rem;
+}
+
+.about-timeline-node-icon[src*="trusted-agencies-icon"] {
+  width: 1.94rem;
+  height: 1.94rem;
+}
+
+.about-timeline-node-icon[src*="north-icon"] {
+  width: 2.02rem;
+  height: 2.02rem;
+}
+
+.about-timeline-node-icon[src*="studio-icon"] {
+  width: 2.84rem;
+  height: 2.84rem;
 }
 
 .about-timeline-tab-title {

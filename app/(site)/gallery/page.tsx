@@ -24,7 +24,7 @@ export default async function GalleryPage() {
         <span>gallery</span>
       </h1>
       <p className="lede">
-        films made in west yorkshire and nearby — commercials, charity
+        films made in west yorkshire and nearby, including commercials, charity
         documentaries and narrative work across halifax, bradford, leeds and
         calderdale.
       </p>

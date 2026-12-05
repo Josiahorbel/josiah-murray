@@ -137,8 +137,8 @@ function TimelineTab({
           className="about-timeline-node-icon"
           src={item.icon}
           alt=""
-          width={20}
-          height={20}
+          width={46}
+          height={46}
           decoding="async"
           loading="lazy"
         />
