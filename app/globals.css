@@ -5016,6 +5016,7 @@ h3.type-in {
   max-width: 46rem;
   margin-inline: auto;
   padding-block: 8vh 12vh;
+  padding-inline: var(--gutter);
 }
 
 .blog-featured-video {
