@@ -6,6 +6,7 @@ import { Faq } from "@/components/home/Faq";
 import { FeaturedWork } from "@/components/home/FeaturedWork";
 import { Hero } from "@/components/home/Hero";
 import { HomeBooking } from "@/components/home/HomeBooking";
+import { HomeDopGallery } from "@/components/home/HomeDopGallery";
 import { HomeProjects } from "@/components/home/HomeProjects";
 import { LatestUpdates } from "@/components/home/LatestUpdates";
 import { Milestones } from "@/components/home/Milestones";
@@ -89,6 +90,7 @@ export default async function HomePage() {
       />
       <HomeBooking />
       <Milestones />
+      <HomeDopGallery />
       <LatestUpdates posts={posts} />
       <WhoAmIFor />
     </>

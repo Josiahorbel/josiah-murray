@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { HeroSlideshow, type HeroSlide } from "@/components/home/HeroSlideshow";
 import { Showreel } from "@/components/home/Showreel";
 import { TypeIn } from "@/components/TypeIn";
 import { Reveal } from "@/lib/motion";
@@ -12,6 +13,8 @@ type HeroProps = {
   blankMedia?: boolean;
   /** Custom autoplay reel (homepage showreel used when omitted) */
   videoSrc?: string;
+  /** Crossfading image slideshow shown in place of the video */
+  slideshow?: readonly HeroSlide[];
   /** Bottom-left overlay on the hero video */
   roleLabel?: string;
   primaryCtaLabel?: string;
@@ -21,6 +24,7 @@ export function Hero({
   title,
   blankMedia = false,
   videoSrc,
+  slideshow,
   roleLabel,
   primaryCtaLabel = "book an introduction",
 }: HeroProps) {
@@ -79,7 +83,9 @@ export function Hero({
             </span>
           </div>
         </div>
-        {blankMedia && !videoSrc ? (
+        {slideshow && slideshow.length > 0 ? (
+          <HeroSlideshow slides={slideshow} label="Video editing slideshow" />
+        ) : blankMedia && !videoSrc ? (
           <div className="hero-reel hero-reel-blank" aria-hidden="true" />
         ) : (
           <Showreel

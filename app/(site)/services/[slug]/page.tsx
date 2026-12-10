@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Hero } from "@/components/home/Hero";
+import { DopImageGallery } from "@/components/services/DopImageGallery";
 import { ServiceBookCta } from "@/components/services/ServiceBookCta";
 import { ServiceGetting } from "@/components/services/ServiceGetting";
 import { ServiceShortFilmIntro } from "@/components/services/ServiceShortFilmIntro";
@@ -14,6 +15,29 @@ type Props = {
 };
 
 export const dynamicParams = false;
+
+const VIDEO_EDITING_SLIDES = [
+  {
+    src: "/images/services/video-editing/insta-studio-6.webp",
+    alt: "Josiah Murray in the Halifax edit studio",
+  },
+  {
+    src: "/images/services/video-editing/working-on-video-editing.webp",
+    alt: "Josiah Murray working on a video edit",
+  },
+  {
+    src: "/images/services/video-editing/video-editing.webp",
+    alt: "Josiah Murray editing through the studio window",
+  },
+  {
+    src: "/images/services/video-editing/edit-timeline.webp",
+    alt: "An edit timeline in DaVinci Resolve",
+  },
+  {
+    src: "/images/services/video-editing/frame-breakdown.webp",
+    alt: "A frame breakdown annotating background and light on an interview shot",
+  },
+] as const;
 
 export function generateStaticParams() {
   return services.map((service) => ({ slug: service.slug }));
@@ -43,6 +67,7 @@ export default async function ServicePage({ params }: Props) {
           slug !== "full-service-videography" &&
           slug !== "short-films-documentaries"
         }
+        slideshow={slug === "video-editing" ? VIDEO_EDITING_SLIDES : undefined}
         videoSrc={
           slug === "full-service-videography"
             ? "/videos/videographer-backvideo1.mp4"
@@ -52,7 +77,7 @@ export default async function ServicePage({ params }: Props) {
         }
         roleLabel={
           slug === "short-films-documentaries"
-            ? "owner-operator DOP and documentary filmmaker"
+            ? "owner-operator DoP and documentary filmmaker"
             : undefined
         }
         primaryCtaLabel="book a new project"
@@ -73,6 +98,7 @@ export default async function ServicePage({ params }: Props) {
           : {})}
       />
       <ServiceBookCta />
+      {slug === "short-films-documentaries" ? <DopImageGallery /> : null}
     </>
   );
 }

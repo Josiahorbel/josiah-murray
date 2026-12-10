@@ -53,9 +53,9 @@ const shortFilmsStages: Stage[] = [
     id: "set-experience",
     label: "set experience",
     summary:
-      "Work with a DOP across university, passion, and commercial agency sets.",
+      "Work with a DoP across university, passion, and commercial agency sets.",
     detail: [
-      "Work with the DOP who has worked on a variety of different budget sets, from university projects, passion projects, to commercial agency work in Manchester. I'm happy to provide briefs, support, and equipment to all types of projects.",
+      "Work with the DoP who has worked on a variety of different budget sets, from university projects, passion projects, to commercial agency work in Manchester. I'm happy to provide briefs, support, and equipment to all types of projects.",
     ],
     image: "/images/services/bts/filming-red-commercial.jpg",
     imageAlt:

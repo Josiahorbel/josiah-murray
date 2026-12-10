@@ -138,6 +138,8 @@ img {
 .service-getting,
 .service-working,
 .service-book-cta,
+.dop-gallery,
+.home-dop,
 .home-booking,
 .book-faq,
 .book-where-next,
@@ -755,6 +757,23 @@ strong,
   object-fit: cover;
   display: block;
   filter: grayscale(0.25) brightness(0.78);
+}
+
+.hero-slideshow-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.9s var(--motion-ease);
+}
+
+.hero-slideshow-slide.is-active {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slideshow-slide {
+    transition: none;
+  }
 }
 
 .hero-veil {
@@ -2558,6 +2577,106 @@ strong,
 .service-book-cta {
   padding-block: 6vh 12vh;
   background: var(--white);
+}
+
+.keep-case {
+  text-transform: none;
+}
+
+.dop-gallery {
+  padding-block: 4vh 12vh;
+  background: var(--white);
+  scroll-margin-top: 5rem;
+}
+
+.dop-gallery-back {
+  margin-top: 2rem;
+}
+
+.home-dop {
+  padding-block: 4vh 8vh;
+}
+
+.home-dop h2 {
+  text-transform: none;
+  font-size: clamp(2rem, 4.6vw, 3.4rem);
+  margin-bottom: 0.5rem;
+}
+
+.home-dop-sub {
+  margin-bottom: 1.6rem;
+  font-size: 0.95rem;
+  opacity: 0.72;
+}
+
+.home-dop-previews {
+  list-style: none;
+  margin: 0 0 1.6rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.home-dop-previews li {
+  aspect-ratio: 16 / 8.4;
+  overflow: hidden;
+  background: var(--midnight);
+}
+
+.home-dop-previews img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 860px) {
+  .home-dop-previews {
+    gap: 0.3rem;
+  }
+}
+
+.dop-gallery h2 {
+  text-transform: none;
+  margin-bottom: 0.7rem;
+}
+
+.dop-gallery-intro {
+  max-width: 44ch;
+  margin-bottom: 1.8rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  opacity: 0.72;
+}
+
+.dop-gallery-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.dop-gallery-grid li {
+  aspect-ratio: 16 / 8.4;
+  overflow: hidden;
+  background: var(--midnight);
+}
+
+.dop-gallery-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 860px) {
+  .dop-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
 }
 
 .home-booking {
