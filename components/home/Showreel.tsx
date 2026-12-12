@@ -90,9 +90,15 @@ export function Showreel({
           muted
           loop
           playsInline
+          controls={false}
+          disablePictureInPicture
+          disableRemotePlayback
+          controlsList="nodownload nofullscreen noremoteplayback noplaybackrate"
           preload={preferMobile ? "none" : "metadata"}
           poster={poster}
           aria-label={label}
+          tabIndex={-1}
+          onContextMenu={(event) => event.preventDefault()}
           onError={() => setHasVideo(false)}
         >
           <source src={activeSrc} type="video/mp4" />

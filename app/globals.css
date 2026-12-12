@@ -757,6 +757,24 @@ strong,
   object-fit: cover;
   display: block;
   filter: grayscale(0.25) brightness(0.78);
+  /* Ambient hero reel — never an interactive player (esp. iOS native chrome). */
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.hero-reel video.hero-reel-media::-webkit-media-controls,
+.hero-reel video.hero-reel-media::-webkit-media-controls-enclosure,
+.hero-reel video.hero-reel-media::-webkit-media-controls-panel,
+.hero-reel video.hero-reel-media::-webkit-media-controls-start-playback-button,
+.hero-reel video.hero-reel-media::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+  -webkit-appearance: none;
+  opacity: 0;
+  pointer-events: none;
+  width: 0;
+  height: 0;
 }
 
 .hero-slideshow-slide {
@@ -779,8 +797,10 @@ strong,
 .hero-veil {
   position: absolute;
   inset: 0;
+  z-index: 1;
   background: color-mix(in srgb, var(--paper) 34%, transparent);
-  pointer-events: none;
+  /* Catch taps so mobile browsers never surface native <video> chrome. */
+  pointer-events: auto;
 }
 
 .hero-bar {
