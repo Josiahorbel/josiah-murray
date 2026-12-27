@@ -5,6 +5,7 @@ import { toPlainText } from "@portabletext/react";
 import { BlogImage } from "@/components/blog/BlogImage";
 import { PortableBody } from "@/components/blog/PortableBody";
 import { YouTubeLite } from "@/components/blog/YouTubeLite";
+import { Cta, CtaRow } from "@/components/Cta";
 import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/lib/motion";
 import { site } from "@/lib/site";
@@ -276,6 +277,7 @@ export default async function BlogPostPage({ params }: Props) {
             ))}
           </ul>
         ) : null}
+        <CtaRow className="is-tight" />
       </Reveal>
 
       {!youtube && post.mainImage?.asset?._id ? (
@@ -291,7 +293,19 @@ export default async function BlogPostPage({ params }: Props) {
         </figure>
       ) : null}
 
-      <PortableBody value={post.body} />
+      <PortableBody
+        value={post.body}
+        midpoint={
+          <CtaRow>
+            <Cta tone="yellow" />
+          </CtaRow>
+        }
+      />
+
+      <CtaRow className="is-end">
+        <Cta />
+        <Cta action="availability" tone="purple" />
+      </CtaRow>
 
       <Link className="back" href="/blog">
         ← blog

@@ -13,24 +13,29 @@ export function QuickQuestionForm() {
     setStatus("sending");
     setError("");
     const form = new FormData(event.currentTarget);
-    const res = await fetch("/api/contact", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name: "Quick question",
-        email: form.get("email"),
-        message: form.get("message"),
-      }),
-    });
-    const data = (await res.json()) as { error?: string };
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: "Quick question",
+          email: form.get("email"),
+          message: form.get("message"),
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { error?: string };
 
-    if (!res.ok) {
+      if (!res.ok) {
+        setStatus("error");
+        setError(data.error ?? "Something went wrong.");
+        return;
+      }
+
+      setStatus("ok");
+    } catch {
       setStatus("error");
-      setError(data.error ?? "Something went wrong.");
-      return;
+      setError("I couldn't reach the server. Please try again.");
     }
-
-    setStatus("ok");
   }
 
   if (status === "ok") {

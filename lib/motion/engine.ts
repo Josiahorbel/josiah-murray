@@ -21,7 +21,7 @@ const CHILD_TARGETS = [
   ".milestones-cta",
   ".explore-services-inner",
   ".home-booking-copy",
-  ".home-booking-inner .intro-book",
+  ".home-booking-inner .book-preview",
   ".intro-book-hero",
   ".intro-book-layout > *",
   ".intro-quick",
@@ -129,6 +129,103 @@ function animateTargets(
   }
 }
 
+/** Layout wrappers whose children fade in one by one on soft-reveal pages. */
+const SOFT_CONTAINERS = [
+  ".service-getting-layout",
+  ".service-getting-list",
+  ".service-working-layout",
+  ".service-working-copy",
+  ".service-working-points",
+  ".service-short-intro-inner",
+  ".service-short-intro-copy",
+  ".service-book-cta-inner",
+  ".service-book-cta-copy",
+  ".dop-gallery-grid",
+  ".home-projects-grid",
+  ".featured-grid",
+  ".faq-grid",
+  ".about-copy",
+  ".info-section-inner",
+  ".info-section-copy",
+  ".home-dop-previews",
+  ".latest-updates-layout",
+  ".coverage-grid",
+  ".home-booking-inner",
+  ".home-booking-copy",
+  ".book-where-next-inner",
+  ".book-where-next-copy",
+].join(", ");
+
+const softTargets = new Map<HTMLElement, { opacity: number; lifted: boolean }>();
+
+function collectSoftTargets(root: HTMLElement, out: HTMLElement[] = []) {
+  for (const child of Array.from(root.children)) {
+    if (!(child instanceof HTMLElement) || child.hidden) continue;
+    if (child.classList.contains("sr-only")) continue;
+    if (child.matches(SOFT_CONTAINERS) && child.children.length > 0) {
+      collectSoftTargets(child, out);
+    } else {
+      out.push(child);
+    }
+  }
+  return out;
+}
+
+function canLift(el: HTMLElement) {
+  if (el.hasAttribute("data-parallax")) return false;
+  const style = getComputedStyle(el);
+  if (style.transform !== "none") return false;
+  const transitions = style.transitionProperty;
+  return !(
+    style.transitionDuration !== "0s" &&
+    /(^|,\s*)(all|transform)(,|$)/.test(transitions)
+  );
+}
+
+function wireSoftReveal(element: HTMLElement) {
+  const targets = collectSoftTargets(element);
+  if (targets.length === 0) return;
+
+  // Read every style before writing any, so the browser only restyles once.
+  const states = targets.map((target) => ({
+    opacity: Number(getComputedStyle(target).opacity),
+    lifted: canLift(target),
+  }));
+
+  targets.forEach((target, index) => {
+    const { opacity, lifted } = states[index];
+    softTargets.set(target, { opacity, lifted });
+    gsap.set(target, lifted ? { opacity: 0, y: 32 } : { opacity: 0 });
+  });
+
+  const show = (batch: Element[]) => {
+    batch.forEach((node, index) => {
+      const target = node as HTMLElement;
+      const state = softTargets.get(target);
+      if (!state) return;
+      softTargets.delete(target);
+      const { opacity, lifted } = state;
+      gsap.to(target, {
+        opacity,
+        ...(lifted ? { y: 0 } : {}),
+        duration: 1.2,
+        delay: Math.min(index, 6) * 0.1,
+        ease: "power2.out",
+        clearProps: lifted ? "opacity,transform" : "opacity",
+      });
+    });
+  };
+
+  ScrollTrigger.batch(targets, {
+    start: "clamp(top 92%)",
+    end: "max",
+    once: true,
+    interval: 0.06,
+    batchMax: 10,
+    onEnter: show,
+  });
+}
+
 function wireReveal(element: HTMLElement, duration: number, distance: number) {
   if (element.dataset.revealReady === "true") return;
 
@@ -138,6 +235,11 @@ function wireReveal(element: HTMLElement, duration: number, distance: number) {
   if (variant === "none" || variant === "skip") return;
   // Hero already has TypeIn + above-the-fold content.
   if (element.classList.contains("hero")) return;
+
+  if (element.closest("[data-soft-reveal]")) {
+    wireSoftReveal(element);
+    return;
+  }
 
   const children = Array.from(
     element.querySelectorAll<HTMLElement>(CHILD_TARGETS),
@@ -224,6 +326,10 @@ export function initMotion() {
     lenis?.destroy();
     lenis = null;
     ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+    softTargets.forEach(({ lifted }, target) => {
+      gsap.set(target, { clearProps: lifted ? "opacity,transform" : "opacity" });
+    });
+    softTargets.clear();
     document.querySelectorAll<HTMLElement>("[data-reveal-ready]").forEach((el) => {
       delete el.dataset.revealReady;
     });

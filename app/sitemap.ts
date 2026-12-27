@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getProjects } from "@/lib/cms";
+import { locationPath, locations } from "@/lib/locations";
 import { site } from "@/lib/site";
 import { services } from "@/lib/services";
 import { getBlogSitemapEntries } from "@/sanity/lib/posts";
@@ -8,6 +9,7 @@ export const revalidate = 60;
 
 /** Static route lastmods — bump when the page copy or structure changes. */
 const STATIC_LASTMOD = new Date("2026-12-04T20:00:00.000Z");
+const LOCATION_LASTMOD = new Date("2026-12-27T15:00:00.000Z");
 
 const SAMPLE_BLOG_SLUGS = new Set(["channel-launch-first-video"]);
 
@@ -53,6 +55,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...services.map((service) => ({
       url: `${site.url}/services/${service.slug}`,
       lastModified: STATIC_LASTMOD,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    ...locations.map((location) => ({
+      url: `${site.url}${locationPath(location.slug)}`,
+      lastModified: LOCATION_LASTMOD,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),

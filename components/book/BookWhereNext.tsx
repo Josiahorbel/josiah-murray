@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/lib/motion";
 import { services } from "@/lib/services";
@@ -14,7 +15,27 @@ const links = [
   { href: "/book", label: "Book a call" },
 ] as const;
 
-export function BookWhereNext() {
+type WhereNextImage = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
+const defaultImage: WhereNextImage = {
+  src: "/images/studio/mayfield-bts-interview.jpg",
+  alt: "Behind the scenes on a Mayfield brand video shoot",
+  width: 2048,
+  height: 1536,
+};
+
+export function BookWhereNext({
+  current,
+  image = defaultImage,
+}: {
+  current?: string;
+  image?: WhereNextImage;
+}) {
   return (
     <Reveal as="section" className="book-where-next" variant="fade-up">
       <div className="book-where-next-inner">
@@ -22,7 +43,7 @@ export function BookWhereNext() {
           <h2>Where to next</h2>
           <p>Keep exploring the site, or jump straight into another page.</p>
           <nav className="book-where-next-links" aria-label="Where to next">
-            {links.map((link) => (
+            {links.filter((link) => link.href !== current).map((link) => (
               <Link key={link.href} className="book-where-next-link" href={link.href}>
                 {link.label}
               </Link>
@@ -30,10 +51,12 @@ export function BookWhereNext() {
           </nav>
         </div>
         <div className="book-where-next-media">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/studio/mayfield-bts-interview.jpg"
-            alt="Behind the scenes on a Mayfield brand video shoot"
+          <Image
+            src={image.src}
+            alt={image.alt}
+            width={image.width}
+            height={image.height}
+            sizes="(max-width: 860px) 92vw, 640px"
           />
         </div>
       </div>

@@ -1,5 +1,6 @@
-import { BookingForm } from "@/components/BookingForm";
+import { BookingPreview } from "@/components/book/BookingPreview";
 import { BookingResponseNote } from "@/components/BookingResponseNote";
+import { CtaRow } from "@/components/Cta";
 import { Reveal } from "@/lib/motion";
 
 export function ServiceBookCta() {
@@ -10,8 +11,9 @@ export function ServiceBookCta() {
           <h2>Book a short chat with me</h2>
           <p>30 minutes · pick an available day, then select a time.</p>
           <BookingResponseNote />
+          <CtaRow className="is-tight" />
         </div>
-        <BookingForm />
+        <BookingPreview />
       </div>
     </Reveal>
   );

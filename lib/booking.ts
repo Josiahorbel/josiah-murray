@@ -9,19 +9,53 @@ export const BOOKING = {
 } as const;
 
 export const INTEREST_OPTIONS = [
-  "Videographer",
+  "Event shoot",
+  "Mini commercial",
+  "Brand story",
+  "Product shoot",
+  "Donation appeal",
   "Documentary",
-  "Editor",
+  "I don't know",
+  "Other",
 ] as const;
 
 export type InterestOption = (typeof INTEREST_OPTIONS)[number];
+
+export const ORGANISATION_TYPES = [
+  { label: "Registered company", noun: "company" },
+  { label: "Registered charity", noun: "charity" },
+  { label: "CIC", noun: "organisation" },
+  { label: "Sole trader", noun: "venture" },
+] as const;
+
+export type OrganisationType = (typeof ORGANISATION_TYPES)[number]["label"];
+
+export const BOOKING_LIMITS = {
+  short: 120,
+  email: 254,
+  long: 1500,
+} as const;
+
+export function needsSummary(type: string) {
+  return type === "Sole trader";
+}
+
+export function organisationNoun(type: string) {
+  return (
+    ORGANISATION_TYPES.find((option) => option.label === type)?.noun ??
+    "organisation"
+  );
+}
 
 export type BookingPayload = {
   name: string;
   email: string;
   company: string;
+  organisationType: OrganisationType;
+  summary: string;
+  website: string;
   interest: InterestOption;
-  message?: string;
+  message: string;
   date: string;
   time: string;
 };
@@ -248,31 +282,63 @@ export function isInterestOption(value: string): value is InterestOption {
   return (INTEREST_OPTIONS as readonly string[]).includes(value);
 }
 
+export function isOrganisationType(value: string): value is OrganisationType {
+  return ORGANISATION_TYPES.some((option) => option.label === value);
+}
+
+export function isValidEmail(value: string) {
+  return value.length <= BOOKING_LIMITS.email && emailPattern.test(value);
+}
+
 export function validateBooking(input: unknown) {
   if (!input || typeof input !== "object") {
     return { ok: false as const, error: "Please complete the form." };
   }
 
   const data = input as Record<string, unknown>;
-  const name = typeof data.name === "string" ? data.name.trim() : "";
-  const email = typeof data.email === "string" ? data.email.trim() : "";
-  const company = typeof data.company === "string" ? data.company.trim() : "";
-  const interestRaw =
-    typeof data.interest === "string" ? data.interest.trim() : "";
-  const message =
-    typeof data.message === "string" ? data.message.trim() : undefined;
-  const date = typeof data.date === "string" ? data.date.trim() : "";
-  const time = typeof data.time === "string" ? data.time.trim() : "";
+  const read = (key: string) =>
+    typeof data[key] === "string" ? (data[key] as string).trim() : "";
+  const name = read("name");
+  const email = read("email");
+  const company = read("company");
+  const organisationType = read("organisationType");
+  const summary = needsSummary(organisationType) ? read("summary") : "";
+  const website = needsSummary(organisationType) ? "" : read("website");
+  const interestRaw = read("interest");
+  const message = read("message");
+  const date = read("date");
+  const time = read("time");
 
-  if (!name) return { ok: false as const, error: "Name is required." };
-  if (!emailPattern.test(email)) {
+  if (!name) return { ok: false as const, error: "First name is required." };
+  if (!isValidEmail(email)) {
     return { ok: false as const, error: "A valid email is required." };
   }
   if (!company) {
-    return { ok: false as const, error: "Business name is required." };
+    return { ok: false as const, error: "Organisation name is required." };
+  }
+  if (!isOrganisationType(organisationType)) {
+    return { ok: false as const, error: "Please select an organisation type." };
+  }
+  if (needsSummary(organisationType) && !summary) {
+    return { ok: false as const, error: "Please add a short summary." };
+  }
+  if (!needsSummary(organisationType) && !website) {
+    return { ok: false as const, error: "Please add your website name." };
   }
   if (!isInterestOption(interestRaw)) {
-    return { ok: false as const, error: "Please select an interest." };
+    return { ok: false as const, error: "Please select what you'd like to make." };
+  }
+  if (!message) {
+    return { ok: false as const, error: "Please describe what you'd like." };
+  }
+  if (
+    name.length > BOOKING_LIMITS.short ||
+    company.length > BOOKING_LIMITS.short ||
+    summary.length > BOOKING_LIMITS.long ||
+    website.length > BOOKING_LIMITS.email ||
+    message.length > BOOKING_LIMITS.long
+  ) {
+    return { ok: false as const, error: "One of your answers is too long." };
   }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !isDateBookable(date)) {
     return { ok: false as const, error: "Please pick an available date." };
@@ -288,6 +354,9 @@ export function validateBooking(input: unknown) {
       name,
       email,
       company,
+      organisationType,
+      summary,
+      website,
       interest: interestRaw,
       message,
       date,
@@ -312,6 +381,13 @@ export function validateContact(input: unknown) {
   }
   if (message.length < 8) {
     return { ok: false as const, error: "Please write a short message." };
+  }
+  if (
+    name.length > BOOKING_LIMITS.short ||
+    email.length > BOOKING_LIMITS.email ||
+    message.length > 5000
+  ) {
+    return { ok: false as const, error: "Your message is too long." };
   }
 
   return {

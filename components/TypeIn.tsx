@@ -23,6 +23,8 @@ type TypeInProps = {
   /** Seconds. Random base duration is picked inside this range. Default 0.9-2.4 */
   minDuration?: number;
   maxDuration?: number;
+  /** Fit the whole animation, pauses included, into the picked duration. */
+  fitDuration?: boolean;
   /** Wait until in view before typing. Default true. */
   onceVisible?: boolean;
   style?: CSSProperties;
@@ -88,6 +90,7 @@ export function TypeIn({
   className,
   minDuration = 0.9,
   maxDuration = 2.4,
+  fitDuration = false,
   onceVisible = true,
   style,
   onComplete,
@@ -150,6 +153,14 @@ export function TypeIn({
     let cancelled = false;
     const targetMs = pickDuration(minDuration, maxDuration) * 1000;
     const baseMs = (targetMs * 0.78) / full.length;
+    const delays = Array.from({ length: full.length - 1 }, (_, i) =>
+      delayForChar(full[i], baseMs),
+    );
+    if (fitDuration) {
+      const total = delays.reduce((sum, delay) => sum + delay, 0);
+      const scale = total > 0 ? targetMs / total : 1;
+      for (let i = 0; i < delays.length; i++) delays[i] *= scale;
+    }
 
     // Defer the zeroing so the effect body does not sync-set during commit.
     timer = window.setTimeout(() => {
@@ -161,10 +172,7 @@ export function TypeIn({
         index += 1;
         setCount(index);
         if (index >= full.length) return;
-        timer = window.setTimeout(
-          step,
-          delayForChar(full[index - 1] ?? " ", baseMs),
-        );
+        timer = window.setTimeout(step, delays[index - 1]);
       };
 
       timer = window.setTimeout(step, baseMs * (0.4 + Math.random() * 0.4));
@@ -174,7 +182,7 @@ export function TypeIn({
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [full, visible, minDuration, maxDuration, readyToAnimate]);
+  }, [full, visible, minDuration, maxDuration, fitDuration, readyToAnimate]);
 
   useEffect(() => {
     if (completedRef.current) return;

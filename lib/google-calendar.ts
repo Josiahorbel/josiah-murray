@@ -134,9 +134,12 @@ export async function createGoogleIntroEvent(booking: BookingPayload) {
           description: [
             `Name: ${booking.name}`,
             `Email: ${booking.email}`,
-            `Business: ${booking.company}`,
-            `Interest: ${booking.interest}`,
-            booking.message ? `Notes: ${booking.message}` : null,
+            `Organisation: ${booking.company} (${booking.organisationType})`,
+            booking.summary
+              ? `Summary: ${booking.summary}`
+              : `Website: ${booking.website}`,
+            `Project: ${booking.interest}`,
+            `What they'd like: ${booking.message}`,
           ]
             .filter(Boolean)
             .join("\n"),

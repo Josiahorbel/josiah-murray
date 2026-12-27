@@ -1,3 +1,4 @@
+import { CtaRow } from "@/components/Cta";
 import { Reveal } from "@/lib/motion";
 
 const photos = [
@@ -22,10 +23,13 @@ export function ServiceShortFilmIntro() {
   return (
     <Reveal as="section" className="service-short-intro" variant="fade-up">
       <div className="service-short-intro-inner">
-        <h2>
-          Short Film, Commercial and Documentary{" "}
-          <span className="keep-case">DoP</span>
-        </h2>
+        <div className="service-short-intro-copy">
+          <h2>
+            Short Film, Commercial and Documentary{" "}
+            <span className="keep-case">DoP</span>
+          </h2>
+          <CtaRow />
+        </div>
         <div
           className="service-short-fan"
           aria-label="Short film and documentary stills"

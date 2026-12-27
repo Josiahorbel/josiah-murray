@@ -1,29 +1,37 @@
 "use client";
 
 import { useState } from "react";
+import { CtaRow, CtaSet } from "@/components/Cta";
 import { HandDrawnPlus } from "@/components/HandDrawnPlus";
 import { faqs } from "@/lib/faqs";
+import type { LocationPage } from "@/lib/locations/types";
 import { Reveal } from "@/lib/motion";
 
 type FaqProps = {
   showTitle?: boolean;
   className?: string;
+  copy?: LocationPage["faq"];
 };
 
-export function Faq({ showTitle = false, className }: FaqProps) {
+export function Faq({ showTitle = false, className, copy }: FaqProps) {
+  const items = copy?.items ?? faqs;
   const [open, setOpen] = useState<number | null>(null);
 
   return (
     <Reveal
       as="section"
-      className={`faq${className ? ` ${className}` : ""}`}
+      className={`faq${className ? ` ${className}` : ""}${copy ? " is-location" : ""}`}
       variant="fade-up"
     >
-      <h2 className={showTitle ? "faq-title" : "sr-only"}>
-        {showTitle ? "FAQ" : "faq"}
-      </h2>
+      {copy ? (
+        <h2 className="faq-title">{copy.title}</h2>
+      ) : (
+        <h2 className={showTitle ? "faq-title" : "sr-only"}>
+          {showTitle ? "FAQ" : "faq"}
+        </h2>
+      )}
       <div className="faq-grid">
-        {faqs.map((item, index) => {
+        {items.map((item, index) => {
           const isOpen = open === index;
           return (
             <div
@@ -62,6 +70,7 @@ export function Faq({ showTitle = false, className }: FaqProps) {
           );
         })}
       </div>
+      {copy ? <CtaSet group={copy.cta} /> : <CtaRow />}
     </Reveal>
   );
 }

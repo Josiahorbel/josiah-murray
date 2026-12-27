@@ -3,6 +3,7 @@ import {
   type PortableTextComponents,
 } from "@portabletext/react";
 import type { TypedObject } from "@portabletext/types";
+import type { ReactNode } from "react";
 import { BlogImage } from "@/components/blog/BlogImage";
 import type { SanityImage } from "@/sanity/lib/types";
 import { parseVideoUrl, videoEmbedSrc } from "@/sanity/lib/video";
@@ -87,8 +88,53 @@ const components: PortableTextComponents = {
   },
 };
 
-export function PortableBody({ value }: { value: TypedObject[] | null }) {
+type BodyBlock = TypedObject & { style?: string; listItem?: string };
+
+/** Find a clean break near the middle, preferring the start of a heading. */
+function midpointBreak(value: BodyBlock[]) {
+  if (value.length < 8) return -1;
+  const middle = Math.floor(value.length / 2);
+  const isSafe = (index: number) => {
+    const block = value[index];
+    const previous = value[index - 1];
+    return !block.listItem && !previous.style?.startsWith("h");
+  };
+
+  let fallback = -1;
+  for (let offset = 0; offset < value.length / 4; offset += 1) {
+    for (const index of [middle + offset, middle - offset]) {
+      if (index < 3 || index > value.length - 3 || !isSafe(index)) continue;
+      if (value[index].style?.startsWith("h")) return index;
+      if (fallback === -1) fallback = index;
+    }
+  }
+  return fallback;
+}
+
+export function PortableBody({
+  value,
+  midpoint,
+}: {
+  value: TypedObject[] | null;
+  midpoint?: ReactNode;
+}) {
   if (!value?.length) return null;
+
+  const split = midpoint ? midpointBreak(value) : -1;
+  if (split > 0) {
+    return (
+      <>
+        <div className="blog-prose">
+          <PortableText value={value.slice(0, split)} components={components} />
+        </div>
+        {midpoint}
+        <div className="blog-prose">
+          <PortableText value={value.slice(split)} components={components} />
+        </div>
+      </>
+    );
+  }
+
   return (
     <div className="blog-prose">
       <PortableText value={value} components={components} />

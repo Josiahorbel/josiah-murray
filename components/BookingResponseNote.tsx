@@ -1,4 +1,8 @@
-export function BookingResponseNote() {
+export function BookingResponseNote({
+  text = "I will get back to you within 24 hours.",
+}: {
+  text?: string;
+}) {
   return (
     <div className="booking-response-note">
       <svg
@@ -16,7 +20,7 @@ export function BookingResponseNote() {
           strokeLinejoin="round"
         />
       </svg>
-      <span>I will get back to you within 24 hours.</span>
+      <span>{text}</span>
     </div>
   );
 }

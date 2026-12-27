@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import type { LocationImage } from "@/lib/locations/types";
 
 const PHOTOS = [
   {
@@ -24,7 +25,11 @@ const PHOTOS = [
 
 const INTERVAL_MS = 3500;
 
-export function AboutPhotoCycle() {
+export function AboutPhotoCycle({
+  photos = PHOTOS,
+}: {
+  photos?: readonly LocationImage[];
+}) {
   const [active, setActive] = useState(0);
 
   useEffect(() => {
@@ -32,15 +37,15 @@ export function AboutPhotoCycle() {
     if (reduce.matches) return;
 
     const id = window.setInterval(() => {
-      setActive((index) => (index + 1) % PHOTOS.length);
+      setActive((index) => (index + 1) % photos.length);
     }, INTERVAL_MS);
 
     return () => window.clearInterval(id);
-  }, []);
+  }, [photos.length]);
 
   return (
     <div className="about-photo-cycle" aria-live="polite">
-      {PHOTOS.map((photo, index) => (
+      {photos.map((photo, index) => (
         <div
           key={photo.src}
           className={`about-photo-slide${index === active ? " is-active" : ""}`}
@@ -50,8 +55,10 @@ export function AboutPhotoCycle() {
             alt={index === active ? photo.alt : ""}
             fill
             sizes="(max-width: 860px) 82vw, 480px"
-            priority={index === 0}
-            style={{ objectFit: "cover", objectPosition: "center 45%" }}
+            style={{
+              objectFit: "cover",
+              objectPosition: photo.position ?? "center 45%",
+            }}
           />
         </div>
       ))}

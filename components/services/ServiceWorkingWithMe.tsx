@@ -1,3 +1,4 @@
+import { Cta, CtaRow } from "@/components/Cta";
 import { Reveal } from "@/lib/motion";
 
 type Point = {
@@ -57,17 +58,23 @@ export function ServiceWorkingWithMe({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={imageSrc} alt={imageAlt} />
         </div>
-        <ol className="service-working-points">
-          {points.map((point, index) => (
-            <li key={point.title}>
-              <span className="service-working-index">0{index + 1}</span>
-              <div>
-                <h3>{point.title}</h3>
-                <p>{point.body}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <div className="service-working-copy">
+          <ol className="service-working-points">
+            {points.map((point, index) => (
+              <li key={point.title}>
+                <span className="service-working-index">0{index + 1}</span>
+                <div>
+                  <h3>{point.title}</h3>
+                  <p>{point.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <CtaRow>
+            <Cta />
+            <Cta action="book" tone="purple" />
+          </CtaRow>
+        </div>
       </div>
     </Reveal>
   );

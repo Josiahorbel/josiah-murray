@@ -6,13 +6,17 @@ import { HandDrawnV } from "@/components/HandDrawnV";
 import { Reveal } from "@/lib/motion";
 import { services, type Service } from "@/lib/services";
 
-export function ExploreServices() {
+export function ExploreServices({
+  label = "Explore my services",
+  initial = services[0].slug,
+}: {
+  label?: string;
+  initial?: Service["slug"];
+}) {
   const listId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
-  const [selectedSlug, setSelectedSlug] = useState<Service["slug"]>(
-    services[0].slug,
-  );
+  const [selectedSlug, setSelectedSlug] = useState<Service["slug"]>(initial);
   const selected =
     services.find((service) => service.slug === selectedSlug) ?? services[0];
 
@@ -46,7 +50,7 @@ export function ExploreServices() {
     <Reveal as="section" className="explore-services" variant="fade-up">
       <div className="explore-services-inner">
         <p className="explore-services-label" id={`${listId}-label`}>
-          Explore my services
+          {label}
         </p>
         <div className="explore-services-select-wrap" ref={rootRef}>
           <button

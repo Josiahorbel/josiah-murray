@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { CtaRow, CtaSet } from "@/components/Cta";
+import type { LocationPage } from "@/lib/locations/types";
 import { Reveal } from "@/lib/motion";
 
 const testimonials = [
@@ -53,11 +55,23 @@ function Stars({ rating }: { rating: number }) {
 
 type ServiceTestimonialsProps = {
   showTitle?: boolean;
+  copy?: LocationPage["reviews"];
 };
 
 export function ServiceTestimonials({
   showTitle = true,
+  copy,
 }: ServiceTestimonialsProps) {
+  const leadIndex = copy
+    ? Math.max(
+        0,
+        testimonials.findIndex((item) => item.name === copy.lead),
+      )
+    : 0;
+  const items = [
+    ...testimonials.slice(leadIndex),
+    ...testimonials.slice(0, leadIndex),
+  ];
   const viewportRef = useRef<HTMLDivElement>(null);
   const pointerStartX = useRef<number | null>(null);
   const pointerStartY = useRef<number | null>(null);
@@ -129,7 +143,11 @@ export function ServiceTestimonials({
 
   return (
     <Reveal as="section" className="service-quotes" variant="fade">
-      {showTitle ? <h2>quality work, quality results</h2> : null}
+      {copy ? (
+        <h2>{copy.title}</h2>
+      ) : showTitle ? (
+        <h2>quality work, quality results</h2>
+      ) : null}
       <div
         ref={viewportRef}
         className={`service-quotes-viewport${isDragging ? " is-dragging" : ""}`}
@@ -189,7 +207,7 @@ export function ServiceTestimonials({
               : undefined,
           }}
         >
-          {testimonials.map((item) => (
+          {items.map((item) => (
             <article key={item.name} className="service-quote-card">
               <Stars rating={item.rating} />
               <p className="service-quote-name">{item.name}</p>
@@ -214,6 +232,7 @@ export function ServiceTestimonials({
           />
         ))}
       </div>
+      {copy ? <CtaSet group={copy.cta} /> : <CtaRow />}
     </Reveal>
   );
 }

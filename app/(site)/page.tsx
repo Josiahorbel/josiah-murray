@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { preload } from "react-dom";
 import { About } from "@/components/home/About";
+import { CoverageAreas } from "@/components/home/CoverageAreas";
 import { ExploreServices } from "@/components/home/ExploreServices";
 import { Faq } from "@/components/home/Faq";
 import { FeaturedWork } from "@/components/home/FeaturedWork";
@@ -88,6 +89,7 @@ export default async function HomePage() {
           (project): project is NonNullable<typeof project> => Boolean(project),
         )}
       />
+      <CoverageAreas />
       <HomeBooking />
       <Milestones />
       <HomeDopGallery />

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Cta } from "@/components/Cta";
 import { HandDrawnV } from "@/components/HandDrawnV";
 import { TypeIn } from "@/components/TypeIn";
 import { Reveal } from "@/lib/motion";
@@ -162,6 +163,7 @@ export function Milestones() {
           <Link className="btn" href="/about">
             learn more about me
           </Link>
+          <Cta />
         </div>
       </div>
     </Reveal>

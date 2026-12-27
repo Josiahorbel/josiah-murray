@@ -1,6 +1,6 @@
 type HandDrawnVProps = {
   /** Source glyph points down; rotate for other directions. */
-  direction?: "up" | "down" | "right";
+  direction?: "up" | "down" | "left" | "right";
   className?: string;
 };
 

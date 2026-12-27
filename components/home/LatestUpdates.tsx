@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { BlogCover } from "@/components/blog/BlogCover";
+import { CtaRow, CtaSet } from "@/components/Cta";
 import { HandDrawnV } from "@/components/HandDrawnV";
+import type { LocationPage } from "@/lib/locations/types";
 import { Reveal } from "@/lib/motion";
 import { formatBlogDate } from "@/sanity/lib/dates";
 import type { BlogPostCard } from "@/sanity/lib/types";
@@ -14,7 +16,13 @@ function formatListDate(iso: string) {
   });
 }
 
-export function LatestUpdates({ posts }: { posts: BlogPostCard[] }) {
+export function LatestUpdates({
+  posts,
+  copy,
+}: {
+  posts: BlogPostCard[];
+  copy?: LocationPage["blog"];
+}) {
   if (posts.length === 0) return null;
 
   const latest = posts[0];
@@ -25,7 +33,7 @@ export function LatestUpdates({ posts }: { posts: BlogPostCard[] }) {
     <Reveal as="section" className="latest-updates" variant="fade-up">
       <h2 className="heading-with-v">
         <HandDrawnV direction="right" />
-        <span>latest from the blog</span>
+        <span>{copy?.title ?? "latest from the blog"}</span>
       </h2>
 
       <div
@@ -40,7 +48,6 @@ export function LatestUpdates({ posts }: { posts: BlogPostCard[] }) {
             height={1000}
             sizes="(max-width: 860px) 100vw, 68vw"
             fill
-            priority
             className="latest-updates-feature-media"
             showPlayBadge={hasVideo}
           />
@@ -48,10 +55,10 @@ export function LatestUpdates({ posts }: { posts: BlogPostCard[] }) {
 
           <div className="latest-updates-feature-top">
             <Link className="latest-updates-chip" href="/blog">
-              read the blog
+              {copy?.chipLabel ?? "read the blog"}
             </Link>
             <Link className="latest-updates-chip is-accent" href="/book">
-              book an introduction
+              {copy?.bookLabel ?? "book an introduction"}
             </Link>
           </div>
 
@@ -67,10 +74,10 @@ export function LatestUpdates({ posts }: { posts: BlogPostCard[] }) {
             ) : null}
             <div className="latest-updates-feature-actions">
               <Link className="btn" href={`/blog/${latest.slug}`}>
-                read post
+                {copy?.readLabel ?? "read post"}
               </Link>
               <Link className="btn-ghost is-on-dark" href="/book#ask-a-question">
-                ask a question
+                {copy?.askLabel ?? "ask a question"}
               </Link>
             </div>
           </div>
@@ -119,6 +126,7 @@ export function LatestUpdates({ posts }: { posts: BlogPostCard[] }) {
           </aside>
         ) : null}
       </div>
+      {copy ? <CtaSet group={copy.cta} /> : <CtaRow />}
     </Reveal>
   );
 }

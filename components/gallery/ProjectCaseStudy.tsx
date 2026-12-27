@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Cta, CtaRow } from "@/components/Cta";
 import type { Project } from "@/lib/cms";
 
 function youtubeEmbedId(url: string) {
@@ -29,6 +30,7 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
         </p>
         <h1>{project.name}</h1>
         <p className="project-case-description">{project.description}</p>
+        <CtaRow align="center" />
       </header>
 
       <section className="project-case-milestones" aria-labelledby="key-milestones">
@@ -80,6 +82,11 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
             <p>youtube link coming soon</p>
           </div>
         )}
+        {project.gallery.length > 0 ? (
+          <CtaRow align="center">
+            <Cta tone="yellow" />
+          </CtaRow>
+        ) : null}
       </section>
 
       {project.gallery.length > 0 ? (
@@ -100,6 +107,14 @@ export function ProjectCaseStudy({ project }: { project: Project }) {
           </div>
         </section>
       ) : null}
+
+      <CtaRow
+        align="center"
+        className={project.gallery.length > 0 ? "is-end" : "is-flush"}
+      >
+        <Cta />
+        <Cta action="book" tone="purple" />
+      </CtaRow>
 
       <Link className="back" href="/gallery">
         ← gallery

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Cta, CtaRow } from "@/components/Cta";
 import { Reveal } from "@/lib/motion";
 
 /** Files in /public/images/dop, numbered in the order they were uploaded. */
@@ -37,11 +38,12 @@ export function DopImageGallery() {
           </li>
         ))}
       </ul>
-      <div className="dop-gallery-back">
+      <CtaRow className="dop-gallery-back">
+        <Cta />
         <Link className="btn-ghost" href="/">
           back to home
         </Link>
-      </div>
+      </CtaRow>
     </Reveal>
   );
 }

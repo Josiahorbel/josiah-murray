@@ -1,8 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ctaDetails } from "@/components/Cta";
 import { HeroSlideshow, type HeroSlide } from "@/components/home/HeroSlideshow";
 import { Showreel } from "@/components/home/Showreel";
 import { TypeIn } from "@/components/TypeIn";
+import type { LocationPage } from "@/lib/locations/types";
 import { Reveal } from "@/lib/motion";
 import { site } from "@/lib/site";
 
@@ -18,6 +20,8 @@ type HeroProps = {
   /** Bottom-left overlay on the hero video */
   roleLabel?: string;
   primaryCtaLabel?: string;
+  /** Location landing page copy */
+  copy?: LocationPage["hero"];
 };
 
 export function Hero({
@@ -27,21 +31,44 @@ export function Hero({
   slideshow,
   roleLabel,
   primaryCtaLabel = "book an introduction",
+  copy,
 }: HeroProps) {
   const roleText =
+    copy?.role ??
     roleLabel ??
     (!title ? "Videographer & Documentary filmmaker" : undefined);
+  const primary = copy ? ctaDetails(copy.primary.action) : null;
+  const secondary = copy ? ctaDetails(copy.secondary.action) : null;
   return (
-    <Reveal as="section" className="hero" variant="none">
+    <Reveal
+      as="section"
+      className={`hero${copy ? " is-location" : ""}`}
+      variant="none"
+    >
       <div className="hero-stage">
         <div className="hero-copy">
           <TypeIn
             as="p"
             className="hero-kicker"
-            text="videographer, west yorkshire"
+            text={copy?.kicker ?? "videographer, west yorkshire"}
             onceVisible={false}
+            {...(copy
+              ? { minDuration: 0.8, maxDuration: 1.2, fitDuration: true }
+              : {})}
           />
-          {title ? (
+          {copy ? (
+            <TypeIn
+              as="h1"
+              onceVisible={false}
+              minDuration={1.1}
+              maxDuration={1.5}
+              fitDuration
+              segments={[
+                { text: `${copy.title.trimEnd()}\n` },
+                { text: copy.highlight, className: "hero-mark" },
+              ]}
+            />
+          ) : title ? (
             <TypeIn
               as="h1"
               onceVisible={false}
@@ -72,13 +99,13 @@ export function Hero({
             </Link>
             <span className="hero-pronounce-copy">
               <span className="hero-pronounce-primary">
-                slots open,{" "}
+                {copy?.availability ?? "slots open, "}
                 <Link href="/book" className="hero-pronounce-book">
-                  book now
+                  {copy?.availabilityLink ?? "book now"}
                 </Link>
               </span>
               <Link href="/about" className="hero-pronounce-secondary">
-                learn more about me
+                {copy?.aboutLink ?? "learn more about me"}
               </Link>
             </span>
           </div>
@@ -98,19 +125,23 @@ export function Hero({
             as="p"
             className="hero-role"
             onceVisible={false}
-            minDuration={1.2}
-            maxDuration={1.9}
+            minDuration={copy ? 0.8 : 1.2}
+            maxDuration={copy ? 1.2 : 1.9}
+            fitDuration={Boolean(copy)}
             text={roleText}
           />
         ) : null}
       </div>
       <div className="hero-bar">
         <div className="hero-actions">
-          <Link className="btn" href="/book">
-            {primaryCtaLabel}
+          <Link className="btn" href={primary?.href ?? "/book"}>
+            {primary?.label ?? primaryCtaLabel}
           </Link>
-          <Link className="btn-ghost" href="/book#ask-a-question">
-            ask a question
+          <Link
+            className="btn-ghost"
+            href={secondary?.href ?? "/book#ask-a-question"}
+          >
+            {secondary?.label ?? "ask a question"}
           </Link>
         </div>
         <p className="hero-locations" aria-label="Areas served">

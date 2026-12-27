@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSlots, postWebhook, validateBooking } from "@/lib/booking";
+import { sendBookingEmail } from "@/lib/email";
 import {
   createGoogleIntroEvent,
   getGoogleBusyIntervals,
@@ -24,12 +25,23 @@ export async function POST(request: Request) {
     );
   }
 
-  await createGoogleIntroEvent(result.value);
+  if (!(await sendBookingEmail(result.value))) {
+    return NextResponse.json(
+      {
+        error:
+          "Sorry, I couldn't send your booking just now. Please try again in a moment.",
+      },
+      { status: 502 },
+    );
+  }
 
-  await postWebhook(process.env.BOOKING_WEBHOOK_URL, {
-    type: "booking",
-    ...result.value,
-  });
+  await Promise.all([
+    createGoogleIntroEvent(result.value),
+    postWebhook(process.env.BOOKING_WEBHOOK_URL, {
+      type: "booking",
+      ...result.value,
+    }).catch(() => undefined),
+  ]);
 
   return NextResponse.json({ ok: true });
 }

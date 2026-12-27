@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AboutTimeline } from "@/components/about/AboutTimeline";
+import { CtaRow } from "@/components/Cta";
 import { pageMetadata } from "@/lib/seo";
 import { Reveal } from "@/lib/motion";
 
@@ -20,6 +21,7 @@ export default function AboutPage() {
           a short path from first freelance days to a studio at dean clough.
           tap a milestone to move through it.
         </p>
+        <CtaRow align="center" className="is-tight" />
       </Reveal>
 
       <Reveal as="div" className="about-panel" variant="fade-up">

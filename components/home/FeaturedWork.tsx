@@ -1,20 +1,33 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Cta, CtaRow, CtaSet } from "@/components/Cta";
 import { HandDrawnV } from "@/components/HandDrawnV";
 import { ProjectCard } from "@/components/ProjectCard";
 import type { Project } from "@/lib/cms";
+import type { LocationPage } from "@/lib/locations/types";
 import { Reveal } from "@/lib/motion";
 
-export function FeaturedWork({ projects }: { projects: Project[] }) {
+export function FeaturedWork({
+  projects,
+  copy,
+}: {
+  projects: Project[];
+  copy?: LocationPage["highlights"];
+}) {
   return (
     <Reveal as="section" className="featured" variant="fade-up">
       <h2 className="heading-with-v">
         <HandDrawnV direction="right" />
-        <span>highlighted work</span>
+        <span>{copy?.title ?? "highlighted work"}</span>
       </h2>
       <div className="featured-grid">
         {projects.map((project, index) => (
-          <ProjectCard key={project.slug} project={project} index={index} />
+          <ProjectCard
+            key={project.slug}
+            project={project}
+            index={index}
+            blurb={copy?.picks.find((item) => item.slug === project.slug)?.blurb}
+          />
         ))}
         <article className="featured-gallery-cta">
           <div className="featured-gallery-cta-media">
@@ -27,13 +40,20 @@ export function FeaturedWork({ projects }: { projects: Project[] }) {
             />
           </div>
           <div className="featured-gallery-cta-copy">
-            <h3>See all my video work</h3>
+            <h3>{copy?.galleryTitle ?? "See all my video work"}</h3>
             <Link className="btn" href="/gallery">
-              view gallery
+              {copy?.galleryLabel ?? "view gallery"}
             </Link>
           </div>
         </article>
       </div>
+      {copy ? (
+        <CtaSet group={copy.cta} />
+      ) : (
+        <CtaRow>
+          <Cta tone="purple" />
+        </CtaRow>
+      )}
     </Reveal>
   );
 }

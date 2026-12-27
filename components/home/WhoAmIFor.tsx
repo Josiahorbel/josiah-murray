@@ -3,7 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { Cta, CtaRow, CtaSet } from "@/components/Cta";
+import type { LocationPage } from "@/lib/locations/types";
 import { Reveal } from "@/lib/motion";
+import { getService } from "@/lib/services";
 
 const panels = [
   {
@@ -40,7 +43,19 @@ const panels = [
   },
 ] as const;
 
-export function WhoAmIFor() {
+export function WhoAmIFor({ copy }: { copy?: LocationPage["whoFor"] }) {
+  const items = copy
+    ? copy.panels.map((panel, index) => ({
+        id: `${panel.service}-${index}`,
+        label: panel.label ?? getService(panel.service)?.title ?? panel.service,
+        headline: panel.headline,
+        body: panel.body,
+        image: panel.image.src,
+        imageAlt: panel.image.alt,
+        imagePosition: panel.image.position ?? "center",
+        cta: { href: `/services/${panel.service}`, label: panel.ctaLabel },
+      }))
+    : panels;
   const [active, setActive] = useState(0);
   const [animKey, setAnimKey] = useState(0);
 
@@ -51,10 +66,15 @@ export function WhoAmIFor() {
   }
 
   return (
-    <Reveal as="section" className="who-for" variant="drop">
-      <h2>who are my services for</h2>
+    <Reveal
+      as="section"
+      className={`who-for${copy ? " is-location" : ""}`}
+      variant="drop"
+    >
+      <h2>{copy?.title ?? "who are my services for"}</h2>
       <p className="who-for-lede">
-        A clear fit check: the people these services are built to serve.
+        {copy?.lede ??
+          "A clear fit check: the people these services are built to serve."}
       </p>
 
       <div
@@ -62,7 +82,7 @@ export function WhoAmIFor() {
         role="tablist"
         aria-label="Who my services are for"
       >
-        {panels.map((item, index) => (
+        {items.map((item, index) => (
           <button
             key={item.id}
             type="button"
@@ -80,7 +100,7 @@ export function WhoAmIFor() {
       </div>
 
       <div className="who-for-panels">
-        {panels.map((panel, index) => {
+        {items.map((panel, index) => {
           const isActive = index === active;
           return (
             <div
@@ -121,6 +141,14 @@ export function WhoAmIFor() {
           );
         })}
       </div>
+      {copy ? (
+        <CtaSet group={copy.cta} />
+      ) : (
+        <CtaRow align="center">
+          <Cta />
+          <Cta action="book" tone="purple" />
+        </CtaRow>
+      )}
     </Reveal>
   );
 }

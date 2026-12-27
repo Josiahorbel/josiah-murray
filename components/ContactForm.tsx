@@ -36,8 +36,7 @@ export function ContactForm() {
   if (status === "ok") {
     return (
       <p className="success">
-        got it. i&apos;ll reply by email. this is a demo inbox until the
-        contact webhook is connected.
+        got it. i&apos;ll reply by email.
       </p>
     );
   }

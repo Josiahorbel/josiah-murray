@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { BookWhereNext } from "@/components/book/BookWhereNext";
 import { Hero } from "@/components/home/Hero";
 import { DopImageGallery } from "@/components/services/DopImageGallery";
 import { ServiceBookCta } from "@/components/services/ServiceBookCta";
@@ -60,7 +61,7 @@ export default async function ServicePage({ params }: Props) {
   if (!service) notFound();
 
   return (
-    <>
+    <div className="service-page" data-soft-reveal>
       <Hero
         title={service.title.toLowerCase()}
         blankMedia={
@@ -99,6 +100,7 @@ export default async function ServicePage({ params }: Props) {
       />
       <ServiceBookCta />
       {slug === "short-films-documentaries" ? <DopImageGallery /> : null}
-    </>
+      <BookWhereNext current={`/services/${slug}`} />
+    </div>
   );
 }

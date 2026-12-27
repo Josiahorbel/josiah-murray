@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { useState } from "react";
+import { Cta, CtaRow } from "@/components/Cta";
 import { Reveal } from "@/lib/motion";
 import { site } from "@/lib/site";
 
@@ -221,6 +222,10 @@ export function ServiceGetting({ slug }: ServiceGettingProps) {
           <p className="service-getting-caption">{current.label}</p>
         </div>
       </div>
+      <CtaRow>
+        <Cta />
+        <Cta action="availability" tone="yellow" />
+      </CtaRow>
     </Reveal>
   );
 }
