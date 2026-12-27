@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { locationPath, locations } from "@/lib/locations";
 import { Reveal } from "@/lib/motion";
 import { services } from "@/lib/services";
 
@@ -12,6 +13,10 @@ const links = [
   })),
   { href: "/gallery", label: "Gallery" },
   { href: "/blog", label: "Blog" },
+  ...locations.map((location) => ({
+    href: locationPath(location.slug),
+    label: location.name,
+  })),
   { href: "/book", label: "Book a call" },
 ] as const;
 

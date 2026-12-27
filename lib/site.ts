@@ -6,9 +6,9 @@ function resolveSiteUrl() {
 
 export const site = {
   name: "Josiah Murray",
-  title: "Josiah Murray | Videographer West Yorkshire",
+  title: "Josiah Murray | Videographer Halifax",
   description:
-    "Videographer and Director of Photography based in West Yorkshire. Available across Halifax, Bradford, Leeds and Calderdale.",
+    "Videographer and Director of Photography based in Halifax, West Yorkshire. Available across Bradford, Leeds, Calderdale and Manchester.",
   url: resolveSiteUrl(),
   email: "hello@josiahmurray.co.uk",
   instagram: "https://www.instagram.com/josiahmurray.prod/",

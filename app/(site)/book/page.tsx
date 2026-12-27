@@ -18,7 +18,7 @@ const faqGroups: FaqGroup[] = [
 export const metadata: Metadata = pageMetadata({
   title: "Book an introduction",
   description:
-    "Book a 30-minute introduction call with Josiah Murray, videographer and DoP based in West Yorkshire.",
+    "Book a 30-minute introduction call with Josiah Murray, videographer and DoP based in Halifax.",
   path: "/book",
 });
 

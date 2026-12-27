@@ -63,8 +63,8 @@ export function About({ copy }: { copy?: LocationPage["about"] }) {
           <>
             <p>
               <strong>
-                I&apos;m a videographer and documentary filmmaker based in the
-                North.
+                I&apos;m a videographer and documentary filmmaker based in
+                Halifax.
               </strong>
             </p>
             <p>
@@ -74,8 +74,9 @@ export function About({ copy }: { copy?: LocationPage["about"] }) {
               <strong>NatWest</strong>, <strong>the Electoral Commission</strong>,{" "}
               <strong>Salford University</strong>,{" "}
               <strong>countless local charities</strong>, <strong>UKREiiF</strong>{" "}
-              and many more. I work across Yorkshire and Manchester, covering
-              Halifax, Bradford, Leeds and Calderdale.
+              and many more. I work across Yorkshire and Manchester, covering{" "}
+              <Link href="/videographer/halifax">Halifax</Link>, Bradford,{" "}
+              <Link href="/videographer/leeds">Leeds</Link> and Calderdale.
             </p>
           </>
         )}

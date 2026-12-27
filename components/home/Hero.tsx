@@ -4,9 +4,18 @@ import { ctaDetails } from "@/components/Cta";
 import { HeroSlideshow, type HeroSlide } from "@/components/home/HeroSlideshow";
 import { Showreel } from "@/components/home/Showreel";
 import { TypeIn } from "@/components/TypeIn";
+import { locationPath } from "@/lib/locations";
 import type { LocationPage } from "@/lib/locations/types";
 import { Reveal } from "@/lib/motion";
 import { site } from "@/lib/site";
+
+/** Places in the hero strip that have a dedicated area landing page. */
+const HERO_LOCATION_LINKS: Record<string, string> = {
+  "West Yorkshire": "west-yorkshire",
+  Halifax: "halifax",
+  Leeds: "leeds",
+  Manchester: "manchester",
+};
 
 type HeroProps = {
   /** Replaces the default “hello, i'm josiah.” headline */
@@ -50,7 +59,7 @@ export function Hero({
           <TypeIn
             as="p"
             className="hero-kicker"
-            text={copy?.kicker ?? "videographer, west yorkshire"}
+            text={copy?.kicker ?? "videographer, halifax"}
             onceVisible={false}
             {...(copy
               ? { minDuration: 0.8, maxDuration: 1.2, fitDuration: true }
@@ -151,7 +160,20 @@ export function Hero({
               const chunk = site.locations.slice(row * 3, row * 3 + 3);
               return (
                 <span key={chunk.join("-")} className="hero-locations-row">
-                  {chunk.map((place) => place.toLowerCase()).join("  /  ")}
+                  {chunk.map((place, index) => {
+                    const slug = HERO_LOCATION_LINKS[place];
+                    const label = place.toLowerCase();
+                    return (
+                      <span key={place}>
+                        {index > 0 ? "  /  " : null}
+                        {slug ? (
+                          <Link href={locationPath(slug)}>{label}</Link>
+                        ) : (
+                          label
+                        )}
+                      </span>
+                    );
+                  })}
                 </span>
               );
             },

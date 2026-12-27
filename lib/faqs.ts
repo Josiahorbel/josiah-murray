@@ -7,7 +7,7 @@ export const faqs = [
   {
     question: "What areas do you shoot?",
     answer:
-      "I'm based in West Yorkshire and shoot regularly across Halifax, Bradford, Leeds and Calderdale. Happy to travel further across the North of England when the brief needs it.",
+      "I'm based in Halifax and shoot regularly across Bradford, Leeds, Calderdale and Manchester. Happy to travel further across the North of England when the brief needs it.",
   },
   {
     question: "What type of projects do you work on?",

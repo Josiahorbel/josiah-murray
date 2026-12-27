@@ -101,3 +101,22 @@ export function youtubeThumbnailUrl(
 ) {
   return `https://i.ytimg.com/vi/${id}/${quality}.jpg`;
 }
+
+/** Public oEmbed title for a YouTube id. Used for VideoObject names. */
+export async function youtubeOEmbedTitle(id: string): Promise<string | null> {
+  try {
+    const url = `https://www.youtube.com/oembed?url=${encodeURIComponent(
+      youtubeWatchUrl(id),
+    )}&format=json`;
+    const response = await fetch(url, {
+      next: { revalidate: 86_400 },
+    });
+    if (!response.ok) return null;
+    const data = (await response.json()) as { title?: unknown };
+    return typeof data.title === "string" && data.title.trim()
+      ? data.title.trim()
+      : null;
+  } catch {
+    return null;
+  }
+}
