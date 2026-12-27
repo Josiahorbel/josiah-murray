@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Fragment } from "react";
 import { Cta, CtaRow } from "@/components/Cta";
 import { HandDrawnV } from "@/components/HandDrawnV";
@@ -12,7 +13,7 @@ export const revalidate = 60;
 export const metadata: Metadata = pageMetadata({
   title: "Gallery",
   description:
-    "Selected films by Josiah Murray, videographer and DoP working across Halifax, Bradford, Leeds and Calderdale.",
+    "Selected films by Josiah Murray, Halifax videographer and DoP, across Bradford, Leeds, Calderdale and Manchester.",
   path: "/gallery",
 });
 
@@ -30,9 +31,10 @@ export default async function GalleryPage() {
         <span>gallery</span>
       </h1>
       <p className="lede">
-        films made in west yorkshire and nearby, including commercials, charity
-        documentaries and narrative work across halifax, bradford, leeds and
-        calderdale.
+        films made from{" "}
+        <Link href="/videographer/halifax">halifax</Link> and nearby, including
+        commercials, charity documentaries and narrative work across bradford,{" "}
+        <Link href="/videographer/leeds">leeds</Link> and calderdale.
       </p>
       <CtaRow className="is-intro" />
       {groups.map((group, groupIndex) => (

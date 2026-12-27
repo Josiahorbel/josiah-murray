@@ -5,7 +5,13 @@ import { site } from "@/lib/site";
 import { services } from "@/lib/services";
 import { getBlogSitemapEntries } from "@/sanity/lib/posts";
 
-export const revalidate = 60;
+/**
+ * Next.js 16.2+ emits prerendered /sitemap.xml as a STATIC_FILE on Vercel,
+ * so `export const revalidate` is ignored and the file never regenerates
+ * (vercel/next.js#99055). Force a dynamic route so published Sanity posts
+ * appear without a redeploy.
+ */
+export const dynamic = "force-dynamic";
 
 /** Static route lastmods — bump when the page copy or structure changes. */
 const STATIC_LASTMOD = new Date("2026-12-04T20:00:00.000Z");

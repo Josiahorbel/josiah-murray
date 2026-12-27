@@ -8,7 +8,7 @@ import { Reveal } from "@/lib/motion";
 export const metadata: Metadata = pageMetadata({
   title: "About me",
   description:
-    "Josiah Murray, videographer and Director of Photography based in West Yorkshire. From freelance beginnings and Version3 to Dean Clough studio.",
+    "Josiah Murray, videographer and Director of Photography based in Halifax. From freelance beginnings and Version3 to a Dean Clough studio.",
   path: "/about",
 });
 
@@ -18,8 +18,9 @@ export default function AboutPage() {
       <Reveal as="header" className="about-hero" variant="fade-up">
         <h1>about me</h1>
         <p className="about-hero-lede">
-          a short path from first freelance days to a studio at dean clough.
-          tap a milestone to move through it.
+          a short path from first freelance days to a studio at dean clough in{" "}
+          <Link href="/videographer/halifax">halifax</Link>. tap a milestone to
+          move through it.
         </p>
         <CtaRow align="center" className="is-tight" />
       </Reveal>

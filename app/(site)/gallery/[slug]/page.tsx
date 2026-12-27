@@ -7,6 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 import { Reveal } from "@/lib/motion";
 import { site } from "@/lib/site";
 import {
+  youtubeOEmbedTitle,
   youtubeThumbnailUrl,
   youtubeWatchUrl,
   videoEmbedSrc,
@@ -67,7 +68,14 @@ export default async function ProjectPage({ params }: Props) {
   const videoIds = project.youtubeUrls
     .map((url) => youtubeEmbedId(url))
     .filter((id): id is string => Boolean(id));
+  // Project records only store a year, so schema uses 1 Jan of that year.
   const uploadDate = `${project.year}-01-01`;
+  const videos = await Promise.all(
+    videoIds.map(async (id) => ({
+      id,
+      name: (await youtubeOEmbedTitle(id)) ?? project.name,
+    })),
+  );
 
   return (
     <>
@@ -87,17 +95,22 @@ export default async function ProjectPage({ params }: Props) {
               image: project.thumbnail
                 ? `${site.url}${project.thumbnail}`
                 : undefined,
-              video: videoIds.map((id) => ({ "@id": `${pageUrl}#video-${id}` })),
+              video: videos.map((video) => ({
+                "@id": `${pageUrl}#video-${video.id}`,
+              })),
             },
-            ...videoIds.map((id) => ({
+            ...videos.map((video) => ({
               "@type": "VideoObject",
-              "@id": `${pageUrl}#video-${id}`,
-              name: project.name,
+              "@id": `${pageUrl}#video-${video.id}`,
+              name: video.name,
               description: project.description,
-              thumbnailUrl: [youtubeThumbnailUrl(id, "hqdefault")],
+              thumbnailUrl: [youtubeThumbnailUrl(video.id, "hqdefault")],
               uploadDate,
-              embedUrl: videoEmbedSrc({ provider: "youtube", id }),
-              contentUrl: youtubeWatchUrl(id),
+              embedUrl: videoEmbedSrc({
+                provider: "youtube",
+                id: video.id,
+              }),
+              contentUrl: youtubeWatchUrl(video.id),
               creator: { "@id": `${site.url}/#person` },
             })),
             {

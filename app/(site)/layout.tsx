@@ -20,7 +20,7 @@ export const metadata: Metadata = {
         url: site.defaultOgImage,
         width: 1200,
         height: 630,
-        alt: `${site.name} — videographer, West Yorkshire`,
+        alt: `${site.name}, videographer in Halifax`,
       },
     ],
   },

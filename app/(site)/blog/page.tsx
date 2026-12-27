@@ -16,7 +16,7 @@ export const revalidate = 60;
 
 const title = "Blog";
 const description =
-  "Writing from Josiah Murray, videographer and director of photography in West Yorkshire.";
+  "Writing from Josiah Murray, videographer and director of photography in Halifax and West Yorkshire.";
 
 export const metadata: Metadata = pageMetadata({
   title,
